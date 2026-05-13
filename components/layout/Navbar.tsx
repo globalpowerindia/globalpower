@@ -38,6 +38,7 @@ export default function Navbar() {
       <div className="mx-auto flex h-[84px] max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:h-[88px] lg:px-[68px]">
         <Link href="/" className="flex items-center shrink-0">
           <img
+            data-nav-logo
             src="/globallogo.png"
             alt="Global Power Logo"
             className="h-18 w-22 object-contain lg:h-20 lg:w-25"
