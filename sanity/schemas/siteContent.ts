@@ -5,6 +5,15 @@ export const siteContentSchema = defineType({
   title: "Site Content",
   type: "document",
   fields: [
+    // ── Global ────────────────────────────────────────────────────────────────
+    defineField({
+      name: "launchVideo",
+      title: "Launch / Intro Video",
+      description: "Plays once per session when a visitor first opens the website.",
+      type: "file",
+      options: { accept: "video/*" },
+    }),
+
     // ── Home ──────────────────────────────────────────────────────────────────
     defineField({
       name: "home",

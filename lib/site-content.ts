@@ -114,6 +114,7 @@ export type HighlightItem = {
 };
 
 export type SiteContent = {
+  launchVideo: string;
   home: {
     hero: HeroContent;
     stats: {
@@ -207,6 +208,7 @@ export type SiteContent = {
 };
 
 export const fallbackSiteContent: SiteContent = {
+  launchVideo: "",
   home: {
     hero: {
       image: "/hero.jpg",
