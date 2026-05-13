@@ -3,8 +3,8 @@ import { NextResponse } from "next/server";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
-const FROM = "Global Power Tools <noreply@globalpowertools.in>";
-const TO_BUSINESS = "new_india_eng@yahoo.com";
+const FROM = "Global Power Tools <noreply@globalpoeridia.in>";
+const TO_BUSINESS = ["admin@niesglobal.in", "new_india_eng@yahoo.com", "nasvan@mantraitsolutions.in"];
 
 export async function POST(req: Request) {
   const body = await req.json();
@@ -69,7 +69,7 @@ export async function POST(req: Request) {
   const sends = [
     resend.emails.send({
       from: FROM,
-      to: [TO_BUSINESS],
+      to: TO_BUSINESS,
       replyTo: email || undefined,
       subject: `Support Request — ${concernType || "General"} from ${fullName}`,
       html: notifyHtml,
