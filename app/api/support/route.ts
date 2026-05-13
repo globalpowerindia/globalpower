@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 const FROM = "Global Power Tools <noreply@globalpowerindia.in>";
-const TO_BUSINESS = ["admin@niesglobal.in", "new_india_eng@yahoo.com", "nasvan@mantraitsolutions.in"];
+const TO_BUSINESS = ["admin@niesglobal.in", "new_india_eng@yahoo.com"];
 
 export async function POST(req: Request) {
   const body = await req.json();
