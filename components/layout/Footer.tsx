@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { Award, BadgeCheck, HandCoins, Wrench } from "lucide-react";
+import Image from "next/image";
 import type { FooterLink, PromiseIconKey, SiteContent } from "@/lib/site-content";
 
-const iconMap: Record<PromiseIconKey, typeof HandCoins> = {
-  value: Award,
-  repair: Wrench,
-  genuine: BadgeCheck,
+const iconMap: Record<PromiseIconKey, string> = {
+  value: "/award.svg",
+  repair: "/tools.svg",
+  genuine: "/approval_delegation.svg",
 };
 
 export default function Footer({ content }: { content: SiteContent["footer"] }) {
@@ -14,8 +14,6 @@ export default function Footer({ content }: { content: SiteContent["footer"] }) 
       <div className="bg-[#044162]">
         <div className="mx-auto grid max-w-[1440px] gap-y-6 px-4 py-5 text-white sm:px-6 lg:grid-cols-3 lg:px-[68px] lg:py-4">
           {content.promises.map(({ title, copy, icon }, index) => {
-            const Icon = iconMap[icon];
-
             return (
               <div
                 key={title}
@@ -23,12 +21,12 @@ export default function Footer({ content }: { content: SiteContent["footer"] }) 
                   index < content.promises.length - 1 ? "lg:border-r lg:border-white/20" : ""
                 } lg:justify-center`}
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white">
-                  <Icon size={20} strokeWidth={1.9} />
-                </div>
-                <div>
+                {/* <div className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15"> */}
+                  <Image src={iconMap[icon]} alt={title} width={50} height={50} />
+                {/* </div> */}
+                <div className="flex flex-col items-center">
                   <div className="font-heading text-[14px] uppercase leading-none">{title}</div>
-                  <p className="mt-1.5 max-w-[280px] text-[12px] leading-[1.3] text-[#d8ebf4]">{copy}</p>
+                  <p className="mt-1.5 max-w-[180px] text-[12px] leading-[1.3] text-[#d8ebf4] text-center">{copy}</p>
                 </div>
               </div>
             );
