@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { BadgeCheck, HandCoins, Wrench } from "lucide-react";
+import { Award, BadgeCheck, HandCoins, Wrench } from "lucide-react";
 import type { FooterLink, PromiseIconKey, SiteContent } from "@/lib/site-content";
 
 const iconMap: Record<PromiseIconKey, typeof HandCoins> = {
-  value: HandCoins,
+  value: Award,
   repair: Wrench,
   genuine: BadgeCheck,
 };
@@ -11,7 +11,7 @@ const iconMap: Record<PromiseIconKey, typeof HandCoins> = {
 export default function Footer({ content }: { content: SiteContent["footer"] }) {
   return (
     <footer className="bg-white">
-      <div className="bg-[#004f79]">
+      <div className="bg-[#044162]">
         <div className="mx-auto grid max-w-[1440px] gap-y-6 px-4 py-5 text-white sm:px-6 lg:grid-cols-3 lg:px-[68px] lg:py-4">
           {content.promises.map(({ title, copy, icon }, index) => {
             const Icon = iconMap[icon];
@@ -38,7 +38,7 @@ export default function Footer({ content }: { content: SiteContent["footer"] }) 
 
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-[68px]">
         <div className="grid gap-10 py-9 lg:grid-cols-[1.15fr_0.7fr_0.8fr_0.9fr]">
-          <div>
+          <div className=" flex flex-col justify-between">
             <img src={content.logo} alt="Global Power" className="mb-6 h-14 w-18 object-contain" />
             <p className="max-w-[275px] text-[13px] leading-[1.45] text-[#2f2f2f]">{content.description}</p>
           </div>
@@ -51,20 +51,25 @@ export default function Footer({ content }: { content: SiteContent["footer"] }) 
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#dde5ea] py-5">
           <div className="flex flex-col gap-2 text-[#0d517d]">
             <p className="text-[12px] text-[#4a4a4a]">{content.openingHoursLabel}</p>
-            <span className="font-heading text-[14px] uppercase leading-none sm:text-[18px]">{content.openingHours}</span>
+            <span className="font-heading text-[14px] uppercase leading-none sm:text-[14px]">{content.openingHours}</span>
           </div>
-          <div className="flex items-center gap-4">
-            <img src={content.gemLogo} alt="GeM" className="h-8 max-w-22.5 object-contain" />
-            <img src={content.indiamartLogo} alt="IndiaMART Member" className="h-8 max-w-22.5 object-contain" />
+          <div className="flex items-center gap-10">
+            <img src={content.gemLogo} alt="GeM" className="h-14 max-w-24 object-contain" />
+            <img src={content.indiamartLogo} alt="IndiaMART Member" className="h-14 max-w-24 object-contain" />
           </div>
         </div>
 
         <div className="flex flex-col gap-4 border-t border-[#dde5ea] py-5 lg:flex-row lg:items-center lg:justify-between">
           <p className="text-[12px] text-[#1d1d1d]">{content.copyright}</p>
           <div className="flex items-center gap-8">
-            <div className="flex items-center gap-1 text-[12px] text-[#1d1d1d]">
-              <span>{content.credits}</span>
-            </div>
+            <a
+              href="https://web.mantrainfotechs.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[12px] text-[#1d1d1d] transition-colors hover:text-red-500"
+            >
+              {content.credits}
+            </a>
           </div>
         </div>
       </div>
@@ -76,10 +81,10 @@ function FooterLinks({ title, links }: { title: string; links: FooterLink[] }) {
   return (
     <div>
       <h3 className="font-heading text-[15px] uppercase leading-none text-[#0d517d]">{title}</h3>
-      <ul className="mt-5 flex flex-col gap-3">
+      <ul className="mt-5 flex flex-col gap-2">
         {links.map((link) => (
           <li key={link.label}>
-            <Link href={link.href} className="text-[13px] text-[#1f1f1f] transition-colors hover:text-[#d83a29]">
+            <Link href={link.href} className="text-[13px] font-semibold text-[#1f1f1f] transition-colors hover:text-[#d83a29]">
               {link.label}
             </Link>
           </li>
