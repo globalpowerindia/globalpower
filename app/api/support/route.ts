@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
-const FROM = "Global Power Tools <noreply@globalpoeridia.in>";
+const FROM = "Global Power Tools <noreply@globalpowerindia.in>";
 const TO_BUSINESS = ["admin@niesglobal.in", "new_india_eng@yahoo.com", "nasvan@mantraitsolutions.in"];
 
 export async function POST(req: Request) {
@@ -88,8 +88,10 @@ export async function POST(req: Request) {
   }
 
   const results = await Promise.all(sends);
-  if (results.some((r) => r.error)) {
-    return NextResponse.json({ error: "Failed to send email." }, { status: 500 });
+  const failed = results.find((r) => r.error);
+  if (failed) {
+    console.error("[support] Resend error:", JSON.stringify(failed.error));
+    return NextResponse.json({ error: "Failed to send email.", detail: failed.error }, { status: 500 });
   }
 
   return NextResponse.json({ success: true });
