@@ -44,9 +44,10 @@ export const mediaItemSchema = defineType({
   ],
   preview: {
     select: { type: "type", imageAsset: "imageAsset" },
-    prepare: ({ type, imageAsset }: { type?: string; imageAsset?: unknown }) => ({
+    prepare: ({ type, imageAsset }: { type?: string; imageAsset?: { asset?: unknown } }) => ({
       title: type === "video" ? "Video" : "Image",
-      media: imageAsset ?? undefined,
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      media: (imageAsset?.asset ? imageAsset : undefined) as any,
     }),
   },
 });

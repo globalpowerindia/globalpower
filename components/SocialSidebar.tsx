@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/SocialIcons";
 
 const links = [
-  { label: "Facebook", icon: FacebookIcon, href: "#" },
+  { label: "Facebook", icon: FacebookIcon, href: "https://www.facebook.com/globalpowertools" },
   { label: "Instagram", icon: InstagramIcon, href: "https://www.instagram.com/global_power_tools" },
   { label: "X", icon: TwitterIcon, href: "#" },
   { label: "YouTube", icon: YoutubeIcon, href: "https://www.youtube.com/@globalpower777" },
