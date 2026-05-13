@@ -20,6 +20,10 @@
   --foreground: #00466c;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
@@ -65,6 +69,15 @@ body {
 }
 .animate-marquee:hover {
   animation-play-state: paused;
+}
+
+@keyframes flip3d {
+  0%   { transform: rotateY(0deg); }
+  100% { transform: rotateY(360deg); }
+}
+.animate-flip3d {
+  animation: flip3d 4s linear infinite;
+  transform-style: preserve-3d;
 }
 
 /* Scroll reveal */

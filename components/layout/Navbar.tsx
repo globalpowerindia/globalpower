@@ -36,13 +36,22 @@ export default function Navbar() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm">
       <div className="mx-auto flex h-[84px] max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:h-[88px] lg:px-[68px]">
-        <Link href="/" className="flex items-center shrink-0">
-          <img
-            data-nav-logo
-            src="/globallogo.png"
-            alt="Global Power Logo"
-            className="h-18 w-22 object-contain lg:h-20 lg:w-25"
-          />
+        <Link href="/" className="flex items-center shrink-0" style={{ perspective: "600px" }}>
+          <div className="relative h-18 w-22 lg:h-20 lg:w-25 animate-flip3d">
+            <img
+              data-nav-logo
+              src="/globallogo.png"
+              alt="Global Power Logo"
+              className="absolute inset-0 h-full w-full object-contain"
+              style={{ backfaceVisibility: "hidden" }}
+            />
+            <img
+              src="/globallogo.png"
+              alt=""
+              className="absolute inset-0 h-full w-full object-contain"
+              style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
+            />
+          </div>
         </Link>
 
         <div className="hidden lg:flex items-center gap-0 flex-1 justify-end">
