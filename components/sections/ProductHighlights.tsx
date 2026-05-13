@@ -1,0 +1,47 @@
+import type { HighlightItem, MediaItem } from "@/lib/site-content";
+
+function Media({ item, className }: { item: MediaItem; className: string }) {
+  if (item.type === "video") {
+    return (
+      <video
+        src={item.url}
+        poster={item.poster}
+        autoPlay
+        muted
+        loop
+        playsInline
+        className={className}
+      />
+    );
+  }
+  return <img src={item.url} alt="" className={className} />;
+}
+
+export default function ProductHighlights({ items }: { items: HighlightItem[] }) {
+  return (
+    <section className="bg-white py-12 lg:py-13.5" id="highlights">
+      <div className="flex w-full flex-col items-center">
+        <h2 className="mb-8 text-center font-heading text-[18px] uppercase leading-none text-[#0d517d] lg:mb-10 lg:text-[32px]">
+          Product Highlights
+        </h2>
+
+        <div className="w-full">
+          <div className="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] scrollbar-none lg:justify-center lg:px-17">
+            {items.map((item, i) => (
+              <div
+                key={i}
+                className="group relative aspect-[0.7/1] w-59.5 shrink-0 snap-start overflow-hidden rounded-[14px] lg:h-97.5 lg:w-49.5 lg:aspect-auto"
+              >
+                <Media
+                  item={item.media}
+                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                />
+                <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

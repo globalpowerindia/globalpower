@@ -1,0 +1,285 @@
+import { defineField, defineType } from "sanity";
+
+export const siteContentSchema = defineType({
+  name: "siteContent",
+  title: "Site Content",
+  type: "document",
+  fields: [
+    // ── Home ──────────────────────────────────────────────────────────────────
+    defineField({
+      name: "home",
+      title: "Home",
+      type: "object",
+      fields: [
+        defineField({ name: "hero", title: "Hero", type: "hero" }),
+        defineField({
+          name: "stats",
+          title: "Stats",
+          type: "object",
+          fields: [
+            defineField({
+              name: "metrics",
+              title: "Metric Lines",
+              type: "array",
+              of: [{ type: "string" }],
+            }),
+          ],
+        }),
+        defineField({ name: "aboutImage", title: "About Section Image", type: "image", options: { hotspot: true } }),
+        defineField({
+          name: "clientLogos",
+          title: "Client Logos",
+          type: "array",
+          of: [{ type: "image" }],
+        }),
+        defineField({
+          name: "topCategories",
+          title: "Top Categories",
+          type: "array",
+          of: [{ type: "categoryCard" }],
+        }),
+        defineField({
+          name: "productShowcase",
+          title: "Product Showcase (3 panels)",
+          description: "Exactly 3 panels. Each panel supports image or video media.",
+          type: "array",
+          of: [{ type: "showcasePanel" }],
+        }),
+        defineField({
+          name: "productHighlights",
+          title: "Product Highlights",
+          description: "Scrollable highlight cards. Each card supports image or video media.",
+          type: "array",
+          of: [{ type: "highlightItem" }],
+        }),
+        defineField({
+          name: "testimonials",
+          title: "Testimonials",
+          type: "object",
+          fields: [
+            defineField({ name: "heroPhoto", title: "Hero Photo", type: "image" }),
+            defineField({ name: "googleImage", title: "Google Logo", type: "image" }),
+            defineField({ name: "metaImage", title: "Meta Logo", type: "image" }),
+            defineField({ name: "heroMetric", title: "Hero Metric (e.g. 1 Million +)", type: "string" }),
+            defineField({ name: "heroMetricLabel", title: "Hero Metric Label", type: "string" }),
+            defineField({ name: "googleRating", title: "Google Rating", type: "string" }),
+            defineField({ name: "metaRating", title: "Meta Rating", type: "string" }),
+            defineField({ name: "reviews", title: "Reviews", type: "array", of: [{ type: "review" }] }),
+          ],
+        }),
+        defineField({
+          name: "news",
+          title: "News",
+          type: "object",
+          fields: [
+            defineField({ name: "articles", title: "Articles", type: "array", of: [{ type: "newsArticle" }] }),
+          ],
+        }),
+      ],
+    }),
+
+    // ── Products ──────────────────────────────────────────────────────────────
+    defineField({
+      name: "products",
+      title: "Products",
+      type: "object",
+      fields: [
+        defineField({ name: "heroImage", title: "Hero Image", type: "image" }),
+        defineField({
+          name: "explorer",
+          title: "Product Explorer",
+          type: "object",
+          fields: [
+            defineField({ name: "intro", title: "Intro Text", type: "text", rows: 3 }),
+            defineField({
+              name: "categories",
+              title: "Categories",
+              type: "array",
+              of: [{ type: "productCategory" }],
+            }),
+          ],
+        }),
+      ],
+    }),
+
+    // ── About ─────────────────────────────────────────────────────────────────
+    defineField({
+      name: "about",
+      title: "About",
+      type: "object",
+      fields: [
+        defineField({ name: "heroImage", title: "Hero Image", type: "image" }),
+        defineField({
+          name: "intro",
+          title: "Intro Paragraphs",
+          type: "array",
+          of: [{ type: "text" }],
+        }),
+        defineField({
+          name: "productRanges",
+          title: "Product Ranges",
+          type: "array",
+          of: [{ type: "aboutRange" }],
+        }),
+        defineField({ name: "excellenceIntro", title: "Excellence Intro", type: "text", rows: 2 }),
+        defineField({
+          name: "excellenceItems",
+          title: "Excellence Items",
+          type: "array",
+          of: [{ type: "iconBullet" }],
+        }),
+        defineField({
+          name: "servicePoints",
+          title: "Service Points",
+          type: "array",
+          of: [{ type: "string" }],
+        }),
+        defineField({ name: "serviceImage", title: "Service Image", type: "image" }),
+        defineField({ name: "serviceCheckIcon", title: "Service Check Icon", type: "image" }),
+        defineField({ name: "wholesaleImage", title: "Wholesale Image", type: "image" }),
+        defineField({ name: "wholesaleCtaIcon", title: "Wholesale CTA Icon", type: "image" }),
+        defineField({
+          name: "wholesaleTitle",
+          title: "Wholesale Title Lines",
+          type: "array",
+          of: [{ type: "string" }],
+        }),
+        defineField({ name: "wholesaleCopy", title: "Wholesale Copy", type: "text", rows: 3 }),
+        defineField({
+          name: "certifications",
+          title: "Certifications",
+          type: "array",
+          of: [
+            {
+              type: "object",
+              fields: [
+                defineField({ name: "src", title: "Logo Image", type: "image" }),
+                defineField({ name: "alt", title: "Alt Text", type: "string" }),
+              ],
+              preview: { select: { title: "alt" } },
+            },
+          ],
+        }),
+      ],
+    }),
+
+    // ── Make in India ─────────────────────────────────────────────────────────
+    defineField({
+      name: "makeInIndia",
+      title: "Make in India",
+      type: "object",
+      fields: [
+        defineField({ name: "heroImage", title: "Hero Image", type: "image" }),
+        defineField({ name: "lionImage", title: "Lion / Make-in-India Emblem", type: "image" }),
+        defineField({ name: "verifiedIcon", title: "Verified Icon", type: "image" }),
+        defineField({ name: "factoryImage", title: "Factory Image", type: "image" }),
+        defineField({ name: "introTitle", title: "Intro Title", type: "string" }),
+        defineField({ name: "introCopy", title: "Intro Copy", type: "text", rows: 3 }),
+        defineField({ name: "builtTitle", title: "Built Title", type: "string" }),
+        defineField({ name: "builtCopy", title: "Built Copy", type: "text", rows: 3 }),
+        defineField({
+          name: "strengthCards",
+          title: "Strength Cards",
+          type: "array",
+          of: [
+            {
+              type: "object",
+              fields: [
+                defineField({ name: "label", title: "Label", type: "string" }),
+                defineField({ name: "red", title: "Red Background", type: "boolean" }),
+              ],
+              preview: { select: { title: "label" } },
+            },
+          ],
+        }),
+        defineField({
+          name: "brandLogos",
+          title: "Brand Logos (marquee)",
+          type: "array",
+          of: [{ type: "image" }],
+        }),
+        defineField({
+          name: "innovationCards",
+          title: "Innovation Cards",
+          type: "array",
+          of: [
+            {
+              type: "object",
+              fields: [
+                defineField({ name: "src", title: "Image", type: "image" }),
+                defineField({ name: "caption", title: "Caption", type: "string" }),
+              ],
+              preview: { select: { title: "caption" } },
+            },
+          ],
+        }),
+      ],
+    }),
+
+    // ── Contact ───────────────────────────────────────────────────────────────
+    defineField({
+      name: "contact",
+      title: "Contact",
+      type: "object",
+      fields: [
+        defineField({ name: "heroImage", title: "Hero Image", type: "image" }),
+        defineField({ name: "supportFormImage", title: "Support Form Image", type: "image", options: { hotspot: true } }),
+        defineField({
+          name: "contacts",
+          title: "Contact Methods",
+          type: "array",
+          of: [{ type: "contactMethod" }],
+        }),
+      ],
+    }),
+
+    // ── Dealers ───────────────────────────────────────────────────────────────
+    defineField({
+      name: "dealers",
+      title: "Dealers Connect",
+      type: "object",
+      fields: [
+        defineField({ name: "heroImage", title: "Hero Image", type: "image" }),
+        defineField({ name: "enquireFormImage", title: "Enquire Form Image", type: "image", options: { hotspot: true } }),
+        defineField({
+          name: "partnerCards",
+          title: "Partner Cards",
+          type: "array",
+          of: [{ type: "partnerCard" }],
+        }),
+        defineField({
+          name: "steps",
+          title: "How It Works Steps",
+          type: "array",
+          of: [{ type: "dealerStep" }],
+        }),
+      ],
+    }),
+
+    // ── Footer ────────────────────────────────────────────────────────────────
+    defineField({
+      name: "footer",
+      title: "Footer",
+      type: "object",
+      fields: [
+        defineField({ name: "logo", title: "Logo", type: "image" }),
+        defineField({ name: "description", title: "Description", type: "text", rows: 2 }),
+        defineField({
+          name: "promises",
+          title: "Promises",
+          type: "array",
+          of: [{ type: "footerPromise" }],
+        }),
+        defineField({ name: "quickLinks", title: "Quick Links", type: "array", of: [{ type: "footerLink" }] }),
+        defineField({ name: "usefulLinks", title: "Useful Links", type: "array", of: [{ type: "footerLink" }] }),
+        defineField({ name: "policyLinks", title: "Policy Links", type: "array", of: [{ type: "footerLink" }] }),
+        defineField({ name: "openingHoursLabel", title: "Opening Hours Label", type: "string" }),
+        defineField({ name: "openingHours", title: "Opening Hours", type: "string" }),
+        defineField({ name: "gemLogo", title: "GeM Logo", type: "image" }),
+        defineField({ name: "indiamartLogo", title: "IndiaMART Logo", type: "image" }),
+        defineField({ name: "copyright", title: "Copyright", type: "string" }),
+        defineField({ name: "credits", title: "Credits", type: "string" }),
+      ],
+    }),
+  ],
+});
