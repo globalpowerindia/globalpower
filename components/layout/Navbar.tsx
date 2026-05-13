@@ -53,7 +53,7 @@ export default function Navbar() {
                 className={`px-3.5 py-2 text-[13px] font-bold tracking-[0.02em] transition-colors whitespace-nowrap font-['Manrope',sans-serif]
                   ${pathname === link.href || (link.href !== "/" && pathname?.startsWith(link.href))
                     ? "text-[#d83a29]"
-                    : "text-[#00466c] hover:text-[#d83a29]"
+                    : "text-black hover:text-[#d83a29]"
                   }`}
               >
                 {link.label}

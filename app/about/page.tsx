@@ -21,7 +21,7 @@ export default async function AboutPage() {
           <img
             src={about.heroImage}
             alt="Global Power Tools team"
-            className="w-full object-cover object-center aspect-video sm:aspect-16/7 lg:aspect-16/5"
+            className="w-full h-auto block pointer-events-none"
           />
         </section>
 

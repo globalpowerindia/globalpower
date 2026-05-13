@@ -36,7 +36,7 @@ export default async function MakeInIndiaPage() {
           <img
             src={page.heroImage}
             alt="Make in India – Global Power Tools"
-            className="w-full object-cover object-center aspect-video sm:aspect-16/7 lg:aspect-16/5"
+            className="w-full h-auto block pointer-events-none"
           />
         </section>
 

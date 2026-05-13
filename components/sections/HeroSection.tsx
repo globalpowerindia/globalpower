@@ -4,11 +4,11 @@ export default function HeroSection({ content }: { content: HeroContent }) {
   return (
     <section className="w-full">
       {/* Image — full bleed, taller on md+ to accommodate the overlay card */}
-      <div className="relative aspect-video overflow-hidden bg-white sm:aspect-1366/730 sm:min-h-80 lg:min-h-125">
+      <div className="relative w-full">
         <img
           src={content.image}
           alt="Global Power Tools Showroom"
-          className="absolute inset-0 h-full w-full object-cover object-center pointer-events-none"
+          className="w-full h-auto block pointer-events-none"
         />
 
         {/* Overlay card — md and up only */}
