@@ -54,6 +54,7 @@ export default function TestimonialsSection({
           </div>
           <ScrollReveal>
             <div
+              data-lenis-prevent
               className="flex gap-4 overflow-x-auto pb-3 snap-x snap-mandatory no-scrollbar"
               style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
             >

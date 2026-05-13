@@ -26,6 +26,7 @@ export default function NewsSection({ articles }: { articles: NewsArticle[] }) {
       <div
         ref={scrollRef}
         onWheel={handleWheel}
+        data-lenis-prevent
         className="overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] scrollbar-none"
       >
         <div className="flex gap-4 w-max px-4 sm:px-6 lg:px-17">

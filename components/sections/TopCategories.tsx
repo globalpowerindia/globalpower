@@ -10,7 +10,7 @@ export default function TopCategories({ categories }: { categories: CategoryCard
       </h2>
 
       {/* Scrollable cards row */}
-      <div className="overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] scrollbar-none -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-17 lg:px-17">
+      <div data-lenis-prevent className="overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] scrollbar-none -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-17 lg:px-17">
         <div className="flex gap-4 w-max">
           {categories.map((cat) => (
             <div

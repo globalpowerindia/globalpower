@@ -60,6 +60,7 @@ export default function ProductHighlights({ items }: { items: HighlightItem[] })
           onWheel={handleWheel}
           onMouseEnter={() => { pausedRef.current = true; }}
           onMouseLeave={() => { pausedRef.current = false; }}
+          data-lenis-prevent
           className="w-full overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] scrollbar-none"
         >
           <div className="flex gap-4 w-max px-4 sm:px-6 lg:px-17">
