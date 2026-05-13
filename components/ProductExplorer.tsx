@@ -42,21 +42,23 @@ export default function ProductExplorer({ intro, categories }: ProductExplorerPr
                     }`}
                   >
                     {isActive ? (
-                      <svg viewBox="0 0 8 10" className="h-2 w-1.5 shrink-0 fill-red-500">
+                      <svg key="arrow-active" viewBox="0 0 8 10" className="h-2 w-1.5 shrink-0 fill-red-500 animate-fade-slide-in-left">
                         <path d="M0 0L8 5L0 10z" />
                       </svg>
                     ) : (
                       <span className="w-1.5 shrink-0" />
                     )}
-                    {category.name}
+                    <span key={isActive ? "active" : "idle"} className={isActive ? "animate-active-pop" : ""}>
+                      {category.name}
+                    </span>
                   </button>
                 );
               })}
             </nav>
           </aside>
 
-          <div className="flex-1 min-w-0">
-            <div className="flex flex-col gap-6 md:flex-row md:items-start md:gap-10">
+          <div className="flex-1 min-w-0" key={activeCategory}>
+            <div className="animate-fade-slide-in flex flex-col gap-6 md:flex-row md:items-start md:gap-10">
               <div className="flex-1">
                 <h3 className="font-heading text-[18px] uppercase leading-[0.95] text-blue-500 lg:text-[28px]">
                   {current.heading.map((line, i) => (
@@ -84,8 +86,12 @@ export default function ProductExplorer({ intro, categories }: ProductExplorerPr
             </div>
 
             <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-              {current.subProducts.map((sub) => (
-                <div key={sub.title} className="flex flex-col overflow-hidden rounded-xl border border-[#e5e7eb] bg-white">
+              {current.subProducts.map((sub, i) => (
+                <div
+                  key={sub.title}
+                  className="animate-fade-slide-in flex flex-col overflow-hidden rounded-xl border border-[#e5e7eb] bg-white"
+                  style={{ animationDelay: `${i * 45}ms` }}
+                >
                   <div className="flex h-40 items-center justify-center bg-white p-4 lg:h-44">
                     <img src={sub.img} alt={sub.title} className="h-full w-full object-contain" />
                   </div>

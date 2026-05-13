@@ -10,7 +10,7 @@ export default function MakeInIndiaSection({ lionImage }: { lionImage: string })
             <img
               src={lionImage}
               alt="Make In India mechanical lion"
-              className="absolute max-w-none pointer-events-none"
+              className="absolute max-w-none pointer-events-none object-contain"
               style={{ height: "131.56%", left: "-0.04%", top: "-13.13%", width: "100.07%" }}
             />
           </div>

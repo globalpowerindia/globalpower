@@ -28,14 +28,14 @@ export default function ProductShowcase({ panels }: { panels: ShowcasePanel[] })
 
         {/* ── Panel 1: image/video left · blue card right ── */}
         {p1 && (
-          <div className="grid overflow-hidden rounded-sm lg:grid-cols-[0.97fr_1.28fr]">
-            <div className="relative min-h-62.5 lg:min-h-105">
+          <div className="grid overflow-hidden rounded-sm lg:h-84 lg:grid-cols-[0.97fr_1.28fr]">
+            <div className="relative min-h-64 lg:min-h-0 lg:h-full">
               <Media item={p1.media} alt={p1.productName} className={FILL} />
             </div>
 
-            <div className="flex min-h-62.5 flex-col justify-between bg-[#004f79] px-7 py-7 text-white lg:min-h-105 lg:px-8 lg:py-8">
+            <div className="flex min-h-64 flex-col justify-between bg-[#004f79] px-7 py-7 text-white lg:min-h-0 lg:h-full lg:px-8 lg:py-8">
               <div className="flex items-start justify-between gap-4">
-                <h2 className="max-w-107.5 font-heading text-[18px] uppercase leading-[0.95] lg:text-[32px]">
+                <h2 className="max-w-107.5 font-heading text-[18px] uppercase leading-[0.95] lg:text-[26px]">
                   {p1.heading.map((line, i) => (
                     <span key={i}>{line}{i < p1.heading.length - 1 && <br />}</span>
                   ))}
@@ -44,18 +44,18 @@ export default function ProductShowcase({ panels }: { panels: ShowcasePanel[] })
                   <img
                     src={p1.badge}
                     alt="Product badge"
-                    className="h-auto w-20 shrink-0 object-contain sm:w-36 lg:w-61.25"
+                    className="h-auto w-20 shrink-0 object-contain sm:w-28 lg:w-44"
                   />
                 )}
               </div>
 
-              <div className="mt-8 flex flex-col gap-6 lg:items-end">
+              <div className="mt-4 flex flex-col gap-4 lg:items-end">
                 {p1.description && (
-                  <p className="max-w-96.25 text-[15px] leading-normal text-[#9dc3d7] lg:text-right">
+                  <p className="max-w-96.25 text-[13px] leading-normal text-[#9dc3d7] lg:text-right">
                     {p1.description}
                   </p>
                 )}
-                <div className="inline-flex border-b border-white/80 pb-2 text-[17px] font-black uppercase tracking-[0.01em]">
+                <div className="inline-flex border-b border-white/80 pb-2 text-[14px] font-black uppercase tracking-[0.01em]">
                   {p1.productName}
                 </div>
               </div>
@@ -65,7 +65,7 @@ export default function ProductShowcase({ panels }: { panels: ShowcasePanel[] })
 
         {/* ── Panel 2: full-width · overlay · text left · badge top-right ── */}
         {p2 && (
-          <div className="relative min-h-80 overflow-hidden rounded-sm lg:min-h-108">
+          <div className="relative min-h-64 overflow-hidden rounded-sm lg:min-h-84">
             <Media item={p2.media} alt={p2.productName} className={FILL} />
             <div className="absolute inset-0 bg-black/36" />
 
@@ -98,7 +98,7 @@ export default function ProductShowcase({ panels }: { panels: ShowcasePanel[] })
 
         {/* ── Panel 3: full-width · overlay · centered text ── */}
         {p3 && (
-          <div className="relative min-h-66.25 overflow-hidden rounded-sm lg:min-h-88">
+          <div className="relative min-h-64 overflow-hidden rounded-sm lg:min-h-84">
             <Media item={p3.media} alt={p3.productName} className={FILL} />
             <div className="absolute inset-0 bg-black/28" />
 

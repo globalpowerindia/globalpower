@@ -6,6 +6,7 @@ import DealersHero from "@/components/DealersHero";
 import WhyPartner from "@/components/WhyPartner";
 import DealerEnquireForm from "@/components/DealerEnquireForm";
 import ContactCenter from "@/components/ContactCenter";
+import ScrollReveal from "@/components/ScrollReveal";
 import { getSiteContent } from "@/lib/site-content";
 
 export const metadata: Metadata = {
@@ -34,26 +35,34 @@ export default async function DealersPage() {
         <DealersHero image={content.dealers.heroImage} />
 
         {/* ── Partner With Us ── */}
-        <WhyPartner cards={content.dealers.partnerCards} />
+        <ScrollReveal>
+          <WhyPartner cards={content.dealers.partnerCards} />
+        </ScrollReveal>
 
         {/* ── Enquire Now ── */}
-        <DealerEnquireForm image={content.dealers.enquireFormImage} />
+        <ScrollReveal>
+          <DealerEnquireForm image={content.dealers.enquireFormImage} />
+        </ScrollReveal>
 
         {/* ── How It Works ── */}
         <section className="bg-light-500 py-7 lg:py-11.5">
           <div className="mx-auto max-w-360 px-4 sm:px-6 lg:px-17">
-            <h2 className="font-heading text-[18px] uppercase leading-none text-blue-500 lg:text-[32px]">
-              How It Works
-            </h2>
+            <ScrollReveal>
+              <h2 className="font-heading text-[18px] uppercase leading-none text-blue-500 lg:text-[32px]">
+                How It Works
+              </h2>
+            </ScrollReveal>
 
             <div className="mt-8 flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-4">
               {content.dealers.steps.map((step, i) => (
                 <Fragment key={step.n}>
-                  <div className="flex flex-1 flex-col items-center gap-2 text-center">
-                    <span className="font-heading text-[34px] text-blue-500 lg:text-[42px]">{step.n}</span>
-                    <p className="text-[13px] font-bold uppercase text-blue-500 lg:text-[14px]">{step.title}</p>
-                    <p className="text-[12px] leading-[1.4] text-dark-300 lg:text-[13px]">{step.desc}</p>
-                  </div>
+                  <ScrollReveal delay={120 + i * 100} className="flex-1">
+                    <div className="flex flex-col items-center gap-2 text-center">
+                      <span className="font-heading text-[34px] text-blue-500 lg:text-[42px]">{step.n}</span>
+                      <p className="text-[13px] font-bold uppercase text-blue-500 lg:text-[14px]">{step.title}</p>
+                      <p className="text-[12px] leading-[1.4] text-dark-300 lg:text-[13px]">{step.desc}</p>
+                    </div>
+                  </ScrollReveal>
                   {i < content.dealers.steps.length - 1 && <ArrowRight />}
                 </Fragment>
               ))}
@@ -62,7 +71,9 @@ export default async function DealersPage() {
         </section>
 
         {/* ── Contact Center ── */}
-        <ContactCenter contacts={content.contact.contacts} />
+        <ScrollReveal>
+          <ContactCenter contacts={content.contact.contacts} />
+        </ScrollReveal>
 
       </main>
       <Footer content={content.footer} />

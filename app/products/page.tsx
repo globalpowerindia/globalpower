@@ -6,6 +6,7 @@ import { Metadata } from "next";
 import TestimonialsSection from "@/components/sections/TestimonialsSection";
 import ProductExplorer from "@/components/ProductExplorer";
 import ProductHero from "@/components/ProductHero";
+import ScrollReveal from "@/components/ScrollReveal";
 import { getSiteContent } from "@/lib/site-content";
 
 export const metadata: Metadata = {
@@ -21,8 +22,12 @@ export default async function ProductsPage() {
       <Navbar />
       <main className="flex-1 bg-white pt-21 lg:pt-22">
         <ProductHero image={content.products.heroImage} />
-        <ProductExplorer intro={content.products.explorer.intro} categories={content.products.explorer.categories} />
-        <TestimonialsSection content={content.home.testimonials} />
+        <ScrollReveal>
+          <ProductExplorer intro={content.products.explorer.intro} categories={content.products.explorer.categories} />
+        </ScrollReveal>
+        <ScrollReveal>
+          <TestimonialsSection content={content.home.testimonials} />
+        </ScrollReveal>
       </main>
       <Footer content={content.footer} />
     </>

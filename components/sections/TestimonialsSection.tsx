@@ -1,5 +1,6 @@
 "use client";
 import type { SiteContent } from "@/lib/site-content";
+import ScrollReveal from "../ScrollReveal";
 
 export default function TestimonialsSection({
   content,
@@ -15,7 +16,7 @@ export default function TestimonialsSection({
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
         <div className="absolute inset-0 bg-black/10" />
-        
+
         <div className="absolute bottom-8 left-8 flex flex-col items-start uppercase leading-tight lg:bottom-[42px] lg:left-[64px]">
           <p className="font-heading text-3xl text-white lg:text-[42px]">
             {content.heroMetric}
@@ -51,44 +52,46 @@ export default function TestimonialsSection({
               </div>
             </div>
           </div>
+          <ScrollReveal>
+            <div
+              className="flex gap-4 overflow-x-auto pb-3 snap-x snap-mandatory no-scrollbar"
+              style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+            >
+              {content.reviews.map((r, i) => (
+                <div
+                  key={i}
+                  className="flex min-h-[330px] w-[282px] shrink-0 snap-start flex-col justify-between rounded-[18px] border border-[#cfd8de] bg-white p-6 lg:w-[286px]"
+                >
+                  <div>
+                    <h3 className="mb-4 font-heading text-[16px] uppercase leading-[1.02] tracking-tight text-black">
+                      {r.company}
+                    </h3>
+                    <p className="text-[14px] leading-[1.45] text-[#141414] opacity-90">
+                      {r.text}
+                    </p>
+                  </div>
 
-          <div
-            className="flex gap-4 overflow-x-auto pb-3 snap-x snap-mandatory no-scrollbar"
-            style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-          >
-            {content.reviews.map((r, i) => (
-              <div
-                key={i}
-                className="flex min-h-[330px] w-[282px] shrink-0 snap-start flex-col justify-between rounded-[18px] border border-[#cfd8de] bg-white p-6 lg:w-[286px]"
-              >
-                <div>
-                  <h3 className="mb-4 font-heading text-[16px] uppercase leading-[1.02] tracking-tight text-black">
-                    {r.company}
-                  </h3>
-                  <p className="text-[14px] leading-[1.45] text-[#141414] opacity-90">
-                    {r.text}
-                  </p>
-                </div>
-
-                <div className="mt-6 flex items-center gap-3">
-                  <img
-                    src={r.avatar}
-                    alt={r.author}
-                    className="h-[48px] w-[48px] rounded-[10px] object-cover"
-                  />
-                  <div className="flex flex-col">
-                    <span className="text-[14px] font-bold leading-tight text-[#141414] lg:text-[16px]">
-                      {r.author}
-                    </span>
-                    <span className="text-[12px] text-[#393939] lg:text-[13px]">
-                      {r.location}
-                    </span>
+                  <div className="mt-6 flex items-center gap-3">
+                    <img
+                      src={r.avatar}
+                      alt={r.author}
+                      className="h-[48px] w-[48px] rounded-[10px] object-cover"
+                    />
+                    <div className="flex flex-col">
+                      <span className="text-[14px] font-bold leading-tight text-[#141414] lg:text-[16px]">
+                        {r.author}
+                      </span>
+                      <span className="text-[12px] text-[#393939] lg:text-[13px]">
+                        {r.location}
+                      </span>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
-            <div className="w-2 shrink-0 lg:w-4" />
-          </div>
+              ))}
+              <div className="w-2 shrink-0 lg:w-4" />
+            </div>
+          </ScrollReveal>
+
         </div>
       </div>
 

@@ -1,3 +1,5 @@
+"use client";
+import { useRef, useEffect } from "react";
 import type { HighlightItem, MediaItem } from "@/lib/site-content";
 
 function Media({ item, className }: { item: MediaItem; className: string }) {
@@ -18,6 +20,34 @@ function Media({ item, className }: { item: MediaItem; className: string }) {
 }
 
 export default function ProductHighlights({ items }: { items: HighlightItem[] }) {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const pausedRef = useRef(false);
+  const rafRef = useRef(0);
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+
+    function tick() {
+      if (el && !pausedRef.current) {
+        el.scrollLeft += 0.6;
+        if (el.scrollLeft >= el.scrollWidth / 2) {
+          el.scrollLeft = 0;
+        }
+      }
+      rafRef.current = requestAnimationFrame(tick);
+    }
+
+    rafRef.current = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafRef.current);
+  }, []);
+
+  function handleWheel(e: React.WheelEvent) {
+    if (!scrollRef.current) return;
+    e.preventDefault();
+    scrollRef.current.scrollLeft += e.deltaY;
+  }
+
   return (
     <section className="bg-white py-12 lg:py-13.5" id="highlights">
       <div className="flex w-full flex-col items-center">
@@ -25,12 +55,18 @@ export default function ProductHighlights({ items }: { items: HighlightItem[] })
           Product Highlights
         </h2>
 
-        <div className="w-full">
-          <div className="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] scrollbar-none lg:justify-center lg:px-17">
-            {items.map((item, i) => (
+        <div
+          ref={scrollRef}
+          onWheel={handleWheel}
+          onMouseEnter={() => { pausedRef.current = true; }}
+          onMouseLeave={() => { pausedRef.current = false; }}
+          className="w-full overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] scrollbar-none"
+        >
+          <div className="flex gap-4 w-max px-4 sm:px-6 lg:px-17">
+            {[...items, ...items].map((item, i) => (
               <div
                 key={i}
-                className="group relative aspect-[0.7/1] w-59.5 shrink-0 snap-start overflow-hidden rounded-[14px] lg:h-97.5 lg:w-49.5 lg:aspect-auto"
+                className="group relative aspect-[0.7/1] w-64 shrink-0 overflow-hidden rounded-[14px] lg:aspect-auto lg:h-97.5 lg:w-60"
               >
                 <Media
                   item={item.media}
