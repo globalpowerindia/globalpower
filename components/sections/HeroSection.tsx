@@ -4,7 +4,7 @@ export default function HeroSection({ content }: { content: HeroContent }) {
   return (
     <section className="w-full">
       {/* Image — full bleed, taller on md+ to accommodate the overlay card */}
-      <div className="relative w-full">
+      <div className="relative w-full aspect-16/7 bg-blue-100">
         <img
           src={content.image}
           alt="Global Power Tools Showroom"

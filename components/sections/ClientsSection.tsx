@@ -8,7 +8,7 @@ export default function ClientsSection({ logos }: { logos: string[] }) {
         </h2>
 
         <div className="-mx-4 w-[calc(100%+32px)] overflow-hidden sm:-mx-6 sm:w-[calc(100%+48px)] lg:-mx-[68px] lg:w-[calc(100%+136px)]">
-          <div className="flex animate-marquee" style={{ gap: "8px" }}>
+          <div className="flex animate-marquee" style={{ gap: "8px", animationDuration: "12s" }}>
           {[...clientLogos, ...clientLogos].map((src, i) => (
             <div
               key={i}

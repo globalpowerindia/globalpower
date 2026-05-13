@@ -33,7 +33,7 @@ export default async function MakeInIndiaPage() {
     <>
       <Navbar />
       <main className="flex-1 bg-white pt-21 lg:pt-22">
-        <section className="relative w-full">
+        <section className="relative w-full aspect-16/5 bg-blue-100">
           <img
             src={page.heroImage}
             alt="Make in India – Global Power Tools"
