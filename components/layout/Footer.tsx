@@ -66,7 +66,7 @@ export default function Footer({ content }: { content: SiteContent["footer"] }) 
               rel="noopener noreferrer"
               className="text-[12px] text-[#1d1d1d] transition-colors hover:text-red-500"
             >
-              {content.credits}
+              {content.credits.split("mits")[0]}<span className="text-red-500">mits</span>
             </a>
           </div>
         </div>
