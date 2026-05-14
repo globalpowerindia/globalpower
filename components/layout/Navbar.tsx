@@ -14,7 +14,7 @@ import {
 
 const socialLinks = [
   { label: "Facebook", icon: FacebookIcon, href: "https://www.facebook.com/globalpowertools" },
-  { label: "Instagram", icon: InstagramIcon, href: "https://www.instagram.com/global_power_tools" },
+  { label: "Instagram", icon: InstagramIcon, href: "https://www.instagram.com/_global_power_tools_" },
   { label: "X", icon: TwitterIcon, href: "#" },
   { label: "YouTube", icon: YoutubeIcon, href: "https://www.youtube.com/@globalpower777" },
   { label: "LinkedIn", icon: LinkedinIcon, href: "https://www.linkedin.com/in/andrews-pious-066669290" },
