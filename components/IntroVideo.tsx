@@ -2,11 +2,9 @@
 import { useRef, useState, useEffect } from "react";
 
 export default function IntroVideo({ src }: { src: string }) {
-  const [shouldShow, setShouldShow] = useState(false);
-  const [videoReady, setVideoReady] = useState(false);
+  const [visible, setVisible] = useState(false);
   const [done, setDone] = useState(false);
   const overlayRef = useRef<HTMLDivElement>(null);
-  const shouldShowRef = useRef(false);
 
   useEffect(() => {
     const w = window as any;
@@ -22,14 +20,9 @@ export default function IntroVideo({ src }: { src: string }) {
     if (isReload || !hasSeen) {
       w.__gptShown = true;
       sessionStorage.setItem("gpt_intro_seen", "1");
-      shouldShowRef.current = true;
-      setShouldShow(true);
+      setVisible(true);
     }
   }, []);
-
-  function handleCanPlay() {
-    if (shouldShowRef.current) setVideoReady(true);
-  }
 
   function handleEnd() {
     const el = overlayRef.current;
@@ -40,15 +33,10 @@ export default function IntroVideo({ src }: { src: string }) {
     setTimeout(() => setDone(true), 900);
   }
 
-  if (!shouldShow || done) return null;
+  if (!visible || done) return null;
 
   return (
-    <div
-      ref={overlayRef}
-      className="fixed inset-0 z-9999 bg-black"
-      // Invisible until video is buffered enough to play — no black wait screen
-      style={{ opacity: videoReady ? 1 : 0, pointerEvents: videoReady ? "auto" : "none" }}
-    >
+    <div ref={overlayRef} className="fixed inset-0 z-9999 bg-black">
       <video
         src={src}
         autoPlay
@@ -56,7 +44,6 @@ export default function IntroVideo({ src }: { src: string }) {
         playsInline
         preload="auto"
         className="h-full w-full object-cover"
-        onCanPlay={handleCanPlay}
         onEnded={handleEnd}
       />
     </div>
