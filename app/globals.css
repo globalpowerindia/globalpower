@@ -76,7 +76,7 @@ body {
   100% { transform: rotateY(360deg); }
 }
 .animate-flip3d {
-  animation: flip3d 4s linear infinite;
+  animation: flip3d 8s linear infinite;
   transform-style: preserve-3d;
 }
 

@@ -1,3 +1,4 @@
+import IntroVideo from "@/components/IntroVideo";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import HeroSection from "@/components/sections/HeroSection";
@@ -19,6 +20,8 @@ export default async function HomePage() {
 
   return (
     <>
+      {!!content.launchVideo && <link rel="preload" as="video" href={content.launchVideo} />}
+      {!!content.launchVideo && <IntroVideo src={content.launchVideo} />}
       <Navbar />
       <main className="flex-1 pt-21 lg:pt-22">
         {/* Hero — no reveal, visible immediately */}

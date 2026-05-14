@@ -1,12 +1,16 @@
 "use client";
 import type { SiteContent } from "@/lib/site-content";
 import ScrollReveal from "../ScrollReveal";
+import { useScrollCarousel } from "@/hooks/useScrollCarousel";
+import { CarouselArrow } from "@/components/ui/CarouselArrow";
 
 export default function TestimonialsSection({
   content,
 }: {
   content: SiteContent["home"]["testimonials"];
 }) {
+  const { ref, canLeft, canRight, scrollTo, dragProps } = useScrollCarousel(300);
+
   return (
     <section className="flex flex-col overflow-hidden lg:min-h-[580px] lg:flex-row">
       <div className="relative min-h-[360px] w-full lg:w-[38%] lg:min-h-full">
@@ -53,11 +57,14 @@ export default function TestimonialsSection({
             </div>
           </div>
           <ScrollReveal>
-            <div
-              data-lenis-prevent
-              className="flex gap-4 overflow-x-auto pb-3 snap-x snap-mandatory no-scrollbar"
-              style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-            >
+            <div className="relative">
+              {canLeft && <CarouselArrow dir="left" onClick={() => scrollTo("left")} />}
+              <div
+                ref={ref}
+                {...dragProps}
+                data-lenis-prevent
+                className="flex gap-4 overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] scrollbar-none"
+              >
               {content.reviews.map((r, i) => (
                 <div
                   key={i}
@@ -90,17 +97,13 @@ export default function TestimonialsSection({
                 </div>
               ))}
               <div className="w-2 shrink-0 lg:w-4" />
+              </div>
+              {canRight && <CarouselArrow dir="right" onClick={() => scrollTo("right")} />}
             </div>
           </ScrollReveal>
 
         </div>
       </div>
-
-      <style jsx>{`
-        .no-scrollbar::-webkit-scrollbar {
-          display: none;
-        }
-      `}</style>
     </section>
   );
 }

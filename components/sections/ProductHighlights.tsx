@@ -30,7 +30,7 @@ export default function ProductHighlights({ items }: { items: HighlightItem[] })
 
     function tick() {
       if (el && !pausedRef.current) {
-        el.scrollLeft += 0.6;
+        el.scrollLeft += 1;
         if (el.scrollLeft >= el.scrollWidth / 2) {
           el.scrollLeft = 0;
         }
@@ -39,14 +39,18 @@ export default function ProductHighlights({ items }: { items: HighlightItem[] })
     }
 
     rafRef.current = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafRef.current);
-  }, []);
 
-  function handleWheel(e: React.WheelEvent) {
-    if (!scrollRef.current) return;
-    e.preventDefault();
-    scrollRef.current.scrollLeft += e.deltaY;
-  }
+    const wheelHandler = (e: WheelEvent) => {
+      e.preventDefault();
+      el.scrollLeft += e.deltaY;
+    };
+    el.addEventListener("wheel", wheelHandler, { passive: false });
+
+    return () => {
+      cancelAnimationFrame(rafRef.current);
+      el.removeEventListener("wheel", wheelHandler);
+    };
+  }, []);
 
   return (
     <section className="bg-white py-12 lg:py-13.5" id="highlights">
@@ -57,7 +61,6 @@ export default function ProductHighlights({ items }: { items: HighlightItem[] })
 
         <div
           ref={scrollRef}
-          onWheel={handleWheel}
           onMouseEnter={() => { pausedRef.current = true; }}
           onMouseLeave={() => { pausedRef.current = false; }}
           data-lenis-prevent
