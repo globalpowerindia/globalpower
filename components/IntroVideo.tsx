@@ -8,20 +8,19 @@ export default function IntroVideo({ src }: { src: string }) {
 
   useEffect(() => {
     const w = window as any;
+    // __gptIP is set once by the inline script on every hard load.
+    // If the session didn't start on the homepage, never show the video.
     const initPath = w.__gptIP as string | undefined;
     const startedOnHome = initPath === "/" || !initPath;
     if (!startedOnHome) return;
+
+    // __gptShown is an in-memory flag — resets on every hard load.
+    // If already set, IntroVideo has mounted before in this JS session
+    // meaning the user navigated back; don't show again.
     if (w.__gptShown) return;
 
-    const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming;
-    const isReload = nav?.type === "reload";
-    const hasSeen = sessionStorage.getItem("gpt_intro_seen");
-
-    if (isReload || !hasSeen) {
-      w.__gptShown = true;
-      sessionStorage.setItem("gpt_intro_seen", "1");
-      setVisible(true);
-    }
+    w.__gptShown = true;
+    setVisible(true);
   }, []);
 
   function handleEnd() {
