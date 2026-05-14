@@ -17,6 +17,7 @@ export default function IntroVideo({ src }: { src: string }) {
     // __gptShown is an in-memory flag — resets on every hard load.
     // If already set, IntroVideo has mounted before in this JS session
     // meaning the user navigated back; don't show again.
+    
     if (w.__gptShown) return;
 
     w.__gptShown = true;
