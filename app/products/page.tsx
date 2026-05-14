@@ -14,8 +14,9 @@ export const metadata: Metadata = {
   description: "Browse our wide range of professional-grade power tools.",
 };
 
-export default async function ProductsPage() {
+export default async function ProductsPage({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
   const content = await getSiteContent();
+  const { category } = await searchParams;
 
   return (
     <>
@@ -23,7 +24,7 @@ export default async function ProductsPage() {
       <main className="flex-1 bg-white pt-21 lg:pt-22">
         <ProductHero image={content.products.heroImage} />
         <ScrollReveal>
-          <ProductExplorer intro={content.products.explorer.intro} categories={content.products.explorer.categories} />
+          <ProductExplorer intro={content.products.explorer.intro} categories={content.products.explorer.categories} initialCategory={category} />
         </ScrollReveal>
         <ScrollReveal>
           <TestimonialsSection content={content.home.testimonials} />

@@ -6,10 +6,13 @@ import type { ProductCategory } from "@/lib/site-content";
 type ProductExplorerProps = {
   intro: string;
   categories: ProductCategory[];
+  initialCategory?: string;
 };
 
-export default function ProductExplorer({ intro, categories }: ProductExplorerProps) {
-  const [activeCategory, setActiveCategory] = useState(categories[0]?.name ?? "");
+export default function ProductExplorer({ intro, categories, initialCategory }: ProductExplorerProps) {
+  const [activeCategory, setActiveCategory] = useState(
+    categories.find((c) => c.name === initialCategory)?.name ?? categories[0]?.name ?? ""
+  );
   const current = categories.find((category) => category.name === activeCategory) ?? categories[0];
 
   if (!current) {

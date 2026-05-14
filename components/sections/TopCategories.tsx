@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import type { CategoryCard } from "@/lib/site-content";
 
 export default function TopCategories({ categories }: { categories: CategoryCard[] }) {
@@ -13,8 +14,9 @@ export default function TopCategories({ categories }: { categories: CategoryCard
       <div data-lenis-prevent className="overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] scrollbar-none -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-17 lg:px-17">
         <div className="flex gap-4 w-max">
           {categories.map((cat) => (
-            <div
+            <Link
               key={cat.name}
+              href={`/products?category=${encodeURIComponent(cat.name)}`}
               className="relative bg-white rounded-2xl flex flex-col gap-3 items-start pt-5 pb-4 px-4 w-52 sm:w-56 lg:w-62 shrink-0 group cursor-pointer"
             >
               {/* Best Seller ribbon */}
@@ -53,7 +55,7 @@ export default function TopCategories({ categories }: { categories: CategoryCard
               <button className="w-full h-10 bg-blue-100 border border-blue-400 rounded-lg flex items-center justify-center px-4 font-['Manrope',sans-serif] font-bold text-blue-400 text-[12px] lg:text-[13px] leading-none whitespace-nowrap hover:bg-blue-400 hover:text-white transition-colors duration-300 shrink-0">
                 Learn More
               </button>
-            </div>
+            </Link>
           ))}
         </div>
       </div>
