@@ -66,7 +66,7 @@ export default function NewsSection({ articles }: { articles: NewsArticle[] }) {
           href="/news"
           className="inline-flex items-center gap-2 rounded-[4px] bg-[#e34a33] px-6 py-[14px] text-[13px] font-extrabold uppercase text-white transition-colors hover:bg-[#b52d1f]"
         >
-          <img src={shoppingBagIcon} alt="" className="w-6 h-6 object-contain" />
+          {/* <img src={shoppingBagIcon} alt="" className="w-6 h-6 object-contain" /> */}
           View All Updates
         </Link>
       </div>

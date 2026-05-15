@@ -55,9 +55,10 @@ export default function SupportForm({ image }: { image: string }) {
       </div>
 
       {/* Blue panel */}
-      <div className="bg-blue-500 flex flex-col lg:flex-row">
+      <div className="bg-blue-500">
+        <div className="mx-auto max-w-360 flex flex-col px-4 sm:px-6 lg:flex-row lg:px-17">
         {/* Form side */}
-        <div className="flex-1 px-4 py-8 sm:px-6 lg:px-18.75 lg:py-7.5">
+        <div className="flex-1 py-8 lg:py-7.5 lg:pr-12">
           <h3 className="font-heading text-[20px] uppercase text-white lg:text-[26px]">
             How Can We Help You?
           </h3>
@@ -143,8 +144,9 @@ export default function SupportForm({ image }: { image: string }) {
           <img
             src={image}
             alt="Support technician"
-            className="absolute inset-0 w-full h-full object-cover rounded-sm p-3 lg:p-6"
+            className="absolute inset-0 w-full h-full object-cover"
           />
+        </div>
         </div>
       </div>
     </section>
