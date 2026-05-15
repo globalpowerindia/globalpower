@@ -132,7 +132,7 @@ export default function SupportForm({ image }: { image: string }) {
                 disabled={status === "loading"}
                 className="flex w-fit items-center gap-2 rounded-sm bg-red-500 px-5 py-3 text-[15px] font-extrabold uppercase text-white hover:bg-[#b52d1f] transition-colors disabled:opacity-60"
               >
-                <img src={imgSubmitIcon} alt="" className="h-5 w-5 object-contain" />
+                {/* <img src={imgSubmitIcon} alt="" className="h-5 w-5 object-contain" /> */}
                 {status === "loading" ? "Sending…" : "Submit"}
               </button>
             </form>

@@ -160,7 +160,7 @@ export default async function AboutPage() {
                     href="/dealers-connect"
                     className="mt-7 inline-flex w-fit items-center gap-2 rounded-sm bg-red-500 px-6 py-3 text-[13px] font-extrabold uppercase text-white transition-colors hover:bg-[#b52d1f] lg:text-[15px]"
                   >
-                    <img src={about.wholesaleCtaIcon} alt="" className="h-5 w-5 object-contain" />
+                    {/* <img src={about.wholesaleCtaIcon} alt="" className="h-5 w-5 object-contain" /> */}
                     Become A Dealer
                   </a>
                 </div>
