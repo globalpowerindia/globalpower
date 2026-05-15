@@ -64,7 +64,7 @@ export default async function HomePage() {
         </ScrollReveal>
 
         <ScrollReveal>
-          <ContactSection />
+          <ContactSection contacts={content.contact.contacts} faqs={content.contact.faqs} />
         </ScrollReveal>
       </main>
       <Footer content={content.footer} />

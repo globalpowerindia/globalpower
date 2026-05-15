@@ -49,7 +49,11 @@ export default function Footer({ content }: { content: SiteContent["footer"] }) 
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#dde5ea] py-5">
           <div className="flex flex-col gap-2 text-[#0d517d]">
             <p className="text-[12px] text-[#4a4a4a]">{content.openingHoursLabel}</p>
-            <span className="font-heading text-[14px] uppercase leading-none sm:text-[14px]">{content.openingHours}</span>
+            <div className="flex flex-col gap-0.5">
+              {(Array.isArray(content.openingHours) ? content.openingHours : [content.openingHours]).filter(Boolean).map((line, i) => (
+                <span key={i} className="font-heading text-[14px] uppercase leading-none">{line}</span>
+              ))}
+            </div>
           </div>
           <div className="flex items-center gap-10">
             <img src={content.gemLogo} alt="GeM" className="h-14 max-w-24 object-contain" />

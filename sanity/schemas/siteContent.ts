@@ -239,6 +239,22 @@ export const siteContentSchema = defineType({
           type: "array",
           of: [{ type: "contactMethod" }],
         }),
+        defineField({
+          name: "faqs",
+          title: "FAQs",
+          type: "array",
+          of: [
+            {
+              type: "object",
+              fields: [
+                defineField({ name: "question", title: "Question", type: "string" }),
+                defineField({ name: "answer", title: "Answer", type: "text", rows: 3 }),
+                defineField({ name: "defaultOpen", title: "Open by default", type: "boolean", initialValue: false }),
+              ],
+              preview: { select: { title: "question" } },
+            },
+          ],
+        }),
       ],
     }),
 
@@ -283,7 +299,13 @@ export const siteContentSchema = defineType({
         defineField({ name: "usefulLinks", title: "Useful Links", type: "array", of: [{ type: "footerLink" }] }),
         defineField({ name: "policyLinks", title: "Policy Links", type: "array", of: [{ type: "footerLink" }] }),
         defineField({ name: "openingHoursLabel", title: "Opening Hours Label", type: "string" }),
-        defineField({ name: "openingHours", title: "Opening Hours", type: "string" }),
+        defineField({
+          name: "openingHours",
+          title: "Opening Hours",
+          description: "Each line is shown separately (e.g. \"Mon–Fri: 9am–7pm\", \"Sat: 9am–5pm\").",
+          type: "array",
+          of: [{ type: "string" }],
+        }),
         defineField({ name: "gemLogo", title: "GeM Logo", type: "image" }),
         defineField({ name: "indiamartLogo", title: "IndiaMART Logo", type: "image" }),
         defineField({ name: "copyright", title: "Copyright", type: "string" }),

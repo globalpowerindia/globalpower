@@ -3,13 +3,24 @@ import type { HeroContent } from "@/lib/site-content";
 export default function HeroSection({ content }: { content: HeroContent }) {
   return (
     <section className="w-full">
-      {/* Image — full bleed, taller on md+ to accommodate the overlay card */}
       <div className="relative w-full aspect-16/7 bg-blue-100">
-        <img
-          src={content.image}
-          alt="Global Power Tools Showroom"
-          className="w-full h-auto block pointer-events-none"
-        />
+        {content.video ? (
+          <video
+            src={content.video}
+            poster={content.videoPoster}
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="w-full h-full object-cover block pointer-events-none"
+          />
+        ) : (
+          <img
+            src={content.image}
+            alt="Global Power Tools Showroom"
+            className="w-full h-auto block pointer-events-none"
+          />
+        )}
 
         {/* Overlay card — md and up only */}
         <div className="hidden md:block absolute left-6 top-1/2 z-10 -translate-y-1/2 w-82.5 lg:left-5.5 lg:w-125">

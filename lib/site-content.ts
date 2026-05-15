@@ -27,8 +27,16 @@ export type ContactMethod = {
   href: string;
 };
 
+export type FAQ = {
+  question: string;
+  answer: string;
+  defaultOpen?: boolean;
+};
+
 export type HeroContent = {
   image: string;
+  video?: string;
+  videoPoster?: string;
   badge: string;
   title: string[];
   description: string;
@@ -184,6 +192,7 @@ export type SiteContent = {
     heroImage: string;
     supportFormImage: string;
     contacts: ContactMethod[];
+    faqs: FAQ[];
   };
   dealers: {
     heroImage: string;
@@ -199,7 +208,7 @@ export type SiteContent = {
     usefulLinks: FooterLink[];
     policyLinks: FooterLink[];
     openingHoursLabel: string;
-    openingHours: string;
+    openingHours: string[];
     gemLogo: string;
     indiamartLogo: string;
     copyright: string;
@@ -661,6 +670,12 @@ export const fallbackSiteContent: SiteContent = {
         href: "https://maps.google.com",
       },
     ],
+    faqs: [
+      { question: "What is your warranty policy?", answer: "All tools normally have 6 months guaranteed warranty.", defaultOpen: true },
+      { question: "How to claim warranty?", answer: "Visit our store or contact us at +91 79428 02558 with your purchase invoice. We process claims within 3–5 working days." },
+      { question: "How to find nearest service center?", answer: "Call +91 79428 02558 or email hello@globalpowertools.in and we will direct you to the nearest authorized service center." },
+      { question: "How to contact for bulk orders?", answer: "Contact us with your invoice and tool details either by phone or by visiting our store in Ernakulam." },
+    ],
   },
   dealers: {
     heroImage: "/DealersHero.png",
@@ -741,7 +756,7 @@ export const fallbackSiteContent: SiteContent = {
       { label: "Terms of Service", href: "#" },
     ],
     openingHoursLabel: "Opening Hours",
-    openingHours: "Monday To Saturday -  9.00 Am To 7.00 Pm",
+    openingHours: ["Monday To Saturday - 9.00 Am To 7.00 Pm"],
     gemLogo: "https://www.figma.com/api/mcp/asset/ef1607a9-f673-449a-87e2-8530f0645a03",
     indiamartLogo: "https://www.figma.com/api/mcp/asset/71f61815-6b07-408d-8bad-5b61c15bcf5d",
     copyright: "© 2026 Global Power . All Rights Reserved",
