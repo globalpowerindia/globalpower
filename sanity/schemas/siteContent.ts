@@ -179,6 +179,14 @@ export const siteContentSchema = defineType({
       type: "object",
       fields: [
         defineField({ name: "heroImage", title: "Hero Image", type: "image" }),
+        defineField({
+          name: "heroVideo",
+          title: "Hero Video",
+          description: "If set, replaces the hero image with an autoplaying video.",
+          type: "file",
+          options: { accept: "video/*" },
+        }),
+        defineField({ name: "heroVideoPoster", title: "Hero Video Poster", description: "Thumbnail shown before the video loads.", type: "image" }),
         defineField({ name: "lionImage", title: "Lion / Make-in-India Emblem", type: "image" }),
         defineField({ name: "verifiedIcon", title: "Verified Icon", type: "image" }),
         defineField({ name: "factoryImage", title: "Factory Image", type: "image" }),

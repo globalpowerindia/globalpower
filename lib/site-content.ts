@@ -171,6 +171,8 @@ export type SiteContent = {
   };
   makeInIndia: {
     heroImage: string;
+    heroVideo?: string;
+    heroVideoPoster?: string;
     lionImage: string;
     verifiedIcon: string;
     factoryImage: string;

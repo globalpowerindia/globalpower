@@ -1,6 +1,6 @@
-import Link from "next/link";
 import Image from "next/image";
-import type { FooterLink, PromiseIconKey, SiteContent } from "@/lib/site-content";
+import type { PromiseIconKey, SiteContent } from "@/lib/site-content";
+import FooterLinksAccordion from "./FooterLinksAccordion";
 
 const iconMap: Record<PromiseIconKey, string> = {
   value: "/award.svg",
@@ -41,9 +41,9 @@ export default function Footer({ content }: { content: SiteContent["footer"] }) 
             <p className="max-w-[275px] text-[13px] leading-[1.45] text-[#2f2f2f]">{content.description}</p>
           </div>
 
-          <FooterLinks title="Quick Links" links={content.quickLinks} />
-          <FooterLinks title="Useful Links" links={content.usefulLinks} />
-          <FooterLinks title="Policy and Terms" links={content.policyLinks} />
+          <FooterLinksAccordion title="Quick Links" links={content.quickLinks} />
+          <FooterLinksAccordion title="Useful Links" links={content.usefulLinks} />
+          <FooterLinksAccordion title="Policy and Terms" links={content.policyLinks} />
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#dde5ea] py-5">
@@ -76,22 +76,5 @@ export default function Footer({ content }: { content: SiteContent["footer"] }) 
         </div>
       </div>
     </footer>
-  );
-}
-
-function FooterLinks({ title, links }: { title: string; links: FooterLink[] }) {
-  return (
-    <div>
-      <h3 className="font-heading text-[15px] uppercase leading-none text-[#0d517d]">{title}</h3>
-      <ul className="mt-5 flex flex-col gap-2">
-        {links.map((link) => (
-          <li key={link.label}>
-            <Link href={link.href} className="text-[13px] font-semibold text-[#1f1f1f] transition-colors hover:text-[#d83a29]">
-              {link.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
   );
 }

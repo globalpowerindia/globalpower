@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import type { ProductCategory } from "@/lib/site-content";
 
 type ProductExplorerProps = {
@@ -14,10 +14,19 @@ export default function ProductExplorer({ intro, categories, initialCategory }: 
     categories.find((c) => c.name === initialCategory)?.name ?? categories[0]?.name ?? ""
   );
   const current = categories.find((category) => category.name === activeCategory) ?? categories[0];
+  const pillRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
+  const stripRef = useRef<HTMLDivElement>(null);
 
-  if (!current) {
-    return null;
-  }
+  // Auto-scroll active pill to centre of the strip
+  useEffect(() => {
+    const pill = pillRefs.current.get(activeCategory);
+    const strip = stripRef.current;
+    if (!pill || !strip) return;
+    const scrollTarget = pill.offsetLeft - strip.offsetWidth / 2 + pill.offsetWidth / 2;
+    strip.scrollTo({ left: scrollTarget, behavior: "smooth" });
+  }, [activeCategory]);
+
+  if (!current) return null;
 
   return (
     <section className="bg-white py-7 lg:py-11.5">
@@ -29,13 +38,52 @@ export default function ProductExplorer({ intro, categories, initialCategory }: 
           {intro}
         </p>
         <hr className="mt-6 border-[#e8e8e8]" />
+      </div>
 
-        <div className="mt-8 flex flex-col gap-8 lg:flex-row lg:gap-14">
-          <aside className="w-full shrink-0 lg:w-44">
+      {/* Mobile: sticky pill strip with fade-gradient scroll hints */}
+      <div className="sticky top-21 z-20 bg-white/95 shadow-[0_2px_10px_rgba(0,0,0,0.07)] backdrop-blur-sm lg:hidden">
+        <div className="relative mx-auto max-w-360">
+          {/* Left fade hint */}
+          <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-10 bg-linear-to-r from-white/90 to-transparent" />
+          {/* Right fade hint */}
+          <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-10 bg-linear-to-l from-white/90 to-transparent" />
+
+          <div
+            ref={stripRef}
+            className="flex gap-2 overflow-x-auto px-4 py-3"
+            style={{ scrollbarWidth: "none" }}
+          >
+            {categories.map((category) => {
+              const isActive = category.name === activeCategory;
+              return (
+                <button
+                  key={category.name}
+                  ref={(el) => {
+                    if (el) pillRefs.current.set(category.name, el);
+                    else pillRefs.current.delete(category.name);
+                  }}
+                  onClick={() => setActiveCategory(category.name)}
+                  className={`shrink-0 rounded-full border px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-wide transition-all duration-200 ${
+                    isActive
+                      ? "border-red-500 bg-red-500 text-white shadow-[0_2px_10px_rgba(216,58,41,0.35)]"
+                      : "border-[#d4dde4] bg-white text-blue-500"
+                  }`}
+                >
+                  {category.name}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      <div className="mx-auto max-w-360 px-4 sm:px-6 lg:px-17">
+        <div className="mt-6 flex flex-col gap-8 lg:mt-8 lg:flex-row lg:gap-14">
+          {/* Desktop: vertical sidebar */}
+          <aside className="hidden shrink-0 lg:block lg:w-44">
             <nav className="flex flex-col gap-4">
               {categories.map((category) => {
                 const isActive = category.name === activeCategory;
-
                 return (
                   <button
                     key={category.name}
@@ -92,7 +140,7 @@ export default function ProductExplorer({ intro, categories, initialCategory }: 
               {current.subProducts.map((sub, i) => (
                 <div
                   key={sub.title}
-                  className="animate-fade-slide-in flex flex-col overflow-hidden rounded-xl border border-[#e5e7eb] bg-white"
+                  className="animate-fade-slide-in flex flex-col overflow-hidden rounded-xl border border-[#e5e7eb] bg-white transition-transform duration-150 active:scale-[0.97]"
                   style={{ animationDelay: `${i * 45}ms` }}
                 >
                   <div className="flex h-40 items-center justify-center bg-white p-4 lg:h-44">

@@ -34,11 +34,23 @@ export default async function MakeInIndiaPage() {
       <Navbar />
       <main className="flex-1 bg-white pt-21 lg:pt-22">
         <section className="relative w-full aspect-16/5 bg-blue-100">
-          <img
-            src={page.heroImage}
-            alt="Make in India – Global Power Tools"
-            className="w-full h-auto block pointer-events-none"
-          />
+          {page.heroVideo ? (
+            <video
+              src={page.heroVideo}
+              poster={page.heroVideoPoster}
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="w-full h-full object-cover block pointer-events-none"
+            />
+          ) : (
+            <img
+              src={page.heroImage}
+              alt="Make in India – Global Power Tools"
+              className="w-full h-auto block pointer-events-none"
+            />
+          )}
         </section>
 
         <section className="py-6 lg:py-8">
