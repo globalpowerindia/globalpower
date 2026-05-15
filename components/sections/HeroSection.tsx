@@ -23,7 +23,7 @@ export default function HeroSection({ content }: { content: HeroContent }) {
         )}
 
         {/* Overlay card — md and up only */}
-        <div className="hidden md:block absolute left-6 top-2/3 z-10 translate-y-[-5%] w-82.5 lg:left-5.5 lg:w-125">
+        <div className="hidden md:block absolute left-6 bottom-4 z-10 w-82.5 lg:left-5.5 lg:bottom-5 lg:w-125">
           <HeroCard content={content} />
         </div>
       </div>
