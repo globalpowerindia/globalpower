@@ -176,6 +176,8 @@ export type SiteContent = {
     lionImage: string;
     verifiedIcon: string;
     factoryImage: string;
+    factoryVideo?: string;
+    factoryVideoPoster?: string;
     introTitle: string;
     introCopy: string;
     builtTitle: string;

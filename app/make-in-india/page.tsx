@@ -113,7 +113,19 @@ export default async function MakeInIndiaPage() {
 
             <ScrollReveal delay={150}>
               <div className="mt-4 h-44 w-full overflow-hidden rounded-2xl lg:h-105">
-                <img src={page.factoryImage} alt="Manufacturing facility" className="h-full w-full object-cover" />
+                {page.factoryVideo ? (
+                  <video
+                    src={page.factoryVideo}
+                    poster={page.factoryVideoPoster}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <img src={page.factoryImage} alt="Manufacturing facility" className="h-full w-full object-cover" />
+                )}
               </div>
             </ScrollReveal>
           </div>

@@ -8,9 +8,9 @@ export default function AboutSection({ image }: { image: string }) {
                 Your Trusted Partner For Superior Tools
               </h2>
               <p className="mt-5 text-[15px] leading-[1.45] text-[#2f2f2f] lg:text-[18px]">
-                <strong className="font-bold">New India Engineering Stores (NIES)</strong>{" "}
+                <strong className="font-bold">Global Power India</strong>{" "}
                 is a renowned and trusted name in the power tools and equipment manufacturing industry in South India.
-                With over 30 years of dedicated service and industry expertise, NIES has established itself as a leader
+                With over 30 years of dedicated service and industry expertise, Global Power India has established itself as a leader
                 in providing high-quality tools and equipment solutions to its customers.
               </p>
           </div>

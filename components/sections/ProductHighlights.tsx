@@ -41,8 +41,10 @@ export default function ProductHighlights({ items }: { items: HighlightItem[] })
     rafRef.current = requestAnimationFrame(tick);
 
     const wheelHandler = (e: WheelEvent) => {
-      e.preventDefault();
-      el.scrollLeft += e.deltaY;
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+        e.preventDefault();
+        el.scrollLeft += e.deltaX;
+      }
     };
     el.addEventListener("wheel", wheelHandler, { passive: false });
 
