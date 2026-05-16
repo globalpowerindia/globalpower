@@ -56,7 +56,7 @@ export async function POST(req: Request) {
           <p style="margin:0 0 6px;font-size:14px;color:#747474">Phone / WhatsApp</p>
           <p style="margin:0;font-size:16px;font-weight:600;color:#004f79">+91 79428 02558</p>
           <p style="margin:12px 0 6px;font-size:14px;color:#747474">Email</p>
-          <p style="margin:0;font-size:16px;font-weight:600;color:#004f79">hello@globalpowertools.in</p>
+          <p style="margin:0;font-size:16px;font-weight:600;color:#004f79">salesdept@niesglobal.in</p>
         </div>
         <p style="font-size:14px;color:#747474;margin-top:24px">Warm regards,<br/><strong style="color:#004f79">Support Team · Global Power Tools</strong></p>
       </div>
