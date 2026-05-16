@@ -29,7 +29,7 @@ export default function MakeInIndiaSection({ lionImage }: { lionImage: string })
               Engineering India&apos;s Industrial Future
             </h2>
               <p className="text-[15px] leading-[1.45] text-[#2f2f2f] lg:text-[18px]">
-              At Global India Power Tools Company, the spirit of Make in India is deeply integrated into our
+              At Global Power India Tools Company, the spirit of Make in India is deeply integrated into our
               manufacturing, innovation, and supply chain ecosystem. We are committed to building high-performance
               industrial products and power solutions that are designed, assembled, and supported in India with
               uncompromised quality standards.
