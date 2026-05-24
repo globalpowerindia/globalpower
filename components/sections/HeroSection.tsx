@@ -1,10 +1,13 @@
 import type { HeroContent } from "@/lib/site-content";
+import HeroSlideshow from "./HeroSlideshow";
 
 export default function HeroSection({ content }: { content: HeroContent }) {
   return (
     <section className="w-full">
-      <div className="relative w-full aspect-16/7 bg-blue-100">
-        {content.video ? (
+      <div className="relative w-full aspect-16/7 overflow-hidden bg-blue-100">
+        {content.slides && content.slides.length > 0 ? (
+          <HeroSlideshow slides={content.slides} />
+        ) : content.video ? (
           <video
             src={content.video}
             poster={content.videoPoster}

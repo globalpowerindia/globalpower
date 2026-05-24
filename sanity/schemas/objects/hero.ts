@@ -5,10 +5,17 @@ export const heroSchema = defineType({
   title: "Hero",
   type: "object",
   fields: [
-    defineField({ name: "image", title: "Background Image", type: "image" }),
+    defineField({
+      name: "slides",
+      title: "Slideshow (Multiple Images / Videos)",
+      description: "Upload multiple images or videos for an auto-sliding hero background. When set, replaces the single Image / Video fields below.",
+      type: "array",
+      of: [{ type: "mediaItem" }],
+    }),
+    defineField({ name: "image", title: "Background Image (single)", type: "image" }),
     defineField({
       name: "video",
-      title: "Background Video",
+      title: "Background Video (single)",
       description: "Optional. If set, plays as the hero background instead of the image.",
       type: "file",
       options: { accept: "video/*" },

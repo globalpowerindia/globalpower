@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
+import AboutHeroSlideshow from "@/components/sections/AboutHeroSlideshow";
 import { getSiteContent } from "@/lib/site-content";
 
 export const metadata: Metadata = {
@@ -18,13 +19,19 @@ export default async function AboutPage() {
     <>
       <Navbar />
       <main className="flex-1 bg-white pt-21 lg:pt-22">
-        <section className="relative w-full aspect-16/5 bg-blue-100">
-          <img
-            src={about.heroImage}
-            alt="Global Power Tools team"
-            className="w-full h-auto block pointer-events-none"
-          />
-        </section>
+        {about.heroImages && about.heroImages.length > 0 ? (
+          <section className="relative w-full aspect-16/5 overflow-hidden bg-blue-100">
+            <AboutHeroSlideshow images={about.heroImages} />
+          </section>
+        ) : (
+          <section className="relative w-full aspect-16/5 bg-blue-100">
+            <img
+              src={about.heroImage}
+              alt="Global Power Tools team"
+              className="w-full h-auto block pointer-events-none"
+            />
+          </section>
+        )}
 
         <section className="py-7 lg:py-11.5">
           <div className="mx-auto max-w-360 px-4 sm:px-6 lg:px-17">
@@ -175,7 +182,7 @@ export default async function AboutPage() {
               <div className="flex flex-wrap items-center justify-center gap-8 lg:gap-12">
                 {about.certifications.map(({ src, alt }) => (
                   <div key={alt} className="flex items-center justify-center">
-                    <img src={src} alt={alt} className="h-20 max-w-35 object-contain lg:h-28 lg:max-w-45" />
+                    <img src={src} alt={alt} className="h-15 max-w-25 object-contain lg:h-15 lg:max-w-25" />
                   </div>
                 ))}
               </div>

@@ -4,6 +4,18 @@ export const siteContentSchema = defineType({
   name: "siteContent",
   title: "Site Content",
   type: "document",
+
+  groups: [
+    { name: "global",      title: "Global Settings", default: true },
+    { name: "home",        title: "Home" },
+    { name: "products",    title: "Products" },
+    { name: "about",       title: "About Us" },
+    { name: "makeInIndia", title: "Make in India" },
+    { name: "contact",     title: "Contact" },
+    { name: "dealers",     title: "Dealers" },
+    { name: "footer",      title: "Footer" },
+  ],
+
   fields: [
     // ── Global ────────────────────────────────────────────────────────────────
     defineField({
@@ -12,6 +24,7 @@ export const siteContentSchema = defineType({
       description: "Plays once per session when a visitor first opens the website.",
       type: "file",
       options: { accept: "video/*" },
+      group: "global",
     }),
 
     // ── Home ──────────────────────────────────────────────────────────────────
@@ -19,6 +32,7 @@ export const siteContentSchema = defineType({
       name: "home",
       title: "Home",
       type: "object",
+      group: "home",
       fields: [
         defineField({ name: "hero", title: "Hero", type: "hero" }),
         defineField({
@@ -92,6 +106,7 @@ export const siteContentSchema = defineType({
       name: "products",
       title: "Products",
       type: "object",
+      group: "products",
       fields: [
         defineField({ name: "heroImage", title: "Hero Image", type: "image" }),
         defineField({
@@ -116,8 +131,16 @@ export const siteContentSchema = defineType({
       name: "about",
       title: "About",
       type: "object",
+      group: "about",
       fields: [
-        defineField({ name: "heroImage", title: "Hero Image", type: "image" }),
+        defineField({ name: "heroImage", title: "Hero Image (single)", type: "image" }),
+        defineField({
+          name: "heroImages",
+          title: "Hero Images (Slideshow)",
+          description: "Upload multiple images for an auto-sliding hero. When set, replaces the single Hero Image above.",
+          type: "array",
+          of: [{ type: "image" }],
+        }),
         defineField({
           name: "intro",
           title: "Intro Paragraphs",
@@ -177,6 +200,7 @@ export const siteContentSchema = defineType({
       name: "makeInIndia",
       title: "Make in India",
       type: "object",
+      group: "makeInIndia",
       fields: [
         defineField({ name: "heroImage", title: "Hero Image", type: "image" }),
         defineField({
@@ -246,6 +270,7 @@ export const siteContentSchema = defineType({
       name: "contact",
       title: "Contact",
       type: "object",
+      group: "contact",
       fields: [
         defineField({ name: "heroImage", title: "Hero Image", type: "image" }),
         defineField({ name: "supportFormImage", title: "Support Form Image", type: "image", options: { hotspot: true } }),
@@ -279,6 +304,7 @@ export const siteContentSchema = defineType({
       name: "dealers",
       title: "Dealers Connect",
       type: "object",
+      group: "dealers",
       fields: [
         defineField({ name: "heroImage", title: "Hero Image", type: "image" }),
         defineField({ name: "enquireFormImage", title: "Enquire Form Image", type: "image", options: { hotspot: true } }),
@@ -302,6 +328,7 @@ export const siteContentSchema = defineType({
       name: "footer",
       title: "Footer",
       type: "object",
+      group: "footer",
       fields: [
         defineField({ name: "logo", title: "Logo", type: "image" }),
         defineField({ name: "description", title: "Description", type: "text", rows: 2 }),

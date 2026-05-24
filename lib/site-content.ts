@@ -33,10 +33,17 @@ export type FAQ = {
   defaultOpen?: boolean;
 };
 
+export type HeroSlide = {
+  type: "image" | "video";
+  url: string;
+  poster?: string;
+};
+
 export type HeroContent = {
   image: string;
   video?: string;
   videoPoster?: string;
+  slides?: HeroSlide[];
   badge: string;
   title: string[];
   description: string;
@@ -46,6 +53,7 @@ export type CategoryCard = {
   name: string;
   desc: string;
   image: string;
+  images?: string[];
 };
 
 export type ProductCard = {
@@ -119,6 +127,7 @@ export type ShowcasePanel = {
 export type HighlightItem = {
   media: MediaItem;
   alt: string;
+  link?: string;
 };
 
 export type SiteContent = {
@@ -156,6 +165,7 @@ export type SiteContent = {
   };
   about: {
     heroImage: string;
+    heroImages?: string[];
     intro: string[];
     productRanges: AboutRange[];
     excellenceIntro: string;

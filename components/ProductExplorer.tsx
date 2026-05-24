@@ -80,26 +80,34 @@ export default function ProductExplorer({ intro, categories, initialCategory }: 
       <div className="mx-auto max-w-360 px-4 sm:px-6 lg:px-17">
         <div className="mt-6 flex flex-col gap-8 lg:mt-8 lg:flex-row lg:gap-14">
           {/* Desktop: vertical sidebar */}
-          <aside className="hidden shrink-0 lg:block lg:w-44">
-            <nav className="flex flex-col gap-4">
+          <aside className="hidden shrink-0 lg:block lg:w-48">
+            <nav className="flex flex-col gap-0.5">
               {categories.map((category) => {
                 const isActive = category.name === activeCategory;
                 return (
                   <button
                     key={category.name}
                     onClick={() => setActiveCategory(category.name)}
-                    className={`flex items-center gap-2 text-left text-[11px] font-bold uppercase tracking-wide transition-colors lg:text-[12px] ${
-                      isActive ? "text-red-500" : "text-blue-500 hover:text-red-500"
+                    className={`relative flex w-full items-center gap-2 rounded-r-lg py-2.5 pl-4 pr-3 text-left text-[11px] font-bold uppercase tracking-wide transition-all duration-200 lg:text-[12px] ${
+                      isActive
+                        ? "text-red-500 bg-red-500/10 shadow-[inset_0_0_0_1px_rgba(216,58,41,0.12)]"
+                        : "text-blue-500 hover:text-red-400 hover:bg-red-500/5"
                     }`}
                   >
+                    {/* Left accent bar */}
+                    <span
+                      className={`absolute left-0 top-1 bottom-1 w-0.75 rounded-r-full transition-colors duration-200 ${
+                        isActive ? "bg-red-500" : "bg-transparent"
+                      }`}
+                    />
                     {isActive ? (
-                      <svg key="arrow-active" viewBox="0 0 8 10" className="h-2 w-1.5 shrink-0 fill-red-500 animate-fade-slide-in-left">
+                      <svg viewBox="0 0 8 10" className="h-2 w-1.5 shrink-0 fill-red-500 animate-fade-slide-in-left">
                         <path d="M0 0L8 5L0 10z" />
                       </svg>
                     ) : (
                       <span className="w-1.5 shrink-0" />
                     )}
-                    <span key={isActive ? "active" : "idle"} className={isActive ? "animate-active-pop" : ""}>
+                    <span className={isActive ? "animate-active-pop" : ""}>
                       {category.name}
                     </span>
                   </button>
