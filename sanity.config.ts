@@ -1,11 +1,11 @@
 import { defineConfig } from "sanity";
-import { structureTool } from "sanity/structure";
+import { structureTool, type StructureBuilder } from "sanity/structure";
 import { visionTool } from "@sanity/vision";
 import { schemaTypes } from "./sanity/schemas";
 
 const DOC_ID = "siteContent";
 
-function siteDoc(S: Parameters<Parameters<typeof structureTool>[0]["structure"]>[0], title: string) {
+function siteDoc(S: StructureBuilder, title: string) {
   return S.document().title(title).schemaType("siteContent").documentId(DOC_ID);
 }
 
