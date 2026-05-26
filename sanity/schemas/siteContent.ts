@@ -5,6 +5,11 @@ export const siteContentSchema = defineType({
   title: "Site Content",
   type: "document",
 
+  preview: {
+    select: {},
+    prepare: () => ({ title: "Site Content" }),
+  },
+
   groups: [
     { name: "global",      title: "Global Settings", default: true },
     { name: "home",        title: "Home" },

@@ -411,10 +411,28 @@ const doc = {
 };
 
 // ── Upload ─────────────────────────────────────────────────────────────────
+async function withRetry(fn, attempts = 3, delayMs = 1500) {
+  for (let i = 1; i <= attempts; i++) {
+    try {
+      return await fn();
+    } catch (err) {
+      const retryable = ["ECONNRESET", "ECONNREFUSED", "ETIMEDOUT", "ENOTFOUND"].includes(err.code);
+      if (!retryable || i === attempts) throw err;
+      console.warn(`  ⚠ Network error (${err.code}), retrying (${i}/${attempts - 1})…`);
+      await new Promise(r => setTimeout(r, delayMs * i));
+    }
+  }
+}
+
 async function main() {
   console.log(`\nSeeding Sanity CMS (project: ${projectId}, dataset: ${dataset})...\n`);
 
-  const result = await client.createOrReplace(doc);
+  // Delete any open draft so the Studio shows the seeded published content
+  await withRetry(() =>
+    client.delete(`drafts.${doc._id}`).catch(() => {/* no draft – fine */})
+  );
+
+  const result = await withRetry(() => client.createOrReplace(doc));
 
   console.log(`✓ Document created/replaced: ${result._id}`);
   console.log(`\nDone! Open the Studio at /studio to review and upload images.`);
@@ -424,5 +442,7 @@ async function main() {
 
 main().catch((err) => {
   console.error("\n❌ Seed failed:", err.message ?? err);
+  if (err.code) console.error(`   Error code: ${err.code}`);
+  if (err.statusCode) console.error(`   HTTP status: ${err.statusCode}`);
   process.exit(1);
 });

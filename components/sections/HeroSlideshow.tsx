@@ -1,9 +1,10 @@
 "use client";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import type { HeroSlide } from "@/lib/site-content";
 
 export default function HeroSlideshow({ slides }: { slides: HeroSlide[] }) {
   const [current, setCurrent] = useState(0);
+  const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
 
   const next = useCallback(() => {
     setCurrent((c) => (c + 1) % slides.length);
@@ -15,6 +16,19 @@ export default function HeroSlideshow({ slides }: { slides: HeroSlide[] }) {
     return () => clearInterval(timer);
   }, [next, slides.length]);
 
+  // Explicitly play the active video and pause all others
+  useEffect(() => {
+    videoRefs.current.forEach((video, i) => {
+      if (!video) return;
+      if (i === current) {
+        video.currentTime = 0;
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
+  }, [current]);
+
   return (
     <div className="absolute inset-0">
       {slides.map((slide, i) => (
@@ -24,9 +38,9 @@ export default function HeroSlideshow({ slides }: { slides: HeroSlide[] }) {
         >
           {slide.type === "video" ? (
             <video
+              ref={(el) => { videoRefs.current[i] = el; }}
               src={slide.url}
               poster={slide.poster}
-              autoPlay
               muted
               loop
               playsInline
