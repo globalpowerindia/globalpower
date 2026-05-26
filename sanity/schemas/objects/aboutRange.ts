@@ -7,7 +7,12 @@ export const aboutRangeSchema = defineType({
   fields: [
     defineField({ name: "title", title: "Title", type: "string" }),
     defineField({ name: "description", title: "Description", type: "text", rows: 2 }),
-    defineField({ name: "image", title: "Image", type: "image" }),
+    defineField({
+      name: "image",
+      title: "Image",
+      description: "800×530 px | 3:2 ratio.",
+      type: "image",
+    }),
   ],
   preview: {
     select: { title: "title" },

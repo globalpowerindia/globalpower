@@ -178,6 +178,7 @@ export type SiteContent = {
     wholesaleCtaIcon: string;
     wholesaleTitle: string[];
     wholesaleCopy: string;
+    galleryImages?: string[];
     certifications: { src: string; alt: string }[];
   };
   makeInIndia: {
@@ -227,7 +228,6 @@ export type SiteContent = {
     gemLogo: string;
     indiamartLogo: string;
     copyright: string;
-    credits: string;
   };
 };
 
@@ -775,7 +775,6 @@ export const fallbackSiteContent: SiteContent = {
     gemLogo: "https://www.figma.com/api/mcp/asset/ef1607a9-f673-449a-87e2-8530f0645a03",
     indiamartLogo: "https://www.figma.com/api/mcp/asset/71f61815-6b07-408d-8bad-5b61c15bcf5d",
     copyright: "© 2026 Global Power . All Rights Reserved",
-    credits: "Designed & Developed By mits",
   },
 };
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import SocialSidebar from "@/components/SocialSidebar";
+import WhatsAppFloat from "@/components/WhatsAppFloat";
 import SmoothScroll from "@/components/SmoothScroll";
 
 export const metadata: Metadata = {
@@ -22,6 +23,7 @@ export default function RootLayout({
           {children}
         </SmoothScroll>
         <SocialSidebar />
+        <WhatsAppFloat />
       </body>
     </html>
   );

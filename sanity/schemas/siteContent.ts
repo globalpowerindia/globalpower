@@ -26,7 +26,7 @@ export const siteContentSchema = defineType({
     defineField({
       name: "launchVideo",
       title: "Launch / Intro Video",
-      description: "Plays once per session when a visitor first opens the website.",
+      description: "Plays once per session on first visit. MP4 (H.264), 1920×1080 px, 16:9 ratio, max 50 MB.",
       type: "file",
       options: { accept: "video/*" },
       group: "global",
@@ -53,10 +53,17 @@ export const siteContentSchema = defineType({
             }),
           ],
         }),
-        defineField({ name: "aboutImage", title: "About Section Image", type: "image", options: { hotspot: true } }),
+        defineField({
+          name: "aboutImage",
+          title: "About Section Image",
+          description: "800×600 px | 4:3 ratio.",
+          type: "image",
+          options: { hotspot: true },
+        }),
         defineField({
           name: "clientLogos",
           title: "Client Logos",
+          description: "Transparent PNG, 200×80 px | 5:2 ratio. Upload logos without background.",
           type: "array",
           of: [{ type: "image" }],
         }),
@@ -68,8 +75,8 @@ export const siteContentSchema = defineType({
         }),
         defineField({
           name: "productShowcase",
-          title: "Product Showcase (3 panels)",
-          description: "Exactly 3 panels. Each panel supports image or video media.",
+          title: "Product Showcase",
+          description: "Each panel supports image or video media. See individual panel descriptions for sizes.",
           type: "array",
           of: [{ type: "showcasePanel" }],
         }),
@@ -85,9 +92,24 @@ export const siteContentSchema = defineType({
           title: "Testimonials",
           type: "object",
           fields: [
-            defineField({ name: "heroPhoto", title: "Hero Photo", type: "image" }),
-            defineField({ name: "googleImage", title: "Google Logo", type: "image" }),
-            defineField({ name: "metaImage", title: "Meta Logo", type: "image" }),
+            defineField({
+              name: "heroPhoto",
+              title: "Hero Photo",
+              description: "500×600 px | 5:6 ratio (portrait).",
+              type: "image",
+            }),
+            defineField({
+              name: "googleImage",
+              title: "Google Logo",
+              description: "Transparent PNG, 200×70 px | landscape.",
+              type: "image",
+            }),
+            defineField({
+              name: "metaImage",
+              title: "Meta Logo",
+              description: "Transparent PNG, 200×70 px | landscape.",
+              type: "image",
+            }),
             defineField({ name: "heroMetric", title: "Hero Metric (e.g. 1 Million +)", type: "string" }),
             defineField({ name: "heroMetricLabel", title: "Hero Metric Label", type: "string" }),
             defineField({ name: "googleRating", title: "Google Rating", type: "string" }),
@@ -113,7 +135,12 @@ export const siteContentSchema = defineType({
       type: "object",
       group: "products",
       fields: [
-        defineField({ name: "heroImage", title: "Hero Image", type: "image" }),
+        defineField({
+          name: "heroImage",
+          title: "Hero Image",
+          description: "1440×540 px | 8:3 ratio. Full-width page banner.",
+          type: "image",
+        }),
         defineField({
           name: "explorer",
           title: "Product Explorer",
@@ -138,11 +165,16 @@ export const siteContentSchema = defineType({
       type: "object",
       group: "about",
       fields: [
-        defineField({ name: "heroImage", title: "Hero Image (single)", type: "image" }),
+        defineField({
+          name: "heroImage",
+          title: "Hero Image (single)",
+          description: "1440×540 px | 8:3 ratio. Full-width page banner.",
+          type: "image",
+        }),
         defineField({
           name: "heroImages",
           title: "Hero Images (Slideshow)",
-          description: "Upload multiple images for an auto-sliding hero. When set, replaces the single Hero Image above.",
+          description: "Auto-sliding hero. Replaces the single Hero Image above when set. Each image: 1440×540 px | 8:3 ratio.",
           type: "array",
           of: [{ type: "image" }],
         }),
@@ -171,10 +203,30 @@ export const siteContentSchema = defineType({
           type: "array",
           of: [{ type: "string" }],
         }),
-        defineField({ name: "serviceImage", title: "Service Image", type: "image" }),
-        defineField({ name: "serviceCheckIcon", title: "Service Check Icon", type: "image" }),
-        defineField({ name: "wholesaleImage", title: "Wholesale Image", type: "image" }),
-        defineField({ name: "wholesaleCtaIcon", title: "Wholesale CTA Icon", type: "image" }),
+        defineField({
+          name: "serviceImage",
+          title: "Service Image",
+          description: "900×600 px | 3:2 ratio.",
+          type: "image",
+        }),
+        defineField({
+          name: "serviceCheckIcon",
+          title: "Service Check Icon",
+          description: "Transparent PNG, 60×60 px | 1:1 square.",
+          type: "image",
+        }),
+        defineField({
+          name: "wholesaleImage",
+          title: "Wholesale Image",
+          description: "900×600 px | 3:2 ratio.",
+          type: "image",
+        }),
+        defineField({
+          name: "wholesaleCtaIcon",
+          title: "Wholesale CTA Icon",
+          description: "Transparent PNG, 60×60 px | 1:1 square.",
+          type: "image",
+        }),
         defineField({
           name: "wholesaleTitle",
           title: "Wholesale Title Lines",
@@ -183,6 +235,13 @@ export const siteContentSchema = defineType({
         }),
         defineField({ name: "wholesaleCopy", title: "Wholesale Copy", type: "text", rows: 3 }),
         defineField({
+          name: "galleryImages",
+          title: "Gallery Images",
+          description: "Slideshow shown after the Wholesale section. 1200×800 px | 3:2 ratio recommended. Upload as many as needed.",
+          type: "array",
+          of: [{ type: "image", options: { hotspot: true } }],
+        }),
+        defineField({
           name: "certifications",
           title: "Certifications",
           type: "array",
@@ -190,7 +249,12 @@ export const siteContentSchema = defineType({
             {
               type: "object",
               fields: [
-                defineField({ name: "src", title: "Logo Image", type: "image" }),
+                defineField({
+                  name: "src",
+                  title: "Logo Image",
+                  description: "Transparent PNG, 200×100 px | 2:1 ratio.",
+                  type: "image",
+                }),
                 defineField({ name: "alt", title: "Alt Text", type: "string" }),
               ],
               preview: { select: { title: "alt" } },
@@ -207,26 +271,56 @@ export const siteContentSchema = defineType({
       type: "object",
       group: "makeInIndia",
       fields: [
-        defineField({ name: "heroImage", title: "Hero Image", type: "image" }),
+        defineField({
+          name: "heroImage",
+          title: "Hero Image",
+          description: "1920×1080 px | 16:9 ratio. Full-width hero background.",
+          type: "image",
+        }),
         defineField({
           name: "heroVideo",
           title: "Hero Video",
-          description: "If set, replaces the hero image with an autoplaying video.",
+          description: "Replaces the hero image when set. MP4 (H.264), 1920×1080 px, 16:9 ratio, max 50 MB.",
           type: "file",
           options: { accept: "video/*" },
         }),
-        defineField({ name: "heroVideoPoster", title: "Hero Video Poster", description: "Thumbnail shown before the video loads.", type: "image" }),
-        defineField({ name: "lionImage", title: "Lion / Make-in-India Emblem", type: "image" }),
-        defineField({ name: "verifiedIcon", title: "Verified Icon", type: "image" }),
-        defineField({ name: "factoryImage", title: "Factory Image", type: "image" }),
+        defineField({
+          name: "heroVideoPoster",
+          title: "Hero Video Poster",
+          description: "Thumbnail shown before the video loads. 1920×1080 px | 16:9 ratio.",
+          type: "image",
+        }),
+        defineField({
+          name: "lionImage",
+          title: "Lion / Make-in-India Emblem",
+          description: "Transparent PNG, 300×300 px | 1:1 square.",
+          type: "image",
+        }),
+        defineField({
+          name: "verifiedIcon",
+          title: "Verified Icon",
+          description: "Transparent PNG, 80×80 px | 1:1 square.",
+          type: "image",
+        }),
+        defineField({
+          name: "factoryImage",
+          title: "Factory Image",
+          description: "1200×800 px | 3:2 ratio.",
+          type: "image",
+        }),
         defineField({
           name: "factoryVideo",
           title: "Factory Video",
-          description: "If set, replaces the factory image with an autoplaying video.",
+          description: "Replaces the factory image when set. MP4 (H.264), 1920×1080 px, 16:9 ratio, max 50 MB.",
           type: "file",
           options: { accept: "video/*" },
         }),
-        defineField({ name: "factoryVideoPoster", title: "Factory Video Poster", description: "Thumbnail shown before the video loads.", type: "image" }),
+        defineField({
+          name: "factoryVideoPoster",
+          title: "Factory Video Poster",
+          description: "Thumbnail shown before the video loads. 1920×1080 px | 16:9 ratio.",
+          type: "image",
+        }),
         defineField({ name: "introTitle", title: "Intro Title", type: "string" }),
         defineField({ name: "introCopy", title: "Intro Copy", type: "text", rows: 3 }),
         defineField({ name: "builtTitle", title: "Built Title", type: "string" }),
@@ -249,6 +343,7 @@ export const siteContentSchema = defineType({
         defineField({
           name: "brandLogos",
           title: "Brand Logos (marquee)",
+          description: "Transparent PNG, 200×80 px | 5:2 ratio. Will scroll across the page.",
           type: "array",
           of: [{ type: "image" }],
         }),
@@ -260,7 +355,12 @@ export const siteContentSchema = defineType({
             {
               type: "object",
               fields: [
-                defineField({ name: "src", title: "Image", type: "image" }),
+                defineField({
+                  name: "src",
+                  title: "Image",
+                  description: "600×400 px | 3:2 ratio.",
+                  type: "image",
+                }),
                 defineField({ name: "caption", title: "Caption", type: "string" }),
               ],
               preview: { select: { title: "caption" } },
@@ -277,8 +377,19 @@ export const siteContentSchema = defineType({
       type: "object",
       group: "contact",
       fields: [
-        defineField({ name: "heroImage", title: "Hero Image", type: "image" }),
-        defineField({ name: "supportFormImage", title: "Support Form Image", type: "image", options: { hotspot: true } }),
+        defineField({
+          name: "heroImage",
+          title: "Hero Image",
+          description: "1440×540 px | 8:3 ratio. Full-width page banner.",
+          type: "image",
+        }),
+        defineField({
+          name: "supportFormImage",
+          title: "Support Form Image",
+          description: "600×800 px | 3:4 ratio (portrait).",
+          type: "image",
+          options: { hotspot: true },
+        }),
         defineField({
           name: "contacts",
           title: "Contact Methods",
@@ -311,8 +422,19 @@ export const siteContentSchema = defineType({
       type: "object",
       group: "dealers",
       fields: [
-        defineField({ name: "heroImage", title: "Hero Image", type: "image" }),
-        defineField({ name: "enquireFormImage", title: "Enquire Form Image", type: "image", options: { hotspot: true } }),
+        defineField({
+          name: "heroImage",
+          title: "Hero Image",
+          description: "1440×540 px | 8:3 ratio. Full-width page banner.",
+          type: "image",
+        }),
+        defineField({
+          name: "enquireFormImage",
+          title: "Enquire Form Image",
+          description: "600×800 px | 3:4 ratio (portrait).",
+          type: "image",
+          options: { hotspot: true },
+        }),
         defineField({
           name: "partnerCards",
           title: "Partner Cards",
@@ -335,7 +457,12 @@ export const siteContentSchema = defineType({
       type: "object",
       group: "footer",
       fields: [
-        defineField({ name: "logo", title: "Logo", type: "image" }),
+        defineField({
+          name: "logo",
+          title: "Logo",
+          description: "Transparent PNG, 200×200 px | 1:1 square.",
+          type: "image",
+        }),
         defineField({ name: "description", title: "Description", type: "text", rows: 2 }),
         defineField({
           name: "promises",
@@ -354,10 +481,19 @@ export const siteContentSchema = defineType({
           type: "array",
           of: [{ type: "string" }],
         }),
-        defineField({ name: "gemLogo", title: "GeM Logo", type: "image" }),
-        defineField({ name: "indiamartLogo", title: "IndiaMART Logo", type: "image" }),
+        defineField({
+          name: "gemLogo",
+          title: "GeM Logo",
+          description: "Transparent PNG, 200×70 px | landscape.",
+          type: "image",
+        }),
+        defineField({
+          name: "indiamartLogo",
+          title: "IndiaMART Logo",
+          description: "Transparent PNG, 200×70 px | landscape.",
+          type: "image",
+        }),
         defineField({ name: "copyright", title: "Copyright", type: "string" }),
-        defineField({ name: "credits", title: "Credits", type: "string" }),
       ],
     }),
   ],

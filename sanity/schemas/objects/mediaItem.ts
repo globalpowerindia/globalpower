@@ -22,6 +22,7 @@ export const mediaItemSchema = defineType({
     defineField({
       name: "imageAsset",
       title: "Image",
+      description: "Size depends on placement — check the parent field's description for the recommended dimensions.",
       type: "image",
       options: { hotspot: true },
       hidden: ({ parent }) => (parent as { type?: string })?.type !== "image",
@@ -29,6 +30,7 @@ export const mediaItemSchema = defineType({
     defineField({
       name: "videoFile",
       title: "Video File",
+      description: "MP4 (H.264), 1920×1080 px, 16:9 ratio, max 50 MB.",
       type: "file",
       options: { accept: "video/*" },
       hidden: ({ parent }) => (parent as { type?: string })?.type !== "video",
@@ -36,7 +38,7 @@ export const mediaItemSchema = defineType({
     defineField({
       name: "poster",
       title: "Poster Image",
-      description: "Shown while the video loads.",
+      description: "Shown while the video loads. Match the video dimensions.",
       type: "image",
       options: { hotspot: true },
       hidden: ({ parent }) => (parent as { type?: string })?.type !== "video",

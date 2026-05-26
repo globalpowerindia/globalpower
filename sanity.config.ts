@@ -36,4 +36,10 @@ export default defineConfig({
   schema: {
     types: schemaTypes,
   },
+
+  studio: {
+    components: {
+      logo: () => null,
+    },
+  },
 });

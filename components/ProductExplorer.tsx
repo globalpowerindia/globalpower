@@ -1,32 +1,92 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import type { ProductCategory } from "@/lib/site-content";
 
-type ProductExplorerProps = {
+type Props = {
   intro: string;
   categories: ProductCategory[];
   initialCategory?: string;
 };
 
-export default function ProductExplorer({ intro, categories, initialCategory }: ProductExplorerProps) {
-  const [activeCategory, setActiveCategory] = useState(
+function slug(name: string) {
+  return "cat-" + name.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "");
+}
+
+export default function ProductExplorer({ intro, categories, initialCategory }: Props) {
+  const [active, setActive] = useState(
     categories.find((c) => c.name === initialCategory)?.name ?? categories[0]?.name ?? ""
   );
-  const current = categories.find((category) => category.name === activeCategory) ?? categories[0];
+
   const pillRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
   const stripRef = useRef<HTMLDivElement>(null);
+  const sectionRefs = useRef<Map<string, HTMLElement>>(new Map());
+  const cardGridRefs = useRef<Map<string, HTMLDivElement>>(new Map());
+  const isManuallScrolling = useRef(false);
 
-  // Auto-scroll active pill to centre of the strip
+  // Keep active pill centred in the mobile strip
   useEffect(() => {
-    const pill = pillRefs.current.get(activeCategory);
+    const pill = pillRefs.current.get(active);
     const strip = stripRef.current;
     if (!pill || !strip) return;
-    const scrollTarget = pill.offsetLeft - strip.offsetWidth / 2 + pill.offsetWidth / 2;
-    strip.scrollTo({ left: scrollTarget, behavior: "smooth" });
-  }, [activeCategory]);
+    strip.scrollTo({
+      left: pill.offsetLeft - strip.offsetWidth / 2 + pill.offsetWidth / 2,
+      behavior: "smooth",
+    });
+  }, [active]);
 
-  if (!current) return null;
+  // Scroll-spy: track which category section is in the "active zone" of the viewport
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (isManuallScrolling.current) return;
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length === 0) return;
+        const matched = categories.find((c) => slug(c.name) === visible[0].target.id);
+        if (matched) setActive(matched.name);
+      },
+      // Element is "active" when it occupies the band between 15 % and 55 % from the top
+      { rootMargin: "-15% 0px -45% 0px", threshold: 0 }
+    );
+
+    sectionRefs.current.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [categories]);
+
+  // Card entrance animation: add is-visible once the grid scrolls into view
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.05 }
+    );
+
+    cardGridRefs.current.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [categories]);
+
+  // Click / tap: jump to that category section
+  const jumpTo = useCallback((name: string) => {
+    const el = sectionRefs.current.get(name);
+    if (!el) return;
+    isManuallScrolling.current = true;
+    setActive(name);
+    const offset = 120; // navbar + pill strip height
+    const top = el.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top, behavior: "smooth" });
+    // Re-enable scroll-spy after animation settles
+    setTimeout(() => { isManuallScrolling.current = false; }, 900);
+  }, []);
+
+  if (!categories.length) return null;
 
   return (
     <section className="bg-white py-7 lg:py-11.5">
@@ -40,130 +100,114 @@ export default function ProductExplorer({ intro, categories, initialCategory }: 
         <hr className="mt-6 border-[#e8e8e8]" />
       </div>
 
-      {/* Mobile: sticky pill strip with fade-gradient scroll hints */}
+      {/* Mobile: sticky pill strip */}
       <div className="sticky top-21 z-20 bg-white/95 shadow-[0_2px_10px_rgba(0,0,0,0.07)] backdrop-blur-sm lg:hidden">
         <div className="relative mx-auto max-w-360">
-          {/* Left fade hint */}
           <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-10 bg-linear-to-r from-white/90 to-transparent" />
-          {/* Right fade hint */}
           <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-10 bg-linear-to-l from-white/90 to-transparent" />
-
-          <div
-            ref={stripRef}
-            className="flex gap-2 overflow-x-auto px-4 py-3"
-            style={{ scrollbarWidth: "none" }}
-          >
-            {categories.map((category) => {
-              const isActive = category.name === activeCategory;
-              return (
-                <button
-                  key={category.name}
-                  ref={(el) => {
-                    if (el) pillRefs.current.set(category.name, el);
-                    else pillRefs.current.delete(category.name);
-                  }}
-                  onClick={() => setActiveCategory(category.name)}
-                  className={`shrink-0 rounded-full border px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-wide transition-all duration-200 ${
-                    isActive
-                      ? "border-red-500 bg-red-500 text-white shadow-[0_2px_10px_rgba(216,58,41,0.35)]"
-                      : "border-[#d4dde4] bg-white text-blue-500"
-                  }`}
-                >
-                  {category.name}
-                </button>
-              );
-            })}
+          <div ref={stripRef} className="flex gap-2 overflow-x-auto px-4 py-3" style={{ scrollbarWidth: "none" }}>
+            {categories.map((cat) => (
+              <button
+                key={cat.name}
+                ref={(el) => { if (el) pillRefs.current.set(cat.name, el); else pillRefs.current.delete(cat.name); }}
+                onClick={() => jumpTo(cat.name)}
+                className={`shrink-0 rounded-full border px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-wide transition-all duration-200 ${
+                  cat.name === active
+                    ? "border-red-500 bg-red-500 text-white shadow-[0_2px_10px_rgba(216,58,41,0.35)]"
+                    : "border-[#d4dde4] bg-white text-blue-500"
+                }`}
+              >
+                {cat.name}
+              </button>
+            ))}
           </div>
         </div>
       </div>
 
       <div className="mx-auto max-w-360 px-4 sm:px-6 lg:px-17">
-        <div className="mt-6 flex flex-col gap-8 lg:mt-8 lg:flex-row lg:gap-14">
-          {/* Desktop: vertical sidebar */}
+        <div className="mt-6 flex flex-col gap-0 lg:mt-8 lg:flex-row lg:gap-14">
+
+          {/* Desktop: sticky sidebar */}
           <aside className="hidden shrink-0 lg:block lg:w-48">
-            <nav className="flex flex-col gap-0.5">
-              {categories.map((category) => {
-                const isActive = category.name === activeCategory;
+            <nav className="sticky top-28 flex flex-col gap-0.5">
+              {categories.map((cat) => {
+                const isActive = cat.name === active;
                 return (
                   <button
-                    key={category.name}
-                    onClick={() => setActiveCategory(category.name)}
+                    key={cat.name}
+                    onClick={() => jumpTo(cat.name)}
                     className={`relative flex w-full items-center gap-2 rounded-r-lg py-2.5 pl-4 pr-3 text-left text-[11px] font-bold uppercase tracking-wide transition-all duration-200 lg:text-[12px] ${
                       isActive
-                        ? "text-red-500 bg-red-500/10 shadow-[inset_0_0_0_1px_rgba(216,58,41,0.12)]"
-                        : "text-blue-500 hover:text-red-400 hover:bg-red-500/5"
+                        ? "bg-red-500/10 text-red-500 shadow-[inset_0_0_0_1px_rgba(216,58,41,0.12)]"
+                        : "text-blue-500 hover:bg-red-500/5 hover:text-red-400"
                     }`}
                   >
-                    {/* Left accent bar */}
-                    <span
-                      className={`absolute left-0 top-1 bottom-1 w-0.75 rounded-r-full transition-colors duration-200 ${
-                        isActive ? "bg-red-500" : "bg-transparent"
-                      }`}
-                    />
+                    <span className={`absolute left-0 top-1 bottom-1 w-0.75 rounded-r-full transition-colors duration-200 ${isActive ? "bg-red-500" : "bg-transparent"}`} />
                     {isActive ? (
-                      <svg viewBox="0 0 8 10" className="h-2 w-1.5 shrink-0 fill-red-500 animate-fade-slide-in-left">
+                      <svg viewBox="0 0 8 10" className="h-2 w-1.5 shrink-0 animate-fade-slide-in-left fill-red-500">
                         <path d="M0 0L8 5L0 10z" />
                       </svg>
                     ) : (
                       <span className="w-1.5 shrink-0" />
                     )}
-                    <span className={isActive ? "animate-active-pop" : ""}>
-                      {category.name}
-                    </span>
+                    <span className={isActive ? "animate-active-pop" : ""}>{cat.name}</span>
                   </button>
                 );
               })}
             </nav>
           </aside>
 
-          <div className="flex-1 min-w-0" key={activeCategory}>
-            <div className="animate-fade-slide-in flex flex-col gap-6 md:flex-row md:items-start md:gap-10">
-              <div className="flex-1">
-                <h3 className="font-heading text-[18px] uppercase leading-[0.95] text-blue-500 lg:text-[28px]">
-                  {current.heading.map((line, i) => (
-                    <span key={line}>
-                      {line}
-                      {i < current.heading.length - 1 && <br />}
-                    </span>
-                  ))}
-                </h3>
-                <p className="mt-4 text-[13px] leading-normal text-dark-500 lg:text-[15px]">
-                  {current.desc1}
-                </p>
-                <p className="mt-3 text-[13px] leading-normal text-dark-500 lg:text-[14px]">
-                  {current.desc2}
-                </p>
-              </div>
-
-              <div className="w-full shrink-0 md:w-[38%]">
-                <img
-                  src={current.heroImage}
-                  alt={current.name}
-                  className="h-48 w-full object-contain lg:h-64"
-                />
-              </div>
-            </div>
-
-            <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-              {current.subProducts.map((sub, i) => (
-                <div
-                  key={sub.title}
-                  className="animate-fade-slide-in flex flex-col overflow-hidden rounded-xl border border-[#e5e7eb] bg-white transition-transform duration-150 active:scale-[0.97]"
-                  style={{ animationDelay: `${i * 45}ms` }}
-                >
-                  <div className="flex h-40 items-center justify-center bg-white p-4 lg:h-44">
-                    <img src={sub.img} alt={sub.title} className="h-full w-full object-contain" />
+          {/* All categories stacked */}
+          <div className="flex-1 min-w-0">
+            {categories.map((cat, catIdx) => (
+              <div
+                key={cat.name}
+                id={slug(cat.name)}
+                ref={(el) => { if (el) sectionRefs.current.set(cat.name, el); else sectionRefs.current.delete(cat.name); }}
+                className={`py-8 ${catIdx > 0 ? "border-t border-[#e8e8e8]" : ""}`}
+              >
+                {/* Category header: heading + hero image */}
+                <div className="flex flex-col gap-6 md:flex-row md:items-start md:gap-10">
+                  <div className="flex-1">
+                    <h3 className="font-heading text-[18px] uppercase leading-[0.95] text-blue-500 lg:text-[28px]">
+                      {cat.heading.map((line, i) => (
+                        <span key={line}>{line}{i < cat.heading.length - 1 && <br />}</span>
+                      ))}
+                    </h3>
+                    <p className="mt-4 text-[13px] leading-normal text-dark-500 lg:text-[15px]">{cat.desc1}</p>
+                    <p className="mt-3 text-[13px] leading-normal text-dark-500 lg:text-[14px]">{cat.desc2}</p>
                   </div>
-                  <div className="bg-red-500 px-3 py-2 text-center">
-                    <span className="text-[10px] font-bold uppercase text-white lg:text-[11px]">{sub.title}</span>
-                  </div>
-                  <div className="px-3 py-3">
-                    <p className="text-[11px] leading-relaxed text-dark-500 lg:text-[12px]">{sub.desc}</p>
+                  <div className="w-full shrink-0 md:w-[38%]">
+                    <img src={cat.heroImage} alt={cat.name} className="h-48 w-full object-contain lg:h-64" />
                   </div>
                 </div>
-              ))}
-            </div>
+
+                {/* Sub-product cards — animate in on scroll */}
+                <div
+                  ref={(el) => { if (el) cardGridRefs.current.set(cat.name, el); else cardGridRefs.current.delete(cat.name); }}
+                  className="cards-grid mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4"
+                >
+                  {cat.subProducts.map((sub) => (
+                    <div
+                      key={sub.title}
+                      className="product-card flex flex-col overflow-hidden rounded-xl border border-[#e5e7eb] bg-white transition-shadow hover:shadow-md active:scale-[0.97]"
+                    >
+                      <div className="flex h-40 items-center justify-center bg-white p-4 lg:h-44">
+                        <img src={sub.img} alt={sub.title} className="h-full w-full object-contain" />
+                      </div>
+                      <div className="bg-red-500 px-3 py-2 text-center">
+                        <span className="text-[10px] font-bold uppercase text-white lg:text-[11px]">{sub.title}</span>
+                      </div>
+                      <div className="px-3 py-3">
+                        <p className="text-[11px] leading-relaxed text-dark-500 lg:text-[12px]">{sub.desc}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
+
         </div>
       </div>
     </section>

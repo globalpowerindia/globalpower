@@ -3,6 +3,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
 import AboutHeroSlideshow from "@/components/sections/AboutHeroSlideshow";
+import AboutGallery from "@/components/sections/AboutGallery";
 import { getSiteContent } from "@/lib/site-content";
 
 export const metadata: Metadata = {
@@ -175,6 +176,10 @@ export default async function AboutPage() {
             </ScrollReveal>
           </div>
         </section>
+
+        {about.galleryImages && about.galleryImages.length > 0 && (
+          <AboutGallery images={about.galleryImages} />
+        )}
 
         <section className="py-7 lg:py-11.5">
           <div className="mx-auto max-w-360 px-4 sm:px-6 lg:px-17">

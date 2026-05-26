@@ -5,7 +5,12 @@ export const highlightItemSchema = defineType({
   title: "Highlight Item",
   type: "object",
   fields: [
-    defineField({ name: "media", title: "Media (image or video)", type: "mediaItem" }),
+    defineField({
+      name: "media",
+      title: "Media (image or video)",
+      description: "600×600 px | 1:1 square. Video: MP4 (H.264), max 20 MB.",
+      type: "mediaItem",
+    }),
     defineField({ name: "alt", title: "Alt Text", type: "string" }),
     defineField({
       name: "link",

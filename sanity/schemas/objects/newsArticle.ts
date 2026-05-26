@@ -8,7 +8,12 @@ export const newsArticleSchema = defineType({
     defineField({ name: "date", title: "Date", type: "string", description: "e.g. 26 Mar 2026" }),
     defineField({ name: "title", title: "Title", type: "string" }),
     defineField({ name: "excerpt", title: "Excerpt", type: "text", rows: 2 }),
-    defineField({ name: "image", title: "Image", type: "image" }),
+    defineField({
+      name: "image",
+      title: "Image",
+      description: "800×530 px | 3:2 ratio.",
+      type: "image",
+    }),
   ],
   preview: {
     select: { title: "title", subtitle: "date" },
