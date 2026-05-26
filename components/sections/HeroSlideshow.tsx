@@ -10,11 +10,13 @@ export default function HeroSlideshow({ slides }: { slides: HeroSlide[] }) {
     setCurrent((c) => (c + 1) % slides.length);
   }, [slides.length]);
 
+  // Image slides have no "ended" event — fall back to a 5 s timer
   useEffect(() => {
     if (slides.length <= 1) return;
-    const timer = setInterval(next, 5000);
-    return () => clearInterval(timer);
-  }, [next, slides.length]);
+    if (slides[current]?.type === "video") return;
+    const timer = setTimeout(next, 5000);
+    return () => clearTimeout(timer);
+  }, [current, next, slides]);
 
   // Explicitly play the active video and pause all others
   useEffect(() => {
@@ -42,8 +44,9 @@ export default function HeroSlideshow({ slides }: { slides: HeroSlide[] }) {
               src={slide.url}
               poster={slide.poster}
               muted
-              loop
               playsInline
+              loop={slides.length <= 1}
+              onEnded={slides.length > 1 ? next : undefined}
               className="w-full h-full object-cover"
             />
           ) : (

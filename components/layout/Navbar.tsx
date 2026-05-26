@@ -37,7 +37,7 @@ export default function Navbar() {
     <header className="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm">
       <div className="mx-auto flex h-[84px] max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:h-[88px] lg:px-[68px]">
         <Link href="/" className="flex items-center shrink-0" style={{ perspective: "600px" }}>
-          <div className="relative h-18 w-22 lg:h-20 lg:w-25 animate-flip3d">
+          <div className="relative h-15 w-22 lg:h-16 lg:w-25 animate-flip3d">
             <img
               data-nav-logo
               src="/globalpowerlogo.png"

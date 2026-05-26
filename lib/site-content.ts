@@ -122,6 +122,7 @@ export type ShowcasePanel = {
   heading: string[];
   description: string;
   productName: string;
+  link?: string;
 };
 
 export type HighlightItem = {
