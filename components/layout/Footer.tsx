@@ -19,10 +19,10 @@ export default function Footer({ content }: { content: SiteContent["footer"] }) 
                 key={title}
                 className={`flex items-center gap-4 ${
                   index < content.promises.length - 1 ? "lg:border-r lg:border-white/20" : ""
-                } lg:justify-center`}
+                } justify-center`}
               >
                 {/* <div className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15"> */}
-                  <Image src={iconMap[icon]} alt={title} width={50} height={50} />
+                  <Image src={iconMap[icon]} alt={title} width={50} height={50} className="hidden lg:block" />
                 {/* </div> */}
                 <div className="flex flex-col items-center">
                   <div className="font-heading text-[14px] uppercase leading-none">{title}</div>
