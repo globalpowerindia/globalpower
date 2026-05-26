@@ -39,7 +39,7 @@ export default function MakeInIndiaSection({ lionImage }: { lionImage: string })
             href="/make-in-india"
             className="mt-7 inline-flex h-[46px] items-center gap-[10px] rounded-[4px] bg-[#e34a33] px-5 text-[13px] font-extrabold uppercase text-white transition-colors hover:bg-[#b52d1f] lg:h-[50px] lg:px-6"
           >
-            <img src={mallIcon} alt="" className="h-5 w-5 object-contain lg:h-6 lg:w-6" />
+            {/* <img src={mallIcon} alt="" className="h-5 w-5 object-contain lg:h-6 lg:w-6" /> */}
             Read More About Us
           </a>
         </div>
