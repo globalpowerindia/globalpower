@@ -40,13 +40,13 @@ export default function Navbar() {
           <div className="relative h-18 w-22 lg:h-20 lg:w-25 animate-flip3d">
             <img
               data-nav-logo
-              src="/globallogo.png"
+              src="/globalpowerlogo.png"
               alt="Global Power Logo"
               className="absolute inset-0 h-full w-full object-contain"
               style={{ backfaceVisibility: "hidden" }}
             />
             <img
-              src="/globallogo.png"
+              src="/globalpowerlogo.png"
               alt=""
               className="absolute inset-0 h-full w-full object-contain"
               style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
