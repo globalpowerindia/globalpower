@@ -178,7 +178,7 @@ export type SiteContent = {
     wholesaleCtaIcon: string;
     wholesaleTitle: string[];
     wholesaleCopy: string;
-    galleryImages?: string[];
+    galleryImages?: (string | MediaItem)[];
     certifications: { src: string; alt: string }[];
   };
   makeInIndia: {

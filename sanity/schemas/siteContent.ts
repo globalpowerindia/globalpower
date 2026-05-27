@@ -236,10 +236,10 @@ export const siteContentSchema = defineType({
         defineField({ name: "wholesaleCopy", title: "Wholesale Copy", type: "text", rows: 3 }),
         defineField({
           name: "galleryImages",
-          title: "Gallery Images",
-          description: "Slideshow shown after the Wholesale section. 1200×800 px | 3:2 ratio recommended. Upload as many as needed.",
+          title: "Gallery (Images & Videos)",
+          description: "Slideshow shown after the Wholesale section. Supports both images and videos. Images: 1200×800 px | 3:2 ratio. Videos: MP4 (H.264), 1920×1080 px, max 50 MB.",
           type: "array",
-          of: [{ type: "image", options: { hotspot: true } }],
+          of: [{ type: "mediaItem" }],
         }),
         defineField({
           name: "certifications",

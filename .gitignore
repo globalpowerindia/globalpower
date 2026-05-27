@@ -39,3 +39,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+CLAUDE.md 
+AGENTS.md 
+
+CLIENT_GUIDE.md
+CLIENT_DELIVERY.md
+CLIENT_DELIVERY.pdf
+CLIENT_GUIDE.pdf
+INTERNAL_CREDENTIALS.md
+INTERNAL_CREDENTIALS.pdf
