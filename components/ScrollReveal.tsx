@@ -28,7 +28,7 @@ export default function ScrollReveal({ children, delay = 0, className = "" }: Pr
               observer.unobserve(el);
             }
           },
-          { threshold: 0.08 }
+          { threshold: 0, rootMargin: "0px 0px -5% 0px" }
         );
         observer.observe(el);
       });
