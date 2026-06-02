@@ -122,6 +122,12 @@ export const siteContentSchema = defineType({
           title: "News",
           type: "object",
           fields: [
+            defineField({
+              name: "heroImage",
+              title: "Hero Banner Image",
+              type: "image",
+              description: "1440×540 px | 8:3 ratio. Full-width banner for the News & Updates page.",
+            }),
             defineField({ name: "articles", title: "Articles", type: "array", of: [{ type: "newsArticle" }] }),
           ],
         }),

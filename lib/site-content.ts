@@ -80,11 +80,23 @@ export type Review = {
 };
 
 export type NewsArticle = {
+  slug?: string;
   date: string;
   title: string;
   excerpt: string;
   image: string;
+  content?: string[];
+  tags?: string[];
 };
+
+export function toArticleSlug(article: Pick<NewsArticle, "slug" | "title">): string {
+  if (article.slug) return article.slug;
+  if (!article.title) return "";
+  return article.title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
 
 export type AboutRange = {
   title: string;
@@ -154,6 +166,7 @@ export type SiteContent = {
       reviews: Review[];
     };
     news: {
+      heroImage?: string;
       articles: NewsArticle[];
     };
   };
@@ -375,30 +388,70 @@ export const fallbackSiteContent: SiteContent = {
       ],
     },
     news: {
+      heroImage: "https://www.figma.com/api/mcp/asset/2e81f454-ebab-4c4e-af0d-a549eee69ef4",
       articles: [
         {
+          slug: "new-range-18v-power-tools-launched",
           date: "26 Mar 2026",
           title: "New Range of 18V Power Tools Launched",
           excerpt: "Regular maintenance not only improves performance but also extends the lifespan of your tools.",
           image: "https://www.figma.com/api/mcp/asset/2e81f454-ebab-4c4e-af0d-a549eee69ef4",
+          tags: ["Product Launch", "18V", "Cordless"],
+          content: [
+            "Global Power Tools is proud to announce the launch of its new 18V cordless power tool range — a comprehensive lineup engineered for professionals and serious DIY enthusiasts who demand reliability without compromise.",
+            "The new range includes brushless drills, circular saws, angle grinders, jigsaws, and reciprocating saws, all powered by our latest high-capacity lithium-ion battery platform. A single 18V battery seamlessly powers every tool in the lineup, reducing costs and clutter on the job site.",
+            "At the heart of this new range is our advanced brushless motor technology. Compared to traditional brushed motors, brushless motors deliver up to 50% longer runtime, significantly reduced heat generation, and a longer operational lifespan — making them the preferred choice for heavy daily use.",
+            "Every tool in the 18V series has been engineered for ergonomic excellence. Rubberised grips, balanced weight distribution, and vibration-dampening housings ensure operator comfort even during extended use. The compact form factor allows access to tight spaces without sacrificing power.",
+            "Regular maintenance not only improves performance but also extends the lifespan of your tools. We recommend cleaning air vents after each use, storing batteries at room temperature, and inspecting chuck and blade fittings periodically. Our nationwide service network is ready to support you with genuine spare parts and expert technicians.",
+            "To celebrate the launch, Global Power Tools is offering an introductory bundle discount across selected 18V tool kits. Visit your nearest authorised dealer or contact our sales team to learn more about pricing, availability, and the complete 18V ecosystem.",
+          ],
         },
         {
+          slug: "maintenance-tips-extend-tool-lifespan",
           date: "26 Mar 2026",
-          title: "New Range of 18V Power Tools Launched",
+          title: "Top Maintenance Tips to Extend Tool Lifespan",
           excerpt: "Regular maintenance not only improves performance but also extends the lifespan of your tools.",
           image: "https://www.figma.com/api/mcp/asset/a0f8e71d-e594-4115-909f-4c0258b1572c",
+          tags: ["Tips", "Maintenance", "Care"],
+          content: [
+            "Investing in quality power tools is only half the equation — keeping them in peak condition is what separates tools that last a decade from those that fail within months. At Global Power Tools, we've compiled the most impactful maintenance habits from our 30+ years of experience in the industry.",
+            "The simplest and most overlooked habit is cleaning your tools after every use. Dust, wood chips, metal shavings, and moisture are the primary enemies of precision machinery. Use a soft brush or compressed air to clear ventilation slots, and wipe external surfaces with a dry cloth. Never use water directly on power tools.",
+            "Lubrication is critical for moving parts such as chucks, gears, and saw blades. Apply the manufacturer-recommended lubricant at the specified intervals. Over-lubrication is just as harmful as under-lubrication — follow the maintenance schedule in your tool's user manual.",
+            "For cordless tools, battery care is paramount. Avoid fully discharging lithium-ion batteries; instead, charge them when they reach 20–30% capacity. Store batteries at room temperature and never leave them on the charger indefinitely. A well-maintained battery can last three to five years before replacement is needed.",
+            "Inspect all fasteners, guards, and safety mechanisms before each use. Replace worn blades, discs, or bits promptly — a dull cutting edge forces the motor to work harder, accelerating wear. Check power cables and plugs on corded tools for fraying, cracks, or loose connections.",
+            "When in doubt, bring your tools to a certified Global Power Tools service centre. Our trained technicians carry out full diagnostics, bearing replacements, and calibration to restore your tools to factory specification. Preventative servicing twice a year can significantly reduce the total cost of ownership.",
+          ],
         },
         {
+          slug: "global-power-tools-dealer-network-expansion",
           date: "26 Mar 2026",
-          title: "New Range of 18V Power Tools Launched",
-          excerpt: "Regular maintenance not only improves performance but also extends the lifespan of your tools.",
+          title: "Global Power Tools Expands Dealer Network Across South India",
+          excerpt: "We are strengthening our presence across South India with new authorised dealer partnerships.",
           image: "https://www.figma.com/api/mcp/asset/90f173bc-e439-414a-9e28-539e2d62f61e",
+          tags: ["Dealers", "Expansion", "South India"],
+          content: [
+            "Global Power Tools is accelerating its growth across South India with a focused initiative to onboard new authorised dealers in Tier-2 and Tier-3 cities. This expansion is part of our long-term strategy to bring professional-grade tools within reach of every contractor, fabricator, and craftsperson across the region.",
+            "We have already established strong footholds in Kerala, Tamil Nadu, Karnataka, Andhra Pradesh, and Telangana. With the new dealer programme, we aim to add over 50 new authorised outlets within the next 12 months, supported by our dedicated dealer relations team and robust logistics network.",
+            "Our authorised dealers receive comprehensive support including product training, marketing collateral, demo units, and preferential pricing. The dealer portal provides real-time inventory visibility, order tracking, and access to technical documentation — equipping our partners with everything they need to serve customers confidently.",
+            "Becoming a Global Power Tools dealer is more than a business opportunity — it is a partnership built on trust and shared commitment to quality. We work closely with each dealer to understand local market needs and tailor our product mix accordingly, ensuring the right tools reach the right customers.",
+            "If you are a hardware retailer, industrial supplier, or contractor with an established customer base, we invite you to explore the Global Power Tools dealer programme. Connect with us through our Dealers Connect page to receive a detailed prospectus and speak with our regional sales manager for your area.",
+          ],
         },
         {
-          date: "26 Mar 2026",
-          title: "New Range of 18V Power Tools Launched",
-          excerpt: "Regular maintenance not only improves performance but also extends the lifespan of your tools.",
+          slug: "choosing-right-grinder-for-your-work",
+          date: "20 Mar 2026",
+          title: "How to Choose the Right Grinder for Your Work",
+          excerpt: "From angle grinders to bench grinders — understanding which tool fits your application saves time and money.",
           image: "https://www.figma.com/api/mcp/asset/90f173bc-e439-414a-9e28-539e2d62f61e",
+          tags: ["Buying Guide", "Grinders", "Tips"],
+          content: [
+            "Grinders are among the most versatile and widely used power tools across industries ranging from metal fabrication and construction to stone masonry and automotive repair. However, choosing the wrong grinder for your application can lead to poor results, premature tool wear, and safety hazards.",
+            "Angle grinders are the workhorses of the grinder family. Available in disc sizes from 100mm to 230mm, they handle cutting, grinding, polishing, and sanding across metal, concrete, tile, and stone. For most contractors, a 115mm or 125mm angle grinder covers the majority of tasks, while larger 230mm models are suited for heavy cutting in structural steel or masonry.",
+            "Bench grinders are fixed tools designed for precision sharpening and shaping. They are ideal for sharpening chisels, drill bits, and lathe tools, as well as deburring metal workpieces. When selecting a bench grinder, consider wheel diameter, RPM rating, and motor power relative to the hardness of materials you will be working with.",
+            "Die grinders are compact, high-speed rotary tools used for detailed grinding, carving, and polishing in confined spaces. They are popular in automotive bodywork, mould making, and fine metalwork. Pneumatic die grinders offer higher sustained power for continuous use, while electric models provide the convenience of plug-in operation.",
+            "Always match the grinding disc or wheel to the material and the rated RPM of your grinder. Using a disc rated below your tool's maximum RPM is extremely dangerous. Invest in quality discs with proper safety ratings — the cost is negligible compared to the cost of an injury or a ruined workpiece.",
+            "Global Power Tools offers a curated range of angle grinders, bench grinders, and accessories backed by our service network. Our product specialists can help you identify the right specification for your specific application — reach out to your nearest dealer or contact us directly.",
+          ],
         },
       ],
     },
