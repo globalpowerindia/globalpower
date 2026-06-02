@@ -7,7 +7,7 @@ import type { NewsArticle } from "@/lib/site-content";
 import { toArticleSlug } from "@/lib/site-content";
 
 export default function RelatedCarousel({ articles }: { articles: NewsArticle[] }) {
-  const { ref, canLeft, canRight, scrollTo, dragProps } = useScrollCarousel(300);
+  const { ref, canLeft, canRight, scrollTo, dragProps } = useScrollCarousel(400);
 
   return (
     <div className="relative">
@@ -17,32 +17,44 @@ export default function RelatedCarousel({ articles }: { articles: NewsArticle[] 
         ref={ref}
         {...dragProps}
         data-lenis-prevent
-        className="overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] scrollbar-none px-6"
+        className="overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] scrollbar-none -mx-6 px-6 lg:-mx-25 lg:px-25"
       >
-        <div className="flex gap-4 w-max pb-1">
+        <div className="flex gap-5 w-max pb-2">
           {articles.map((r) => (
-            <Link
-              key={toArticleSlug(r)}
-              href={`/news/${toArticleSlug(r)}`}
-              className="group w-64 sm:w-72 shrink-0 flex flex-col rounded-xl overflow-hidden bg-white shadow-sm"
-            >
-              <div className="h-40 overflow-hidden shrink-0">
+            <div key={toArticleSlug(r)} className="w-80 lg:w-120 shrink-0 flex flex-col">
+              <Link
+                href={`/news/${toArticleSlug(r)}`}
+                className="block h-50 lg:h-63.5 overflow-hidden rounded-lg shrink-0"
+              >
                 <img
                   src={r.image}
                   alt={r.title ?? ""}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                 />
-              </div>
-              <div className="p-4 flex flex-col gap-2 flex-1">
-                <p className="text-[11px] text-gray-400">{r.date}</p>
-                <p className="text-[13px] font-semibold text-gray-800 leading-snug line-clamp-2 group-hover:text-[#e63000] transition-colors">
-                  {r.title}
+              </Link>
+
+              <div className="flex flex-col gap-5 py-6">
+                <p className="text-[15px] lg:text-[16px] font-normal text-dark-400">
+                  {r.date}
                 </p>
-                <span className="mt-auto inline-flex items-center gap-1 text-[12px] font-semibold text-[#e63000]">
-                  Read More <ArrowUpRight size={13} />
-                </span>
+                <Link href={`/news/${toArticleSlug(r)}`}>
+                  <h3 className="font-heading text-[18px] lg:text-[20px] uppercase leading-tight text-dark-500 hover:text-red-500 transition-colors">
+                    {r.title}
+                  </h3>
+                </Link>
+                <p className="text-[15px] lg:text-[16px] font-normal leading-normal text-dark-400 line-clamp-2">
+                  {r.excerpt}
+                </p>
+                <div className="border-t border-gray-200" />
+                <Link
+                  href={`/news/${toArticleSlug(r)}`}
+                  className="inline-flex items-center gap-2 text-[17px] lg:text-[18px] font-medium text-blue-400 hover:text-[#004f79] transition-colors"
+                >
+                  Read More
+                  <ArrowUpRight size={18} />
+                </Link>
               </div>
-            </Link>
+            </div>
           ))}
         </div>
       </div>

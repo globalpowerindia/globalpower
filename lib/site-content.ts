@@ -79,6 +79,14 @@ export type Review = {
   avatar: string;
 };
 
+export type ArticleSection = {
+  heading?: string;
+  paragraphs?: string[];
+  bullets?: string[];
+  checkmarks?: string[];
+  closingParagraphs?: string[];
+};
+
 export type NewsArticle = {
   slug?: string;
   date: string;
@@ -87,6 +95,11 @@ export type NewsArticle = {
   image: string;
   content?: string[];
   tags?: string[];
+  source?: string;
+  bodyImage?: string;
+  sideImages?: string[];
+  sideImagesAfterSection?: number;
+  sections?: ArticleSection[];
 };
 
 export function toArticleSlug(article: Pick<NewsArticle, "slug" | "title">): string {
@@ -392,18 +405,70 @@ export const fallbackSiteContent: SiteContent = {
       articles: [
         {
           slug: "new-range-18v-power-tools-launched",
-          date: "26 Mar 2026",
+          date: "26 March 2026",
           title: "New Range of 18V Power Tools Launched",
           excerpt: "Regular maintenance not only improves performance but also extends the lifespan of your tools.",
           image: "https://www.figma.com/api/mcp/asset/2e81f454-ebab-4c4e-af0d-a549eee69ef4",
+          source: "Global Power",
+          sideImagesAfterSection: 1,
           tags: ["Product Launch", "18V", "Cordless"],
           content: [
-            "Global Power Tools is proud to announce the launch of its new 18V cordless power tool range — a comprehensive lineup engineered for professionals and serious DIY enthusiasts who demand reliability without compromise.",
-            "The new range includes brushless drills, circular saws, angle grinders, jigsaws, and reciprocating saws, all powered by our latest high-capacity lithium-ion battery platform. A single 18V battery seamlessly powers every tool in the lineup, reducing costs and clutter on the job site.",
-            "At the heart of this new range is our advanced brushless motor technology. Compared to traditional brushed motors, brushless motors deliver up to 50% longer runtime, significantly reduced heat generation, and a longer operational lifespan — making them the preferred choice for heavy daily use.",
-            "Every tool in the 18V series has been engineered for ergonomic excellence. Rubberised grips, balanced weight distribution, and vibration-dampening housings ensure operator comfort even during extended use. The compact form factor allows access to tight spaces without sacrificing power.",
-            "Regular maintenance not only improves performance but also extends the lifespan of your tools. We recommend cleaning air vents after each use, storing batteries at room temperature, and inspecting chuck and blade fittings periodically. Our nationwide service network is ready to support you with genuine spare parts and expert technicians.",
-            "To celebrate the launch, Global Power Tools is offering an introductory bundle discount across selected 18V tool kits. Visit your nearest authorised dealer or contact our sales team to learn more about pricing, availability, and the complete 18V ecosystem.",
+            "In today's fast-paced industrial environment, productivity, precision, and safety are directly linked to the quality of tools used on the job. Whether you're managing a manufacturing facility, construction site, fabrication workshop, or maintenance department, choosing the right power tool can significantly impact efficiency, operational costs, and project outcomes.",
+            "With countless models, specifications, and brands available in the market, selecting the ideal power tool can be challenging. This guide will help you understand the essential factors to consider before investing in industrial-grade power tools.",
+          ],
+          sections: [
+            {
+              heading: "Why Choosing the Right Tool Matters",
+              paragraphs: [
+                "Industrial projects demand reliability, consistency, and durability. Using an underpowered or inappropriate tool can lead to:",
+              ],
+              bullets: [
+                "Reduced productivity",
+                "Increased equipment downtime",
+                "Higher maintenance costs",
+                "Poor-quality workmanship",
+                "Workplace safety risks",
+                "Faster tool wear and replacement",
+              ],
+              closingParagraphs: [
+                "Investing in the right equipment ensures smoother operations and long-term cost savings.",
+              ],
+            },
+            {
+              heading: "Understand Your Application Requirements",
+              paragraphs: [
+                "Before comparing brands and specifications, clearly define the intended application.",
+                "Consider These Questions:",
+              ],
+              bullets: [
+                "What material will you be working with?",
+                "How frequently will the tool be used?",
+                "Is the work light-duty, medium-duty, or heavy-duty?",
+                "Will the tool operate indoors or outdoors?",
+                "Does the project require precision or speed?",
+              ],
+            },
+            {
+              heading: "Prioritize Safety Features",
+              paragraphs: [
+                "Safety should never be compromised.",
+                "Essential Safety Features",
+              ],
+              checkmarks: [
+                "Anti-kickback protection",
+                "Overload protection",
+                "Soft start technology",
+                "Emergency stop functions",
+                "Dust extraction compatibility",
+                "Vibration reduction systems",
+              ],
+            },
+            {
+              paragraphs: [
+                "Selecting the right power tool is more than just comparing specifications — it is about finding a solution that improves productivity, safety, and long-term operational efficiency. By carefully evaluating your application requirements, power needs, durability, ergonomics, and service support, you can make a smarter investment that delivers reliable performance for years to come.",
+                "Whether you're equipping a workshop, upgrading a construction site, or expanding industrial operations, choosing the right power tools today will directly influence the success of your projects tomorrow.",
+              ],
+            },
           ],
         },
         {
