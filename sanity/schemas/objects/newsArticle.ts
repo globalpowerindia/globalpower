@@ -54,7 +54,7 @@ export const newsArticleSchema = defineType({
       name: "content",
       title: "Intro Paragraphs",
       type: "array",
-      of: [{ type: "text" }],
+      of: [{ type: "string" }],
       description: "Opening paragraphs displayed before the body image. Add as many as needed.",
     }),
     defineField({
@@ -73,7 +73,7 @@ export const newsArticleSchema = defineType({
               name: "paragraphs",
               title: "Paragraphs",
               type: "array",
-              of: [{ type: "text" }],
+              of: [{ type: "string" }],
             }),
             defineField({
               name: "bullets",
@@ -93,7 +93,7 @@ export const newsArticleSchema = defineType({
               name: "closingParagraphs",
               title: "Closing Paragraphs",
               type: "array",
-              of: [{ type: "text" }],
+              of: [{ type: "string" }],
               description: "Paragraphs shown after the bullet/checkmark list",
             }),
           ],
