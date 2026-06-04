@@ -170,8 +170,8 @@ export default function ProductExplorer({ intro, categories, initialCategory }: 
                 <div className="flex flex-col gap-6 md:flex-row md:items-start md:gap-10">
                   <div className="flex-1">
                     <h3 className="font-heading text-[18px] uppercase leading-[0.95] text-blue-500 lg:text-[28px]">
-                      {cat.heading.map((line, i) => (
-                        <span key={line}>{line}{i < cat.heading.length - 1 && <br />}</span>
+                      {(cat.heading ?? []).map((line, i) => (
+                        <span key={line}>{line}{i < (cat.heading ?? []).length - 1 && <br />}</span>
                       ))}
                     </h3>
                     <p className="mt-4 text-[13px] leading-normal text-dark-500 lg:text-[15px]">{cat.desc1}</p>
@@ -187,7 +187,7 @@ export default function ProductExplorer({ intro, categories, initialCategory }: 
                   ref={(el) => { if (el) cardGridRefs.current.set(cat.name, el); else cardGridRefs.current.delete(cat.name); }}
                   className="cards-grid mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4"
                 >
-                  {cat.subProducts.map((sub) => (
+                  {(cat.subProducts ?? []).map((sub) => (
                     <div
                       key={sub.title}
                       className="product-card flex flex-col overflow-hidden rounded-xl border border-[#e5e7eb] bg-white transition-shadow hover:shadow-md active:scale-[0.97]"
