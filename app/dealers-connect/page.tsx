@@ -56,7 +56,7 @@ export default async function DealersPage() {
             </ScrollReveal>
 
             <div className="mt-8 flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-4">
-              {content.dealers.steps.map((step, i) => (
+              {(content.dealers.steps ?? []).map((step, i) => (
                 <Fragment key={step.n}>
                   <ScrollReveal delay={120 + i * 100} className="flex-1">
                     <div className="flex flex-col items-center gap-2 text-center">
@@ -65,7 +65,7 @@ export default async function DealersPage() {
                       <p className="text-[12px] leading-[1.4] text-dark-300 lg:text-[13px]">{step.desc}</p>
                     </div>
                   </ScrollReveal>
-                  {i < content.dealers.steps.length - 1 && <ArrowRight />}
+                  {i < (content.dealers.steps ?? []).length - 1 && <ArrowRight />}
                 </Fragment>
               ))}
             </div>

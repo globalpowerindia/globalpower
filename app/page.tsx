@@ -60,7 +60,7 @@ export default async function HomePage() {
         </ScrollReveal>
 
         <ScrollReveal>
-          <NewsSection articles={content.home.news.articles.slice(0, 4)} />
+          <NewsSection articles={(content.home.news.articles ?? []).slice(0, 4)} />
         </ScrollReveal>
 
         <ScrollReveal>

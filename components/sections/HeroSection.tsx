@@ -47,10 +47,10 @@ function HeroCard({ content }: { content: HeroContent }) {
       </div>
 
       <h1 className="font-heading text-[22px] leading-[0.98] text-[#0d517d] uppercase lg:text-[32px]">
-        {content.title.map((line, index) => (
+        {(content.title ?? []).map((line, index) => (
           <span key={line}>
             {line}
-            {index < content.title.length - 1 && <br />}
+            {index < (content.title ?? []).length - 1 && <br />}
           </span>
         ))}
       </h1>

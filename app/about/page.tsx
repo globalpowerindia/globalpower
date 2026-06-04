@@ -42,7 +42,7 @@ export default async function AboutPage() {
               </h1>
             </ScrollReveal>
             <div className="mt-5 space-y-5 text-[15px] leading-[1.45] text-dark-500 lg:text-[18px]">
-              {about.intro.map((paragraph, i) => (
+              {(about.intro ?? []).map((paragraph, i) => (
                 <ScrollReveal key={paragraph} delay={120 + i * 80}>
                   <p>{paragraph}</p>
                 </ScrollReveal>
@@ -67,7 +67,7 @@ export default async function AboutPage() {
             </div>
 
             <div className="mt-7 grid gap-6 sm:grid-cols-3 lg:gap-8">
-              {about.productRanges.map((item, i) => (
+              {(about.productRanges ?? []).map((item, i) => (
                 <ScrollReveal key={item.title} delay={200 + i * 100}>
                   <article className="text-center">
                     <div className="overflow-hidden rounded-[18px]">
@@ -100,7 +100,7 @@ export default async function AboutPage() {
             </ScrollReveal>
 
             <div className="mt-8 grid grid-cols-2 gap-px bg-[#e8e8e8] lg:grid-cols-4">
-              {about.excellenceItems.map(({ icon, title }, i) => (
+              {(about.excellenceItems ?? []).map(({ icon, title }, i) => (
                 <ScrollReveal key={title} delay={220 + i * 80}>
                   <div className="flex flex-col items-center justify-center gap-5 bg-white px-5 py-8 text-center lg:min-h-47.5 lg:px-8">
                     <img src={icon} alt="" className="h-15 w-15 object-contain" />
@@ -130,7 +130,7 @@ export default async function AboutPage() {
                   </p>
                 </ScrollReveal>
                 <ul className="mt-6 space-y-4">
-                  {about.servicePoints.map((point, i) => (
+                  {(about.servicePoints ?? []).map((point, i) => (
                     <ScrollReveal key={point} delay={220 + i * 70}>
                       <li className="flex items-center gap-3 text-[14px] text-dark-500 lg:text-[16px]">
                         <img src={about.serviceCheckIcon} alt="" className="h-5 w-5 shrink-0 object-contain" />
@@ -160,8 +160,8 @@ export default async function AboutPage() {
 
                 <div className="flex flex-col justify-center bg-blue-500 px-6 py-8 lg:w-1/2 lg:px-12 lg:py-12">
                   <h2 className="font-heading text-[18px] uppercase leading-[0.95] text-white lg:text-[32px]">
-                    {about.wholesaleTitle[0]}<br />
-                    {about.wholesaleTitle[1]}
+                    {about.wholesaleTitle?.[0]}<br />
+                    {about.wholesaleTitle?.[1]}
                   </h2>
                   <p className="mt-5 text-[13px] leading-[1.45] text-blue-100 lg:text-[15px]">{about.wholesaleCopy}</p>
                   <a
@@ -185,7 +185,7 @@ export default async function AboutPage() {
           <div className="mx-auto max-w-360 px-4 sm:px-6 lg:px-17">
             <ScrollReveal>
               <div className="flex flex-wrap items-center justify-center gap-8 lg:gap-12">
-                {about.certifications.map(({ src, alt }) => (
+                {(about.certifications ?? []).map(({ src, alt }) => (
                   <div key={alt} className="flex items-center justify-center">
                     <img src={src} alt={alt} className="h-15 max-w-25 object-contain lg:h-15 lg:max-w-25" />
                   </div>

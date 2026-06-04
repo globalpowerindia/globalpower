@@ -36,8 +36,8 @@ function PanelA({ p }: { p: ShowcasePanel }) {
       <div className="flex min-h-64 flex-col justify-between bg-[#004f79] px-7 py-7 text-white lg:min-h-0 lg:h-full lg:px-8 lg:py-8">
         <div className="flex items-start justify-between gap-4">
           <h2 className="max-w-107.5 font-heading text-[18px] uppercase leading-[0.95] lg:text-[26px]">
-            {p.heading.map((line, i) => (
-              <span key={i}>{line}{i < p.heading.length - 1 && <br />}</span>
+            {(p.heading ?? []).map((line, i) => (
+              <span key={i}>{line}{i < (p.heading ?? []).length - 1 && <br />}</span>
             ))}
           </h2>
           {p.badge && (
@@ -72,8 +72,8 @@ function PanelB({ p }: { p: ShowcasePanel }) {
 
       <div className="absolute left-4 top-1/2 z-10 -translate-y-1/2 text-white sm:left-7">
         <h2 className="font-heading text-[18px] uppercase leading-[0.95] lg:text-[32px]">
-          {p.heading.map((line, i) => (
-            <span key={i}>{line}{i < p.heading.length - 1 && <br />}</span>
+          {(p.heading ?? []).map((line, i) => (
+            <span key={i}>{line}{i < (p.heading ?? []).length - 1 && <br />}</span>
           ))}
         </h2>
       </div>
@@ -106,8 +106,8 @@ function PanelC({ p }: { p: ShowcasePanel }) {
 
       <div className="absolute inset-0 z-10 flex flex-col items-center justify-center px-6 text-center text-white">
         <h2 className="max-w-220 font-heading text-[18px] uppercase leading-[0.98] lg:text-[32px]">
-          {p.heading.map((line, i) => (
-            <span key={i}>{line}{i < p.heading.length - 1 && <br />}</span>
+          {(p.heading ?? []).map((line, i) => (
+            <span key={i}>{line}{i < (p.heading ?? []).length - 1 && <br />}</span>
           ))}
         </h2>
         {p.description && (

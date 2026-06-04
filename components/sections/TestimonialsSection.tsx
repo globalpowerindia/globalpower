@@ -65,7 +65,7 @@ export default function TestimonialsSection({
                 data-lenis-prevent
                 className="flex gap-4 overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] scrollbar-none"
               >
-              {content.reviews.map((r, i) => (
+              {(content.reviews ?? []).map((r, i) => (
                 <div
                   key={i}
                   className="flex min-h-[330px] w-[282px] shrink-0 snap-start flex-col justify-between rounded-[18px] border border-[#cfd8de] bg-white p-6 lg:w-[286px]"

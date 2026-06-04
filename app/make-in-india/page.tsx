@@ -11,11 +11,12 @@ export const metadata: Metadata = {
 };
 
 function AddressBlock({ lines }: { lines: string[] }) {
+  const safeLines = lines ?? [];
   return (
     <p className="text-[13px] leading-normal text-dark-500 lg:text-[15px]">
-      <strong>{lines[0]}</strong>
+      <strong>{safeLines[0]}</strong>
       <br />
-      {lines.slice(1).map((line) => (
+      {safeLines.slice(1).map((line) => (
         <span key={line}>
           {line}
           <br />
@@ -101,7 +102,7 @@ export default async function MakeInIndiaPage() {
             </ScrollReveal>
 
             <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-              {page.strengthCards.map(({ label, red }, i) => (
+              {(page.strengthCards ?? []).map(({ label, red }, i) => (
                 <ScrollReveal key={label} delay={280 + i * 60}>
                   <div className={`min-h-35 flex flex-col items-center justify-center gap-4 rounded-2xl p-4 text-center lg:min-h-40 ${red ? "bg-red-500" : "bg-blue-500"}`}>
                     <img src={page.verifiedIcon} alt="" className="h-6 w-6 object-contain" />
@@ -141,9 +142,9 @@ export default async function MakeInIndiaPage() {
           </div>
           <div className="relative flex overflow-hidden">
             <div className="animate-marquee flex shrink-0 gap-0">
-              {[...page.brandLogos, ...page.brandLogos].map((src, i) => (
+              {[...(page.brandLogos ?? []), ...(page.brandLogos ?? [])].map((src, i) => (
                 <div key={i} className="flex h-35 w-47.5 shrink-0 items-center justify-center bg-white p-5 lg:h-47.5 lg:w-65">
-                  <img src={src} alt={`Brand ${(i % page.brandLogos.length) + 1}`} className="max-h-full max-w-full object-contain" />
+                  <img src={src} alt={`Brand ${(i % (page.brandLogos ?? []).length) + 1}`} className="max-h-full max-w-full object-contain" />
                 </div>
               ))}
             </div>
@@ -158,7 +159,7 @@ export default async function MakeInIndiaPage() {
               </h2>
             </ScrollReveal>
             <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {page.innovationCards.map(({ src, caption }, i) => (
+              {(page.innovationCards ?? []).map(({ src, caption }, i) => (
                 <ScrollReveal key={caption} delay={120 + i * 100}>
                   <div className="flex flex-col items-center gap-4">
                     <div className="h-48 w-full overflow-hidden rounded-[18px] lg:h-66.25">
@@ -182,22 +183,22 @@ export default async function MakeInIndiaPage() {
 
             <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
               {[
-                { label: "Head Office", content: <AddressBlock lines={page.infrastructure.headOffice} /> },
+                { label: "Head Office", content: <AddressBlock lines={page.infrastructure.headOffice ?? []} /> },
                 { label: "Authorized Dealer", content: (
                   <p className="text-[13px] leading-normal text-dark-500 lg:text-[15px]">
-                    {page.infrastructure.authorizedDealer.map((line) => (
+                    {(page.infrastructure.authorizedDealer ?? []).map((line) => (
                       <span key={line}>{line}<br /></span>
                     ))}
                   </p>
                 )},
                 { label: "Warehouses", content: (
                   <div className="flex flex-col gap-4 text-[13px] leading-normal text-dark-500 lg:text-[15px]">
-                    {page.infrastructure.warehouses.map((w) => <AddressBlock key={w[0]} lines={w} />)}
+                    {(page.infrastructure.warehouses ?? []).map((w) => <AddressBlock key={w[0]} lines={w} />)}
                   </div>
                 )},
                 { label: "Manufacturing & Assembly", content: (
                   <div className="flex flex-col gap-4 text-[13px] leading-normal text-dark-500 lg:text-[15px]">
-                    {page.infrastructure.manufacturing.map((f) => <AddressBlock key={f[0]} lines={f} />)}
+                    {(page.infrastructure.manufacturing ?? []).map((f) => <AddressBlock key={f[0]} lines={f} />)}
                   </div>
                 )},
               ].map(({ label, content }, i) => (
