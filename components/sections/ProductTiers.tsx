@@ -49,6 +49,7 @@ export default function ProductTiers() {
                 src={tier.image}
                 alt={tier.title}
                 className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+                loading="lazy"
               />
             </div>
 
@@ -68,7 +69,7 @@ export default function ProductTiers() {
                   className="flex items-center justify-center gap-[10px] py-3"
                   style={tier.warrantyBg !== "transparent" ? { background: tier.warrantyBg } : {}}
                 >
-                  <img src={tier.shieldIcon} alt="" className="w-6 h-6 object-contain shrink-0" />
+                  <img src={tier.shieldIcon} alt="" className="w-6 h-6 object-contain shrink-0" loading="lazy" />
                   <span className="text-[#e6edf0] font-['Manrope',sans-serif] font-bold text-[14px] whitespace-nowrap">
                     {tier.warranty}
                   </span>
@@ -79,7 +80,7 @@ export default function ProductTiers() {
                 <span className="text-white font-['Manrope',sans-serif] font-bold text-[14px] whitespace-nowrap">
                   Explore Range
                 </span>
-                <img src={imgCallMade} alt="" className="w-4 h-4 object-contain shrink-0" />
+                <img src={imgCallMade} alt="" className="w-4 h-4 object-contain shrink-0" loading="lazy" />
               </div>
             </div>
           </div>

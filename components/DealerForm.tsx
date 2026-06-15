@@ -77,10 +77,11 @@ export default function DealerForm() {
 
       {/* Right: Image Side */}
       <div className="w-full lg:w-[45%] h-[400px] lg:h-auto relative">
-        <img 
-          src="/man-with-grinder.jpg" 
-          className="absolute inset-0 w-full h-full object-cover" 
-          alt="Become a dealer" 
+        <img
+          src="/man-with-grinder.jpg"
+          className="absolute inset-0 w-full h-full object-cover"
+          alt="Become a dealer"
+          loading="lazy"
         />
       </div>
     </section>

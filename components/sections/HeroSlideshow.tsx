@@ -45,6 +45,7 @@ export default function HeroSlideshow({ slides }: { slides: HeroSlide[] }) {
               poster={slide.poster}
               muted
               playsInline
+              preload={i === 0 ? "metadata" : "none"}
               loop={slides.length <= 1}
               onEnded={slides.length > 1 ? next : undefined}
               className="w-full h-full object-cover"
@@ -54,6 +55,8 @@ export default function HeroSlideshow({ slides }: { slides: HeroSlide[] }) {
               src={slide.url}
               alt=""
               className="w-full h-full object-cover pointer-events-none"
+              loading={i === 0 ? "eager" : "lazy"}
+              fetchPriority={i === 0 ? "high" : undefined}
             />
           )}
         </div>

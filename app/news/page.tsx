@@ -27,6 +27,7 @@ export default async function NewsPage() {
               src={heroImage}
               alt="News & Updates"
               className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+              fetchPriority="high"
             />
             <div className="absolute inset-0 bg-linear-to-r from-blue-700/90 via-blue-700/60 to-blue-700/20" />
             <div className="absolute inset-0 bg-linear-to-t from-blue-700/50 via-transparent to-transparent" />

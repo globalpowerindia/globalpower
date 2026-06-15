@@ -18,6 +18,7 @@ export default function ClientsSection({ logos }: { logos: string[] }) {
                 src={src}
                 alt={`Client logo ${(i % clientLogos.length) + 1}`}
                 className="max-h-[94px] max-w-full object-contain sm:max-h-[108px]"
+                loading="lazy"
               />
             </div>
           ))}

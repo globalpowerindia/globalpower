@@ -43,6 +43,7 @@ export default async function MakeInIndiaPage() {
               muted
               loop
               playsInline
+              preload="metadata"
               className="w-full h-full object-cover block pointer-events-none"
             />
           ) : (
@@ -50,6 +51,7 @@ export default async function MakeInIndiaPage() {
               src={page.heroImage}
               alt="Make in India – Global Power Tools"
               className="w-full h-auto block pointer-events-none"
+              fetchPriority="high"
             />
           )}
         </section>
@@ -65,6 +67,7 @@ export default async function MakeInIndiaPage() {
                       alt="Make In India emblem"
                       className="absolute max-w-none pointer-events-none"
                       style={{ height: "131.56%", left: "-0.04%", top: "-13.13%", width: "100.07%" }}
+                      loading="lazy"
                     />
                   </div>
                   <p className="mt-2 text-center font-heading text-[22px] uppercase leading-none lg:text-[34px]">
@@ -105,7 +108,7 @@ export default async function MakeInIndiaPage() {
               {(page.strengthCards ?? []).map(({ label, red }, i) => (
                 <ScrollReveal key={label} delay={280 + i * 60}>
                   <div className={`min-h-35 flex flex-col items-center justify-center gap-4 rounded-2xl p-4 text-center lg:min-h-40 ${red ? "bg-red-500" : "bg-blue-500"}`}>
-                    <img src={page.verifiedIcon} alt="" className="h-6 w-6 object-contain" />
+                    <img src={page.verifiedIcon} alt="" className="h-6 w-6 object-contain" loading="lazy" />
                     <p className="text-[13px] font-semibold leading-snug text-white">{label}</p>
                   </div>
                 </ScrollReveal>
@@ -122,10 +125,11 @@ export default async function MakeInIndiaPage() {
                     muted
                     loop
                     playsInline
+                    preload="none"
                     className="h-full w-full object-cover"
                   />
                 ) : (
-                  <img src={page.factoryImage} alt="Manufacturing facility" className="h-full w-full object-cover" />
+                  <img src={page.factoryImage} alt="Manufacturing facility" className="h-full w-full object-cover" loading="lazy" />
                 )}
               </div>
             </ScrollReveal>

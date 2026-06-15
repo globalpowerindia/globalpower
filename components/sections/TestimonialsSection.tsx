@@ -43,7 +43,7 @@ export default function TestimonialsSection({
                 <span className="font-['DM_Sans',sans-serif] text-[44px] font-bold leading-none text-black lg:text-[48px]">
                   {content.googleRating}
                 </span>
-                <img src={content.googleImage} alt="Google" className="h-8 lg:h-[42px] w-auto object-contain" />
+                <img src={content.googleImage} alt="Google" className="h-8 lg:h-[42px] w-auto object-contain" loading="lazy" />
               </div>
 
               <div className="hidden h-[54px] w-px bg-gray-400/50 sm:block" />
@@ -52,7 +52,7 @@ export default function TestimonialsSection({
                 <span className="font-['DM_Sans',sans-serif] text-[44px] font-bold leading-none text-black lg:text-[48px]">
                   {content.metaRating}
                 </span>
-                <img src={content.metaImage} alt="Meta" className="h-7 lg:h-[36px] w-auto object-contain" />
+                <img src={content.metaImage} alt="Meta" className="h-7 lg:h-[36px] w-auto object-contain" loading="lazy" />
               </div>
             </div>
           </div>
@@ -84,6 +84,7 @@ export default function TestimonialsSection({
                       src={r.avatar}
                       alt={r.author}
                       className="h-[48px] w-[48px] rounded-[10px] object-cover"
+                      loading="lazy"
                     />
                     <div className="flex flex-col">
                       <span className="text-[14px] font-bold leading-tight text-[#141414] lg:text-[16px]">

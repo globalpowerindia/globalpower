@@ -10,11 +10,12 @@ function Media({ item, alt = "", className }: { item: MediaItem; alt?: string; c
         muted
         loop
         playsInline
+        preload="none"
         className={className}
       />
     );
   }
-  return <img src={item.url} alt={alt} className={className} />;
+  return <img src={item.url} alt={alt} className={className} loading="lazy" />;
 }
 
 const FILL = "absolute inset-0 h-full w-full object-cover";

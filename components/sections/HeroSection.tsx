@@ -15,6 +15,7 @@ export default function HeroSection({ content }: { content: HeroContent }) {
             muted
             loop
             playsInline
+            preload="metadata"
             className="w-full h-full object-cover block pointer-events-none"
           />
         ) : (
@@ -22,6 +23,7 @@ export default function HeroSection({ content }: { content: HeroContent }) {
             src={content.image}
             alt="Global Power Tools Showroom"
             className="w-full h-auto block pointer-events-none"
+            fetchPriority="high"
           />
         )}
 

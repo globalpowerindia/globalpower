@@ -36,6 +36,7 @@ export default function NewsSection({ articles }: { articles: NewsArticle[] }) {
                       src={article.image}
                       alt={article.title}
                       className="absolute inset-0 h-full w-full object-cover pointer-events-none transition-transform duration-300 hover:scale-105"
+                      loading="lazy"
                     />
                   </Link>
                   <div className="flex flex-1 flex-col gap-5 rounded-b-xl bg-[#083a58] p-5">

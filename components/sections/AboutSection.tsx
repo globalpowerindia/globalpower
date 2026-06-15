@@ -28,6 +28,7 @@ export default function AboutSection({ image }: { image: string }) {
             src={image}
             alt="Professional using power tool"
             className="absolute left-0 top-0 h-full w-full object-cover pointer-events-none"
+            loading="lazy"
           />
         </div>
       </div>

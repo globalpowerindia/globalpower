@@ -145,6 +145,7 @@ export default function SupportForm({ image }: { image: string }) {
             src={image}
             alt="Support technician"
             className="absolute inset-0 w-full h-full object-cover"
+            loading="lazy"
           />
         </div>
         </div>

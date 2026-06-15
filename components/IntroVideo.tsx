@@ -42,7 +42,7 @@ export default function IntroVideo({ src }: { src: string }) {
         autoPlay
         muted
         playsInline
-        preload="auto"
+        preload="none"
         className="h-full w-full object-cover"
         onEnded={handleEnd}
       />

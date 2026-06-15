@@ -26,6 +26,7 @@ function CategoryImageSlider({ images, name }: { images: string[]; name: string 
           className={`absolute inset-0 w-full h-full object-contain pointer-events-none transition-opacity duration-700 ${
             i === current ? "opacity-100" : "opacity-0"
           }`}
+          loading="lazy"
         />
       ))}
       {images.length > 1 && (
@@ -90,6 +91,7 @@ export default function TopCategories({ categories }: { categories: CategoryCard
                         src={cat.image}
                         alt={cat.name}
                         className="absolute inset-0 w-full h-full object-contain pointer-events-none group-hover:scale-105 transition-transform duration-500"
+                        loading="lazy"
                       />
                     </div>
                   )}

@@ -5,6 +5,7 @@ export default function SupportHero({ image }: { image: string }) {
         src={image}
         alt="Customer Support"
         className="w-full h-auto block pointer-events-none"
+        fetchPriority="high"
       />
     </section>
   );

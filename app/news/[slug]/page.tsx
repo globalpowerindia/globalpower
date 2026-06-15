@@ -140,6 +140,7 @@ export default async function NewsDetailPage({ params }: Props) {
                     src={bodyImageSrc}
                     alt={article.title}
                     className="w-full h-full object-cover"
+                    loading="lazy"
                   />
                 </div>
               </ScrollReveal>
@@ -155,10 +156,10 @@ export default async function NewsDetailPage({ params }: Props) {
                   <ScrollReveal key={`side-images-${i}`}>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="h-60 sm:h-90 lg:h-122.5 overflow-hidden">
-                        <img src={article.sideImages![0]} alt="" className="w-full h-full object-cover" />
+                        <img src={article.sideImages![0]} alt="" className="w-full h-full object-cover" loading="lazy" />
                       </div>
                       <div className="h-60 sm:h-90 lg:h-122.5 overflow-hidden">
-                        <img src={article.sideImages![1]} alt="" className="w-full h-full object-cover" />
+                        <img src={article.sideImages![1]} alt="" className="w-full h-full object-cover" loading="lazy" />
                       </div>
                     </div>
                   </ScrollReveal>

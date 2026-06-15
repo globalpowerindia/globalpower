@@ -178,7 +178,7 @@ export default function ProductExplorer({ intro, categories, initialCategory }: 
                     <p className="mt-3 text-[13px] leading-normal text-dark-500 lg:text-[14px]">{cat.desc2}</p>
                   </div>
                   <div className="w-full shrink-0 md:w-[38%]">
-                    <img src={cat.heroImage} alt={cat.name} className="h-48 w-full object-contain lg:h-64" />
+                    <img src={cat.heroImage} alt={cat.name} className="h-48 w-full object-contain lg:h-64" loading="lazy" />
                   </div>
                 </div>
 
@@ -193,7 +193,7 @@ export default function ProductExplorer({ intro, categories, initialCategory }: 
                       className="product-card flex flex-col overflow-hidden rounded-xl border border-[#e5e7eb] bg-white transition-shadow hover:shadow-md active:scale-[0.97]"
                     >
                       <div className="flex h-40 items-center justify-center bg-white p-4 lg:h-44">
-                        <img src={sub.img} alt={sub.title} className="h-full w-full object-contain" />
+                        <img src={sub.img} alt={sub.title} className="h-full w-full object-contain" loading="lazy" />
                       </div>
                       <div className="bg-red-500 px-3 py-2 text-center">
                         <span className="text-[10px] font-bold uppercase text-white lg:text-[11px]">{sub.title}</span>

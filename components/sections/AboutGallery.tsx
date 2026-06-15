@@ -94,6 +94,7 @@ export default function AboutGallery({ images }: { images: GalleryItem[] }) {
                   poster={item.poster}
                   muted
                   playsInline
+                  preload="none"
                   onEnded={next}
                   className="h-full w-full object-cover"
                 />
@@ -102,6 +103,7 @@ export default function AboutGallery({ images }: { images: GalleryItem[] }) {
                   src={item.url}
                   alt={`Gallery item ${i + 1}`}
                   className="h-full w-full object-cover"
+                  loading="lazy"
                 />
               )}
             </div>

@@ -5,6 +5,7 @@ export default function ProductHero({ image }: { image: string }) {
         src={image}
         alt="Global Power Tools product range"
         className="w-full h-auto block pointer-events-none"
+        fetchPriority="high"
       />
     </section>
   );

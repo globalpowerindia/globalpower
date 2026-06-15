@@ -12,11 +12,12 @@ function Media({ item, className }: { item: MediaItem; className: string }) {
         muted
         loop
         playsInline
+        preload="none"
         className={className}
       />
     );
   }
-  return <img src={item.url} alt="" className={className} />;
+  return <img src={item.url} alt="" className={className} loading="lazy" />;
 }
 
 function ExternalLinkIcon() {

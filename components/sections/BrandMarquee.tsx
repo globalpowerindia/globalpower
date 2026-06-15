@@ -11,6 +11,7 @@ export default function BrandMarquee() {
                 src="https://www.figma.com/api/mcp/asset/a8c15640-a783-4a0a-b14e-7f6f8670ca71"
                 alt="Make in India gear lion"
                 className="w-full h-full object-contain"
+                loading="lazy"
               />
             </div>
             <p className="mt-4 text-[42px] font-['Archivo_Black',sans-serif] leading-none uppercase tracking-widest text-center">

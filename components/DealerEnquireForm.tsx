@@ -130,6 +130,7 @@ export default function DealerEnquireForm({ image }: { image: string }) {
               src={image}
               alt="Become a dealer"
               className="absolute inset-0 h-full w-full object-cover"
+              loading="lazy"
             />
           </div>
 

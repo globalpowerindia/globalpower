@@ -51,6 +51,7 @@ export default function ShopByCategory() {
                 src={card.image}
                 alt={card.label}
                 className={`absolute inset-0 w-full h-full ${card.fit} pointer-events-none rounded-[8px]`}
+                loading="lazy"
               />
               {/* Gradient overlay at bottom */}
               <img
@@ -58,6 +59,7 @@ export default function ShopByCategory() {
                 alt=""
                 className="absolute w-full pointer-events-none"
                 style={{ bottom: 0, left: 0, height: "147px" }}
+                loading="lazy"
               />
               {/* Angled label */}
               <div
@@ -73,7 +75,7 @@ export default function ShopByCategory() {
                 <span className="text-white font-['DM_Sans',sans-serif] font-semibold text-[20px] leading-[24px]">
                   {card.label}
                 </span>
-                <img src={imgArrow} alt="" className="w-5 h-5 object-contain shrink-0" />
+                <img src={imgArrow} alt="" className="w-5 h-5 object-contain shrink-0" loading="lazy" />
               </div>
             </div>
           ))}

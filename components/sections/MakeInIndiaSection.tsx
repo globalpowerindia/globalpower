@@ -12,6 +12,7 @@ export default function MakeInIndiaSection({ lionImage }: { lionImage: string })
               alt="Make In India mechanical lion"
               className="absolute max-w-none pointer-events-none object-contain"
               style={{ height: "131.56%", left: "-0.04%", top: "-13.13%", width: "100.07%" }}
+              loading="lazy"
             />
           </div>
           <p className="mt-1 text-center font-heading text-[22px] leading-none uppercase lg:text-[42px]">
