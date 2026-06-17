@@ -12,7 +12,7 @@ function Media({ item, className }: { item: MediaItem; className: string }) {
         muted
         loop
         playsInline
-        preload="none"
+        preload="metadata"
         className={className}
       />
     );

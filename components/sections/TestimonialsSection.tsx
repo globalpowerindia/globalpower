@@ -18,6 +18,8 @@ export default function TestimonialsSection({
           src={content.heroPhoto}
           alt="Worker using grinder"
           className="absolute inset-0 w-full h-full object-cover object-center"
+          loading="eager"
+          fetchPriority="high"
         />
         <div className="absolute inset-0 bg-black/10" />
 
@@ -40,7 +42,7 @@ export default function TestimonialsSection({
 
             <div className="flex items-center gap-6 lg:gap-9">
               <div className="flex items-center gap-3">
-                <span className="font-['DM_Sans',sans-serif] text-[44px] font-bold leading-none text-black lg:text-[48px]">
+                <span className="font-dm-sans text-[44px] font-bold leading-none text-black lg:text-[48px]">
                   {content.googleRating}
                 </span>
                 <img src={content.googleImage} alt="Google" className="h-8 lg:h-[42px] w-auto object-contain" loading="lazy" />
@@ -49,7 +51,7 @@ export default function TestimonialsSection({
               <div className="hidden h-[54px] w-px bg-gray-400/50 sm:block" />
 
               <div className="flex items-center gap-3">
-                <span className="font-['DM_Sans',sans-serif] text-[44px] font-bold leading-none text-black lg:text-[48px]">
+                <span className="font-dm-sans text-[44px] font-bold leading-none text-black lg:text-[48px]">
                   {content.metaRating}
                 </span>
                 <img src={content.metaImage} alt="Meta" className="h-7 lg:h-[36px] w-auto object-contain" loading="lazy" />

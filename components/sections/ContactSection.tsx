@@ -19,7 +19,7 @@ function FAQItem({ question, answer, defaultOpen }: FAQ) {
         className="w-full flex items-center justify-between py-4 text-left border-b border-[#747474]/30"
         onClick={() => setOpen(!open)}
       >
-        <span className="text-[#00466c] font-['Manrope',sans-serif] font-semibold text-[16px]">{question}</span>
+        <span className="text-[#00466c] font-manrope font-semibold text-[16px]">{question}</span>
         <svg
           width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00466c" strokeWidth="2"
           className={`shrink-0 transition-transform ${open ? "rotate-180" : ""}`}
@@ -29,7 +29,7 @@ function FAQItem({ question, answer, defaultOpen }: FAQ) {
       </button>
       {open && (
         <div className="py-3 border-b border-[#747474]/30">
-          <p className="text-dark-500 font-['Manrope',sans-serif] text-[16px] leading-relaxed">{answer}</p>
+          <p className="text-dark-500 font-manrope text-[16px] leading-relaxed">{answer}</p>
         </div>
       )}
     </div>

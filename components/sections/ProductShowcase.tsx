@@ -10,7 +10,7 @@ function Media({ item, alt = "", className }: { item: MediaItem; alt?: string; c
         muted
         loop
         playsInline
-        preload="none"
+        preload="metadata"
         className={className}
       />
     );

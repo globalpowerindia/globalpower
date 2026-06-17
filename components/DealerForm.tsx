@@ -10,10 +10,10 @@ export default function DealerForm() {
     <section className="bg-[#003459] flex flex-col lg:flex-row overflow-hidden">
       {/* Left: Form Side */}
       <div className="flex-1 p-8 lg:p-20">
-        <h2 className="font-['Archivo_Black',sans-serif] text-white text-3xl lg:text-[40px] uppercase mb-2">
+        <h2 className="font-heading text-white text-3xl lg:text-[40px] uppercase mb-2">
           ENQUIRE NOW
         </h2>
-        <p className="text-blue-200/70 font-['Manrope',sans-serif] text-sm mb-10">
+        <p className="text-blue-200/70 font-manrope text-sm mb-10">
           Apply to become a dealer.
         </p>
 

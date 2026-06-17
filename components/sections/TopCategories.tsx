@@ -50,7 +50,7 @@ export default function TopCategories({ categories }: { categories: CategoryCard
 
   return (
     <section className="bg-blue-500 px-4 py-8 sm:px-6 lg:px-17 lg:py-12 flex flex-col gap-6 lg:gap-8">
-      <h2 className="font-['Archivo_Black',sans-serif] text-white text-[22px] lg:text-[32px] leading-none uppercase">
+      <h2 className="font-heading text-white text-[22px] lg:text-[32px] leading-none uppercase">
         Top Categories
       </h2>
 
@@ -76,7 +76,7 @@ export default function TopCategories({ categories }: { categories: CategoryCard
                   {/* Best Seller ribbon */}
                   <div className="absolute z-10 flex flex-col" style={{ left: "-14px", top: "11px" }}>
                     <div className="bg-red-500 flex items-center justify-center px-2 py-0.5">
-                      <span className="font-['Manrope',sans-serif] font-semibold text-white text-[11px] lg:text-[12px] leading-none whitespace-nowrap">
+                      <span className="font-manrope font-semibold text-white text-[11px] lg:text-[12px] leading-none whitespace-nowrap">
                         Best Seller
                       </span>
                     </div>
@@ -99,15 +99,15 @@ export default function TopCategories({ categories }: { categories: CategoryCard
                   <div className="w-full h-px bg-blue-100 shrink-0" />
 
                   <div className="flex flex-col gap-2 items-center text-center w-full">
-                    <p className="font-['Archivo_Black',sans-serif] text-blue-500 text-[13px] lg:text-[15px] leading-none uppercase w-full">
+                    <p className="font-heading text-blue-500 text-[13px] lg:text-[15px] leading-none uppercase w-full">
                       {cat.name}
                     </p>
-                    <p className="font-['Manrope',sans-serif] font-medium text-dark-400 text-[11px] lg:text-[12px] leading-normal w-full line-clamp-2">
+                    <p className="font-manrope font-medium text-dark-400 text-[11px] lg:text-[12px] leading-normal w-full line-clamp-2">
                       {cat.desc}
                     </p>
                   </div>
 
-                  <button className="w-full h-10 bg-blue-100 border border-blue-400 rounded-lg flex items-center justify-center px-4 font-['Manrope',sans-serif] font-bold text-blue-400 text-[12px] lg:text-[13px] leading-none whitespace-nowrap hover:bg-blue-400 hover:text-white transition-colors duration-300 shrink-0">
+                  <button className="w-full h-10 bg-blue-100 border border-blue-400 rounded-lg flex items-center justify-center px-4 font-manrope font-bold text-blue-400 text-[12px] lg:text-[13px] leading-none whitespace-nowrap hover:bg-blue-400 hover:text-white transition-colors duration-300 shrink-0">
                     Learn More
                   </button>
                 </Link>

@@ -34,7 +34,7 @@ export default function ShopByCategory() {
 
   return (
     <section className="bg-white px-[100px] py-[40px] flex flex-col gap-[50px]">
-      <h2 className="text-[#00466c] font-['Archivo_Black',sans-serif] text-[42px] leading-none uppercase w-full whitespace-nowrap">
+      <h2 className="text-[#00466c] font-heading text-[42px] leading-none uppercase w-full whitespace-nowrap">
         Shop By Category
       </h2>
 
@@ -72,7 +72,7 @@ export default function ShopByCategory() {
                   whiteSpace: "nowrap",
                 }}
               >
-                <span className="text-white font-['DM_Sans',sans-serif] font-semibold text-[20px] leading-[24px]">
+                <span className="text-white font-dm-sans font-semibold text-[20px] leading-[24px]">
                   {card.label}
                 </span>
                 <img src={imgArrow} alt="" className="w-5 h-5 object-contain shrink-0" loading="lazy" />

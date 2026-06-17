@@ -36,7 +36,7 @@ const tiers = [
 export default function ProductTiers() {
   return (
     <section className="bg-white px-[100px] pt-[60px] pb-[40px] flex flex-col gap-[50px]">
-      <h2 className="text-[#00466c] font-['Archivo_Black',sans-serif] text-[42px] leading-none uppercase w-full">
+      <h2 className="text-[#00466c] font-heading text-[42px] leading-none uppercase w-full">
         The Right Choice, Every Time
       </h2>
 
@@ -59,10 +59,10 @@ export default function ProductTiers() {
               style={{ width: "275px" }}
             >
               <div className="flex flex-col gap-4 flex-1">
-                <p className="text-white font-['Archivo_Black',sans-serif] text-[18px] leading-none uppercase">
+                <p className="text-white font-heading text-[18px] leading-none uppercase">
                   {tier.title}
                 </p>
-                <p className="text-[#faebea] font-['Manrope',sans-serif] font-normal text-[14px] leading-normal">
+                <p className="text-[#faebea] font-manrope font-normal text-[14px] leading-normal">
                   {tier.desc}
                 </p>
                 <div
@@ -70,14 +70,14 @@ export default function ProductTiers() {
                   style={tier.warrantyBg !== "transparent" ? { background: tier.warrantyBg } : {}}
                 >
                   <img src={tier.shieldIcon} alt="" className="w-6 h-6 object-contain shrink-0" loading="lazy" />
-                  <span className="text-[#e6edf0] font-['Manrope',sans-serif] font-bold text-[14px] whitespace-nowrap">
+                  <span className="text-[#e6edf0] font-manrope font-bold text-[14px] whitespace-nowrap">
                     {tier.warranty}
                   </span>
                 </div>
               </div>
 
               <div className="flex items-center gap-2 border-b border-white/50 py-1 w-full">
-                <span className="text-white font-['Manrope',sans-serif] font-bold text-[14px] whitespace-nowrap">
+                <span className="text-white font-manrope font-bold text-[14px] whitespace-nowrap">
                   Explore Range
                 </span>
                 <img src={imgCallMade} alt="" className="w-4 h-4 object-contain shrink-0" loading="lazy" />

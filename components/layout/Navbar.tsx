@@ -60,7 +60,7 @@ export default function Navbar() {
               <Link
                 key={link.href + i}
                 href={link.href}
-                className={`px-3.5 py-2 text-[13px] font-bold tracking-[0.02em] transition-colors whitespace-nowrap font-['Manrope',sans-serif]
+                className={`px-3.5 py-2 text-[13px] font-bold tracking-[0.02em] transition-colors whitespace-nowrap font-manrope
                   ${pathname === link.href || (link.href !== "/" && pathname?.startsWith(link.href))
                     ? "text-[#d83a29]"
                     : "text-black hover:text-[#d83a29]"
@@ -73,7 +73,7 @@ export default function Navbar() {
 
           <Link
             href="/contact"
-            className="ml-6 inline-flex items-center gap-2 rounded-[3px] bg-[#e34a33] px-5 py-3 text-[13px] font-extrabold whitespace-nowrap uppercase text-white transition-colors hover:bg-[#b52d1f] font-['Manrope',sans-serif]"
+            className="ml-6 inline-flex items-center gap-2 rounded-[3px] bg-[#e34a33] px-5 py-3 text-[13px] font-extrabold whitespace-nowrap uppercase text-white transition-colors hover:bg-[#b52d1f] font-manrope"
           >
             <ShoppingBag size={16} />
             VISIT STORE
