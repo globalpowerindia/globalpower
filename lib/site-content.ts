@@ -919,7 +919,7 @@ function buildSanityImageUrl(ref: string, config: NonNullable<ReturnType<typeof 
   const match = ref.match(/^image-([a-zA-Z0-9]+)-(\d+x\d+)-([a-z0-9]+)$/);
   if (!match) return ref;
   const [, assetId, dimensions, format] = match;
-  const ext = format === "svg" ? format : "webp";
+  const ext = format;
   const q = format === "svg" ? "" : "&q=80";
   return `https://cdn.sanity.io/images/${config.projectId}/${config.dataset}/${assetId}-${dimensions}.${ext}?auto=format${q}`;
 }
