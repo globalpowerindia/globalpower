@@ -45,6 +45,7 @@ export default function Navbar() {
               fill
               className="object-contain"
               style={{ backfaceVisibility: "hidden" }}
+              sizes="100px"
               priority
             />
             <Image
@@ -53,6 +54,7 @@ export default function Navbar() {
               fill
               className="object-contain"
               style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
+              sizes="100px"
               priority
             />
           </div>

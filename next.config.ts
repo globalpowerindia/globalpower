@@ -2,11 +2,15 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
+    // Custom loader routes all cdn.sanity.io images through /api/image proxy,
+    // bypassing /_next/image's 7-second upstream timeout entirely.
+    // Vercel's edge CDN caches each response after the first fetch.
+    loaderFile: "./lib/sanity-image-loader.ts",
     remotePatterns: [
       { protocol: "https", hostname: "cdn.sanity.io" },
       { protocol: "https", hostname: "www.figma.com" },
     ],
-    formats: ["image/avif", "image/webp"],
+    // formats is not used when loaderFile is set (no Sharp processing for Sanity images)
   },
 };
 
