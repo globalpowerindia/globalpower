@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const imgCallMade = "https://www.figma.com/api/mcp/asset/354ab122-86f4-416d-af98-8a70fea3de95";
 const imgShieldTick = "https://www.figma.com/api/mcp/asset/44f6738e-3699-4c01-8129-9f90bfd41232";
 const imgShieldTickDark = "https://www.figma.com/api/mcp/asset/9d216443-b842-4365-b77f-c2d58ea3ba8c";
@@ -45,11 +47,12 @@ export default function ProductTiers() {
           <div key={i} className="flex flex-1 min-w-0 items-stretch">
             {/* Photo */}
             <div className="relative flex-1 min-w-0 rounded-bl-[4px] rounded-tl-[4px] overflow-hidden" style={{ minHeight: "334px" }}>
-              <img
+              <Image
                 src={tier.image}
                 alt={tier.title}
-                className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-                loading="lazy"
+                fill
+                className="object-cover pointer-events-none"
+                sizes="(max-width: 1024px) 100vw, 33vw"
               />
             </div>
 
@@ -69,7 +72,7 @@ export default function ProductTiers() {
                   className="flex items-center justify-center gap-[10px] py-3"
                   style={tier.warrantyBg !== "transparent" ? { background: tier.warrantyBg } : {}}
                 >
-                  <img src={tier.shieldIcon} alt="" className="w-6 h-6 object-contain shrink-0" loading="lazy" />
+                  <Image src={tier.shieldIcon} alt="" width={24} height={24} className="w-6 h-6 object-contain shrink-0" />
                   <span className="text-[#e6edf0] font-manrope font-bold text-[14px] whitespace-nowrap">
                     {tier.warranty}
                   </span>
@@ -80,7 +83,7 @@ export default function ProductTiers() {
                 <span className="text-white font-manrope font-bold text-[14px] whitespace-nowrap">
                   Explore Range
                 </span>
-                <img src={imgCallMade} alt="" className="w-4 h-4 object-contain shrink-0" loading="lazy" />
+                <Image src={imgCallMade} alt="" width={16} height={16} className="w-4 h-4 object-contain shrink-0" />
               </div>
             </div>
           </div>

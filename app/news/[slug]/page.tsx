@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -135,12 +136,13 @@ export default async function NewsDetailPage({ params }: Props) {
             {/* Body image */}
             {bodyImageSrc && (
               <ScrollReveal>
-                <div className="w-full h-60 sm:h-90 lg:h-122.5 overflow-hidden">
-                  <img
+                <div className="relative w-full h-60 sm:h-90 lg:h-122.5 overflow-hidden">
+                  <Image
                     src={bodyImageSrc}
                     alt={article.title}
-                    className="w-full h-full object-cover"
-                    loading="lazy"
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 720px"
                   />
                 </div>
               </ScrollReveal>
@@ -155,11 +157,11 @@ export default async function NewsDetailPage({ params }: Props) {
                 {hasSideImages && article.sideImagesAfterSection === i && (
                   <ScrollReveal key={`side-images-${i}`}>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="h-60 sm:h-90 lg:h-122.5 overflow-hidden">
-                        <img src={article.sideImages![0]} alt="" className="w-full h-full object-cover" loading="lazy" />
+                      <div className="relative h-60 sm:h-90 lg:h-122.5 overflow-hidden">
+                        <Image src={article.sideImages![0]} alt="" fill className="object-cover" sizes="(max-width: 640px) 100vw, 50vw" />
                       </div>
-                      <div className="h-60 sm:h-90 lg:h-122.5 overflow-hidden">
-                        <img src={article.sideImages![1]} alt="" className="w-full h-full object-cover" loading="lazy" />
+                      <div className="relative h-60 sm:h-90 lg:h-122.5 overflow-hidden">
+                        <Image src={article.sideImages![1]} alt="" fill className="object-cover" sizes="(max-width: 640px) 100vw, 50vw" />
                       </div>
                     </div>
                   </ScrollReveal>
@@ -171,11 +173,11 @@ export default async function NewsDetailPage({ params }: Props) {
             {hasSideImages && article.sideImagesAfterSection === undefined && (
               <ScrollReveal>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="h-60 sm:h-90 lg:h-122.5 overflow-hidden">
-                    <img src={article.sideImages![0]} alt="" className="w-full h-full object-cover" />
+                  <div className="relative h-60 sm:h-90 lg:h-122.5 overflow-hidden">
+                    <Image src={article.sideImages![0]} alt="" fill className="object-cover" sizes="(max-width: 640px) 100vw, 50vw" />
                   </div>
-                  <div className="h-60 sm:h-90 lg:h-122.5 overflow-hidden">
-                    <img src={article.sideImages![1]} alt="" className="w-full h-full object-cover" />
+                  <div className="relative h-60 sm:h-90 lg:h-122.5 overflow-hidden">
+                    <Image src={article.sideImages![1]} alt="" fill className="object-cover" sizes="(max-width: 640px) 100vw, 50vw" />
                   </div>
                 </div>
               </ScrollReveal>

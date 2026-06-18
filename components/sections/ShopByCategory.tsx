@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const imgOverlay = "https://www.figma.com/api/mcp/asset/8d5e1deb-6fda-4d33-9c0f-6209e0c5a92f";
 const imgArrow = "https://www.figma.com/api/mcp/asset/3adb28a8-0542-4bda-b8e2-c4bcd64fa1e9";
 
@@ -47,19 +49,21 @@ export default function ShopByCategory() {
               style={{ width: "405px", height: "500px" }}
             >
               {/* Photo */}
-              <img
+              <Image
                 src={card.image}
                 alt={card.label}
-                className={`absolute inset-0 w-full h-full ${card.fit} pointer-events-none rounded-[8px]`}
-                loading="lazy"
+                fill
+                className={`${card.fit} pointer-events-none rounded-[8px]`}
+                sizes="405px"
               />
               {/* Gradient overlay at bottom */}
-              <img
+              <Image
                 src={imgOverlay}
                 alt=""
+                width={405}
+                height={147}
                 className="absolute w-full pointer-events-none"
-                style={{ bottom: 0, left: 0, height: "147px" }}
-                loading="lazy"
+                style={{ bottom: 0, left: 0 }}
               />
               {/* Angled label */}
               <div
@@ -75,7 +79,7 @@ export default function ShopByCategory() {
                 <span className="text-white font-dm-sans font-semibold text-[20px] leading-[24px]">
                   {card.label}
                 </span>
-                <img src={imgArrow} alt="" className="w-5 h-5 object-contain shrink-0" loading="lazy" />
+                <Image src={imgArrow} alt="" width={20} height={20} className="w-5 h-5 object-contain shrink-0" />
               </div>
             </div>
           ))}

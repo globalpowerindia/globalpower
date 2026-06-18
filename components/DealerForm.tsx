@@ -1,5 +1,6 @@
 "use client";
 import React from 'react';
+import Image from "next/image";
 
 export default function DealerForm() {
   const handleSubmit = (e: React.FormEvent) => {
@@ -77,11 +78,12 @@ export default function DealerForm() {
 
       {/* Right: Image Side */}
       <div className="w-full lg:w-[45%] h-[400px] lg:h-auto relative">
-        <img
+        <Image
           src="/man-with-grinder.jpg"
-          className="absolute inset-0 w-full h-full object-cover"
+          fill
+          className="object-cover"
           alt="Become a dealer"
-          loading="lazy"
+          sizes="(max-width: 1024px) 100vw, 45vw"
         />
       </div>
     </section>

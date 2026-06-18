@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { NewsArticle } from "@/lib/site-content";
@@ -32,11 +33,12 @@ export default function NewsSection({ articles }: { articles: NewsArticle[] }) {
               {articles.map((article, i) => (
                 <div key={i} className="w-96 shrink-0 flex flex-col">
                   <Link href={`/news/${toArticleSlug(article)}`} className="relative h-55 shrink-0 overflow-hidden rounded-t-xl block">
-                    <img
+                    <Image
                       src={article.image}
                       alt={article.title}
-                      className="absolute inset-0 h-full w-full object-cover pointer-events-none transition-transform duration-300 hover:scale-105"
-                      loading="lazy"
+                      fill
+                      className="object-cover pointer-events-none transition-transform duration-300 hover:scale-105"
+                      sizes="384px"
                     />
                   </Link>
                   <div className="flex flex-1 flex-col gap-5 rounded-b-xl bg-[#083a58] p-5">

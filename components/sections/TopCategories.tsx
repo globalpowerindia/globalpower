@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import type { CategoryCard } from "@/lib/site-content";
 import { useScrollCarousel } from "@/hooks/useScrollCarousel";
@@ -19,14 +20,15 @@ function CategoryImageSlider({ images, name }: { images: string[]; name: string 
   return (
     <div className="relative h-32 lg:h-36 w-full shrink-0 transition-transform duration-500 group-hover:scale-105">
       {images.map((src, i) => (
-        <img
+        <Image
           key={i}
           src={src}
           alt={i === 0 ? name : ""}
-          className={`absolute inset-0 w-full h-full object-contain pointer-events-none transition-opacity duration-700 ${
+          fill
+          className={`object-contain pointer-events-none transition-opacity duration-700 ${
             i === current ? "opacity-100" : "opacity-0"
           }`}
-          loading="lazy"
+          sizes="(max-width: 640px) 208px, 248px"
         />
       ))}
       {images.length > 1 && (
@@ -87,11 +89,12 @@ export default function TopCategories({ categories }: { categories: CategoryCard
                     <CategoryImageSlider images={slideImages} name={cat.name} />
                   ) : (
                     <div className="relative h-32 lg:h-36 w-full shrink-0">
-                      <img
+                      <Image
                         src={cat.image}
                         alt={cat.name}
-                        className="absolute inset-0 w-full h-full object-contain pointer-events-none group-hover:scale-105 transition-transform duration-500"
-                        loading="lazy"
+                        fill
+                        className="object-contain pointer-events-none group-hover:scale-105 transition-transform duration-500"
+                        sizes="(max-width: 640px) 208px, 248px"
                       />
                     </div>
                   )}

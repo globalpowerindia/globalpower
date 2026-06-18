@@ -1,8 +1,9 @@
 "use client";
 import { useRef, useEffect } from "react";
+import Image from "next/image";
 import type { HighlightItem, MediaItem } from "@/lib/site-content";
 
-function Media({ item, className }: { item: MediaItem; className: string }) {
+function Media({ item, alt = "", className }: { item: MediaItem; alt?: string; className: string }) {
   if (item.type === "video") {
     return (
       <video
@@ -17,7 +18,7 @@ function Media({ item, className }: { item: MediaItem; className: string }) {
       />
     );
   }
-  return <img src={item.url} alt="" className={className} loading="lazy" />;
+  return <Image src={item.url} alt={alt} fill className={className} sizes="256px" />;
 }
 
 function ExternalLinkIcon() {
@@ -88,6 +89,7 @@ export default function ProductHighlights({ items }: { items: HighlightItem[] })
                 <>
                   <Media
                     item={item.media}
+                    alt={item.alt}
                     className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
                   <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />

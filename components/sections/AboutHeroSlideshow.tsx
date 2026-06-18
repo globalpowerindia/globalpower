@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import Image from "next/image";
 
 export default function AboutHeroSlideshow({ images }: { images: string[] }) {
   const [current, setCurrent] = useState(0);
@@ -15,13 +16,16 @@ export default function AboutHeroSlideshow({ images }: { images: string[] }) {
   return (
     <div className="absolute inset-0">
       {images.map((src, i) => (
-        <img
+        <Image
           key={i}
           src={src}
           alt={i === current ? "Global Power Tools team" : ""}
-          className={`absolute inset-0 w-full h-full object-cover pointer-events-none transition-opacity duration-1000 ${
+          fill
+          className={`object-cover pointer-events-none transition-opacity duration-1000 ${
             i === current ? "opacity-100" : "opacity-0"
           }`}
+          priority={i === 0}
+          sizes="100vw"
         />
       ))}
 

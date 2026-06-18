@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export default function ClientsSection({ logos }: { logos: string[] }) {
   const clientLogos = logos;
   return (
@@ -14,11 +16,12 @@ export default function ClientsSection({ logos }: { logos: string[] }) {
               key={i}
               className="flex h-[136px] w-[160px] shrink-0 items-center justify-center rounded-[16px] border border-[#ebebeb] bg-white p-[12px] sm:h-[150px] sm:w-[180px]"
             >
-              <img
+              <Image
                 src={src}
                 alt={`Client logo ${(i % clientLogos.length) + 1}`}
+                width={160}
+                height={108}
                 className="max-h-[94px] max-w-full object-contain sm:max-h-[108px]"
-                loading="lazy"
               />
             </div>
           ))}

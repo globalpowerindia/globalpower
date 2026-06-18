@@ -1,4 +1,4 @@
-const mallIcon = "https://www.figma.com/api/mcp/asset/497ddf27-1a65-4520-9d18-14a6a336a784";
+import Image from "next/image";
 
 export default function MakeInIndiaSection({ lionImage }: { lionImage: string }) {
   return (
@@ -7,12 +7,14 @@ export default function MakeInIndiaSection({ lionImage }: { lionImage: string })
         <div className="grid items-center gap-8 rounded-[8px] bg-[#f5f5f5] px-6 py-8 lg:grid-cols-[1.14fr_1fr] lg:px-10 lg:py-10">
           <div className="flex flex-col items-center shrink-0">
             <div className="relative h-[210px] w-full max-w-[560px] overflow-hidden lg:h-[290px]">
-            <img
+            <Image
               src={lionImage}
               alt="Make In India mechanical lion"
+              width={560}
+              height={381}
               className="absolute max-w-none pointer-events-none object-contain"
               style={{ height: "131.56%", left: "-0.04%", top: "-13.13%", width: "100.07%" }}
-              loading="lazy"
+              sizes="(max-width: 1024px) 100vw, 560px"
             />
           </div>
           <p className="mt-1 text-center font-heading text-[22px] leading-none uppercase lg:text-[42px]">

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
+import Image from "next/image";
 import type { MediaItem } from "@/lib/site-content";
 
 type GalleryItem = string | MediaItem;
@@ -99,11 +100,12 @@ export default function AboutGallery({ images }: { images: GalleryItem[] }) {
                   className="h-full w-full object-cover"
                 />
               ) : (
-                <img
+                <Image
                   src={item.url}
                   alt={`Gallery item ${i + 1}`}
-                  className="h-full w-full object-cover"
-                  loading="lazy"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 1280px"
                 />
               )}
             </div>

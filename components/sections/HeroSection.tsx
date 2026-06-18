@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { HeroContent } from "@/lib/site-content";
 import HeroSlideshow from "./HeroSlideshow";
 
@@ -19,11 +20,13 @@ export default function HeroSection({ content }: { content: HeroContent }) {
             className="w-full h-full object-cover block pointer-events-none"
           />
         ) : (
-          <img
+          <Image
             src={content.image}
             alt="Global Power Tools Showroom"
-            className="w-full h-auto block pointer-events-none"
-            fetchPriority="high"
+            fill
+            className="object-cover pointer-events-none"
+            priority
+            sizes="100vw"
           />
         )}
 

@@ -37,7 +37,7 @@ export default function Footer({ content }: { content: SiteContent["footer"] }) 
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-[68px]">
         <div className="grid gap-10 py-9 lg:grid-cols-[1.15fr_0.7fr_0.8fr_0.9fr]">
           <div className=" flex flex-col justify-between">
-            <img src={content.logo} alt="Global Power" className="mb-6 h-14 w-18 object-contain" />
+            <Image src={content.logo} alt="Global Power" width={72} height={56} className="mb-6 h-14 w-18 object-contain" />
             <p className="max-w-[275px] text-[13px] leading-[1.45] text-[#2f2f2f]">{content.description}</p>
           </div>
 
@@ -56,8 +56,8 @@ export default function Footer({ content }: { content: SiteContent["footer"] }) 
             </div>
           </div>
           <div className="flex items-center gap-10">
-            <img src={content.gemLogo} alt="GeM" className="h-14 max-w-24 object-contain" />
-            <img src={content.indiamartLogo} alt="IndiaMART Member" className="h-14 max-w-24 object-contain" />
+            <Image src={content.gemLogo} alt="GeM" width={96} height={56} className="h-14 max-w-24 object-contain" />
+            <Image src={content.indiamartLogo} alt="IndiaMART Member" width={96} height={56} className="h-14 max-w-24 object-contain" />
           </div>
         </div>
 

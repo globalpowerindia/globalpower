@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback } from "react";
+import Image from "next/image";
 import type { ProductCategory } from "@/lib/site-content";
 
 type Props = {
@@ -177,8 +178,8 @@ export default function ProductExplorer({ intro, categories, initialCategory }: 
                     <p className="mt-4 text-[13px] leading-normal text-dark-500 lg:text-[15px]">{cat.desc1}</p>
                     <p className="mt-3 text-[13px] leading-normal text-dark-500 lg:text-[14px]">{cat.desc2}</p>
                   </div>
-                  <div className="w-full shrink-0 md:w-[38%]">
-                    <img src={cat.heroImage} alt={cat.name} className="h-48 w-full object-contain lg:h-64" loading="lazy" />
+                  <div className="relative w-full shrink-0 h-48 md:w-[38%] lg:h-64">
+                    <Image src={cat.heroImage} alt={cat.name} fill className="object-contain" sizes="(max-width: 768px) 100vw, 38vw" />
                   </div>
                 </div>
 
@@ -192,8 +193,8 @@ export default function ProductExplorer({ intro, categories, initialCategory }: 
                       key={sub.title}
                       className="product-card flex flex-col overflow-hidden rounded-xl border border-[#e5e7eb] bg-white transition-shadow hover:shadow-md active:scale-[0.97]"
                     >
-                      <div className="flex h-40 items-center justify-center bg-white p-4 lg:h-44">
-                        <img src={sub.img} alt={sub.title} className="h-full w-full object-contain" loading="lazy" />
+                      <div className="relative flex h-40 items-center justify-center bg-white p-4 lg:h-44">
+                        <Image src={sub.img} alt={sub.title} fill className="object-contain p-4" sizes="(max-width: 640px) 50vw, 25vw" />
                       </div>
                       <div className="bg-red-500 px-3 py-2 text-center">
                         <span className="text-[10px] font-bold uppercase text-white lg:text-[11px]">{sub.title}</span>

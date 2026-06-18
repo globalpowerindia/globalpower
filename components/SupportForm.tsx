@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 
 const imgSubmitIcon = "https://www.figma.com/api/mcp/asset/c08f6d01-7766-4cf4-8c52-1079c508a091";
 
@@ -141,11 +142,12 @@ export default function SupportForm({ image }: { image: string }) {
 
         {/* Technician image */}
         <div className="w-full min-h-64 lg:w-[44%] lg:min-h-0 relative">
-          <img
+          <Image
             src={image}
             alt="Support technician"
-            className="absolute inset-0 w-full h-full object-cover"
-            loading="lazy"
+            fill
+            className="object-cover"
+            sizes="(max-width: 1024px) 100vw, 44vw"
           />
         </div>
         </div>

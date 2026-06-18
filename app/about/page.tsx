@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
@@ -25,12 +26,14 @@ export default async function AboutPage() {
             <AboutHeroSlideshow images={about.heroImages} />
           </section>
         ) : (
-          <section className="relative w-full aspect-16/5 bg-blue-100">
-            <img
+          <section className="relative w-full aspect-16/5 overflow-hidden bg-blue-100">
+            <Image
               src={about.heroImage}
               alt="Global Power Tools team"
-              className="w-full h-auto block pointer-events-none"
-              fetchPriority="high"
+              fill
+              className="object-cover pointer-events-none"
+              priority
+              sizes="100vw"
             />
           </section>
         )}
@@ -71,8 +74,8 @@ export default async function AboutPage() {
               {(about.productRanges ?? []).map((item, i) => (
                 <ScrollReveal key={item.title} delay={200 + i * 100}>
                   <article className="text-center">
-                    <div className="overflow-hidden rounded-[18px]">
-                      <img src={item.image} alt={item.title} className="h-52 w-full object-cover lg:h-66.25" loading="lazy" />
+                    <div className="relative h-52 overflow-hidden rounded-[18px] lg:h-66.25">
+                      <Image src={item.image} alt={item.title} fill className="object-cover" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
                     </div>
                     <h3 className="mt-4 font-heading text-[18px] uppercase leading-none text-white lg:text-[18px]">
                       {item.title}
@@ -104,7 +107,7 @@ export default async function AboutPage() {
               {(about.excellenceItems ?? []).map(({ icon, title }, i) => (
                 <ScrollReveal key={title} delay={220 + i * 80}>
                   <div className="flex flex-col items-center justify-center gap-5 bg-white px-5 py-8 text-center lg:min-h-47.5 lg:px-8">
-                    <img src={icon} alt="" className="h-15 w-15 object-contain" loading="lazy" />
+                    <Image src={icon} alt="" width={60} height={60} className="object-contain" />
                     <p className="text-[13px] font-medium leading-[1.35] text-dark-500 lg:text-[15px]">{title}</p>
                   </div>
                 </ScrollReveal>
@@ -134,7 +137,7 @@ export default async function AboutPage() {
                   {(about.servicePoints ?? []).map((point, i) => (
                     <ScrollReveal key={point} delay={220 + i * 70}>
                       <li className="flex items-center gap-3 text-[14px] text-dark-500 lg:text-[16px]">
-                        <img src={about.serviceCheckIcon} alt="" className="h-5 w-5 shrink-0 object-contain" loading="lazy" />
+                        <Image src={about.serviceCheckIcon} alt="" width={20} height={20} className="shrink-0 object-contain" />
                         {point}
                       </li>
                     </ScrollReveal>
@@ -143,8 +146,8 @@ export default async function AboutPage() {
               </div>
 
               <ScrollReveal delay={150}>
-                <div className="h-56 overflow-hidden rounded-2xl lg:h-100">
-                  <img src={about.serviceImage} alt="Spare parts and service availability" className="h-full w-full object-cover" loading="lazy" />
+                <div className="relative h-56 overflow-hidden rounded-2xl lg:h-100">
+                  <Image src={about.serviceImage} alt="Spare parts and service availability" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 57vw" />
                 </div>
               </ScrollReveal>
             </div>
@@ -155,8 +158,8 @@ export default async function AboutPage() {
           <div className="mx-auto max-w-360 px-4 sm:px-6 lg:px-17">
             <ScrollReveal>
               <div className="overflow-hidden rounded-2xl lg:flex">
-                <div className="min-h-52 lg:w-1/2">
-                  <img src={about.wholesaleImage} alt="Wholesale supply warehouse" className="h-full w-full object-cover" loading="lazy" />
+                <div className="relative min-h-52 lg:w-1/2">
+                  <Image src={about.wholesaleImage} alt="Wholesale supply warehouse" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" />
                 </div>
 
                 <div className="flex flex-col justify-center bg-blue-500 px-6 py-8 lg:w-1/2 lg:px-12 lg:py-12">
@@ -188,7 +191,7 @@ export default async function AboutPage() {
               <div className="flex flex-wrap items-center justify-center gap-8 lg:gap-12">
                 {(about.certifications ?? []).map(({ src, alt }) => (
                   <div key={alt} className="flex items-center justify-center">
-                    <img src={src} alt={alt} className="h-15 max-w-25 object-contain lg:h-15 lg:max-w-25" loading="lazy" />
+                    <Image src={src} alt={alt} width={100} height={60} className="object-contain" />
                   </div>
                 ))}
               </div>

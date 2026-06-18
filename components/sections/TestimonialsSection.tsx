@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import type { SiteContent } from "@/lib/site-content";
 import ScrollReveal from "../ScrollReveal";
 import { useScrollCarousel } from "@/hooks/useScrollCarousel";
@@ -14,12 +15,13 @@ export default function TestimonialsSection({
   return (
     <section className="flex flex-col overflow-hidden lg:min-h-[580px] lg:flex-row">
       <div className="relative min-h-[360px] w-full lg:w-[38%] lg:min-h-full">
-        <img
+        <Image
           src={content.heroPhoto}
           alt="Worker using grinder"
-          className="absolute inset-0 w-full h-full object-cover object-center"
-          loading="eager"
-          fetchPriority="high"
+          fill
+          className="object-cover object-center"
+          priority
+          sizes="(max-width: 1024px) 100vw, 38vw"
         />
         <div className="absolute inset-0 bg-black/10" />
 
@@ -45,7 +47,7 @@ export default function TestimonialsSection({
                 <span className="font-dm-sans text-[44px] font-bold leading-none text-black lg:text-[48px]">
                   {content.googleRating}
                 </span>
-                <img src={content.googleImage} alt="Google" className="h-8 lg:h-[42px] w-auto object-contain" loading="lazy" />
+                <Image src={content.googleImage} alt="Google" width={120} height={42} className="h-8 lg:h-[42px] w-auto object-contain" />
               </div>
 
               <div className="hidden h-[54px] w-px bg-gray-400/50 sm:block" />
@@ -54,7 +56,7 @@ export default function TestimonialsSection({
                 <span className="font-dm-sans text-[44px] font-bold leading-none text-black lg:text-[48px]">
                   {content.metaRating}
                 </span>
-                <img src={content.metaImage} alt="Meta" className="h-7 lg:h-[36px] w-auto object-contain" loading="lazy" />
+                <Image src={content.metaImage} alt="Meta" width={120} height={36} className="h-7 lg:h-[36px] w-auto object-contain" />
               </div>
             </div>
           </div>
@@ -82,11 +84,12 @@ export default function TestimonialsSection({
                   </div>
 
                   <div className="mt-6 flex items-center gap-3">
-                    <img
+                    <Image
                       src={r.avatar}
                       alt={r.author}
+                      width={48}
+                      height={48}
                       className="h-[48px] w-[48px] rounded-[10px] object-cover"
-                      loading="lazy"
                     />
                     <div className="flex flex-col">
                       <span className="text-[14px] font-bold leading-tight text-[#141414] lg:text-[16px]">

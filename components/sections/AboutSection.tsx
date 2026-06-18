@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export default function AboutSection({ image }: { image: string }) {
   return (
     <section className="bg-white py-[54px] lg:py-[64px]">
@@ -24,11 +26,12 @@ export default function AboutSection({ image }: { image: string }) {
         </div>
 
         <div className="relative min-h-[320px] overflow-hidden rounded-[28px] bg-[#e6e6e6] lg:min-h-[470px]">
-          <img
+          <Image
             src={image}
             alt="Professional using power tool"
-            className="absolute left-0 top-0 h-full w-full object-cover pointer-events-none"
-            loading="lazy"
+            fill
+            className="object-cover pointer-events-none"
+            sizes="(max-width: 1024px) 100vw, 57vw"
           />
         </div>
       </div>

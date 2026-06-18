@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export default function BrandMarquee() {
   return (
     <section className="bg-[#f5f5f5] py-10" id="make-in-india">
@@ -7,11 +9,12 @@ export default function BrandMarquee() {
           {/* Left – Gear lion image */}
           <div className="flex flex-col items-center justify-center shrink-0">
             <div className="relative" style={{ width: "706px", maxWidth: "100%", height: "358px" }}>
-              <img
+              <Image
                 src="https://www.figma.com/api/mcp/asset/a8c15640-a783-4a0a-b14e-7f6f8670ca71"
                 alt="Make in India gear lion"
-                className="w-full h-full object-contain"
-                loading="lazy"
+                fill
+                className="object-contain"
+                sizes="(max-width: 768px) 100vw, 706px"
               />
             </div>
             <p className="mt-4 text-[42px] font-heading leading-none uppercase tracking-widest text-center">

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -38,18 +39,21 @@ export default function Navbar() {
       <div className="mx-auto flex h-[84px] max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:h-[88px] lg:px-[68px]">
         <Link href="/" className="flex items-center shrink-0" style={{ perspective: "600px" }}>
           <div className="relative h-15 w-22 lg:h-16 lg:w-25 animate-flip3d">
-            <img
-              data-nav-logo
+            <Image
               src="/globalpowerlogo.png"
               alt="Global Power Logo"
-              className="absolute inset-0 h-full w-full object-contain"
+              fill
+              className="object-contain"
               style={{ backfaceVisibility: "hidden" }}
+              priority
             />
-            <img
+            <Image
               src="/globalpowerlogo.png"
               alt=""
-              className="absolute inset-0 h-full w-full object-contain"
+              fill
+              className="object-contain"
               style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
+              priority
             />
           </div>
         </Link>

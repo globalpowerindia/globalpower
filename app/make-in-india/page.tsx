@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
@@ -34,7 +35,7 @@ export default async function MakeInIndiaPage() {
     <>
       <Navbar />
       <main className="flex-1 bg-white pt-21 lg:pt-22">
-        <section className="relative w-full aspect-16/5 bg-blue-100">
+        <section className="relative w-full aspect-16/5 overflow-hidden bg-blue-100">
           {page.heroVideo ? (
             <video
               src={page.heroVideo}
@@ -47,11 +48,13 @@ export default async function MakeInIndiaPage() {
               className="w-full h-full object-cover block pointer-events-none"
             />
           ) : (
-            <img
+            <Image
               src={page.heroImage}
               alt="Make in India – Global Power Tools"
-              className="w-full h-auto block pointer-events-none"
-              fetchPriority="high"
+              fill
+              className="object-cover pointer-events-none"
+              priority
+              sizes="100vw"
             />
           )}
         </section>
@@ -62,12 +65,14 @@ export default async function MakeInIndiaPage() {
               <div className="grid items-center gap-6 rounded-lg bg-light-500 px-5 py-6 lg:grid-cols-[1fr_1fr] lg:gap-11.25 lg:px-10 lg:py-8">
                 <div className="flex flex-col items-center">
                   <div className="relative h-44 w-full max-w-120 overflow-hidden lg:h-65">
-                    <img
+                    <Image
                       src={page.lionImage}
                       alt="Make In India emblem"
+                      width={560}
+                      height={381}
                       className="absolute max-w-none pointer-events-none"
                       style={{ height: "131.56%", left: "-0.04%", top: "-13.13%", width: "100.07%" }}
-                      loading="lazy"
+                      sizes="(max-width: 1024px) 100vw, 560px"
                     />
                   </div>
                   <p className="mt-2 text-center font-heading text-[22px] uppercase leading-none lg:text-[34px]">
@@ -108,7 +113,7 @@ export default async function MakeInIndiaPage() {
               {(page.strengthCards ?? []).map(({ label, red }, i) => (
                 <ScrollReveal key={label} delay={280 + i * 60}>
                   <div className={`min-h-35 flex flex-col items-center justify-center gap-4 rounded-2xl p-4 text-center lg:min-h-40 ${red ? "bg-red-500" : "bg-blue-500"}`}>
-                    <img src={page.verifiedIcon} alt="" className="h-6 w-6 object-contain" loading="lazy" />
+                    <Image src={page.verifiedIcon} alt="" width={24} height={24} className="object-contain" />
                     <p className="text-[13px] font-semibold leading-snug text-white">{label}</p>
                   </div>
                 </ScrollReveal>
@@ -116,7 +121,7 @@ export default async function MakeInIndiaPage() {
             </div>
 
             <ScrollReveal delay={150}>
-              <div className="mt-4 h-44 w-full overflow-hidden rounded-2xl lg:h-105">
+              <div className="mt-4 relative h-44 w-full overflow-hidden rounded-2xl lg:h-105">
                 {page.factoryVideo ? (
                   <video
                     src={page.factoryVideo}
@@ -125,11 +130,11 @@ export default async function MakeInIndiaPage() {
                     muted
                     loop
                     playsInline
-                    preload="none"
+                    preload="metadata"
                     className="h-full w-full object-cover"
                   />
                 ) : (
-                  <img src={page.factoryImage} alt="Manufacturing facility" className="h-full w-full object-cover" loading="lazy" />
+                  <Image src={page.factoryImage} alt="Manufacturing facility" fill className="object-cover" sizes="100vw" />
                 )}
               </div>
             </ScrollReveal>
@@ -148,7 +153,7 @@ export default async function MakeInIndiaPage() {
             <div className="animate-marquee flex shrink-0 gap-0">
               {[...(page.brandLogos ?? []), ...(page.brandLogos ?? [])].map((src, i) => (
                 <div key={i} className="flex h-35 w-47.5 shrink-0 items-center justify-center bg-white p-5 lg:h-47.5 lg:w-65">
-                  <img src={src} alt={`Brand ${(i % (page.brandLogos ?? []).length) + 1}`} className="max-h-full max-w-full object-contain" />
+                  <Image src={src} alt={`Brand ${(i % (page.brandLogos ?? []).length) + 1}`} width={220} height={150} className="max-h-full max-w-full object-contain" />
                 </div>
               ))}
             </div>
@@ -166,8 +171,8 @@ export default async function MakeInIndiaPage() {
               {(page.innovationCards ?? []).map(({ src, caption }, i) => (
                 <ScrollReveal key={caption} delay={120 + i * 100}>
                   <div className="flex flex-col items-center gap-4">
-                    <div className="h-48 w-full overflow-hidden rounded-[18px] lg:h-66.25">
-                      <img src={src} alt={caption} className="h-full w-full object-cover" />
+                    <div className="relative h-48 w-full overflow-hidden rounded-[18px] lg:h-66.25">
+                      <Image src={src} alt={caption} fill className="object-cover" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" />
                     </div>
                     <p className="text-center text-[13px] font-bold leading-snug text-white lg:text-[15px]">{caption}</p>
                   </div>

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import NewsSection from "@/components/sections/NewsSection";
@@ -23,11 +24,13 @@ export default async function NewsPage() {
         {/* Hero banner — full-width image when available, plain dark fallback otherwise */}
         {heroImage ? (
           <section className="relative w-full aspect-16/5 min-h-48 bg-blue-700 overflow-hidden">
-            <img
+            <Image
               src={heroImage}
               alt="News & Updates"
-              className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-              fetchPriority="high"
+              fill
+              className="object-cover pointer-events-none"
+              priority
+              sizes="100vw"
             />
             <div className="absolute inset-0 bg-linear-to-r from-blue-700/90 via-blue-700/60 to-blue-700/20" />
             <div className="absolute inset-0 bg-linear-to-t from-blue-700/50 via-transparent to-transparent" />

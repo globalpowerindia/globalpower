@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect, useCallback, useRef } from "react";
+import Image from "next/image";
 import type { HeroSlide } from "@/lib/site-content";
 
 export default function HeroSlideshow({ slides }: { slides: HeroSlide[] }) {
@@ -51,12 +52,13 @@ export default function HeroSlideshow({ slides }: { slides: HeroSlide[] }) {
               className="w-full h-full object-cover"
             />
           ) : (
-            <img
+            <Image
               src={slide.url}
               alt=""
-              className="w-full h-full object-cover pointer-events-none"
-              loading={i === 0 ? "eager" : "lazy"}
-              fetchPriority={i === 0 ? "high" : undefined}
+              fill
+              className="object-cover pointer-events-none"
+              priority={i === 0}
+              sizes="100vw"
             />
           )}
         </div>

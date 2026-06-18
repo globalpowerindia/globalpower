@@ -1,6 +1,7 @@
+import Image from "next/image";
 import type { MediaItem, ShowcasePanel } from "@/lib/site-content";
 
-function Media({ item, alt = "", className }: { item: MediaItem; alt?: string; className: string }) {
+function Media({ item, alt = "", className, sizes }: { item: MediaItem; alt?: string; className: string; sizes?: string }) {
   if (item.type === "video") {
     return (
       <video
@@ -15,7 +16,7 @@ function Media({ item, alt = "", className }: { item: MediaItem; alt?: string; c
       />
     );
   }
-  return <img src={item.url} alt={alt} className={className} loading="lazy" />;
+  return <Image src={item.url} alt={alt} fill className={className} sizes={sizes ?? "(max-width: 1024px) 100vw, 57vw"} />;
 }
 
 const FILL = "absolute inset-0 h-full w-full object-cover";
@@ -42,9 +43,11 @@ function PanelA({ p }: { p: ShowcasePanel }) {
             ))}
           </h2>
           {p.badge && (
-            <img
+            <Image
               src={p.badge}
               alt="Product badge"
+              width={176}
+              height={176}
               className="h-auto w-20 shrink-0 object-contain sm:w-28 lg:w-44"
             />
           )}
@@ -80,9 +83,11 @@ function PanelB({ p }: { p: ShowcasePanel }) {
       </div>
 
       {p.badge && (
-        <img
+        <Image
           src={p.badge}
           alt="Product badge"
+          width={112}
+          height={112}
           className="absolute right-6 top-6 z-10 h-auto w-25 object-contain lg:right-8 lg:top-8 lg:w-28"
         />
       )}

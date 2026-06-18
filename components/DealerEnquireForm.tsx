@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 
 const inputCls =
   "w-full bg-transparent border border-white/20 rounded-lg px-4 py-3.5 text-white placeholder-white/40 text-[14px] outline-none focus:border-white transition-colors";
@@ -126,11 +127,12 @@ export default function DealerEnquireForm({ image }: { image: string }) {
 
           {/* Image side */}
           <div className="relative min-h-64 w-full lg:w-[42%]">
-            <img
+            <Image
               src={image}
               alt="Become a dealer"
-              className="absolute inset-0 h-full w-full object-cover"
-              loading="lazy"
+              fill
+              className="object-cover"
+              sizes="(max-width: 1024px) 100vw, 42vw"
             />
           </div>
 
