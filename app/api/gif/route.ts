@@ -1,32 +1,52 @@
 import { NextRequest, NextResponse } from "next/server";
+import sharp from "sharp";
+
+const GIF_SIZE_LIMIT = 600 * 1024; // 600 KB
+
+async function compressGif(raw: Buffer): Promise<Buffer> {
+  return sharp(raw, { animated: true })
+    .resize({ width: 400, withoutEnlargement: true })
+    .gif({ colours: 128, effort: 7 })
+    .toBuffer();
+}
 
 export async function GET(req: NextRequest) {
   const url = req.nextUrl.searchParams.get("url");
 
-  // Only proxy Sanity CDN — prevents open-proxy abuse
   if (!url || !url.startsWith("https://cdn.sanity.io/")) {
     return new NextResponse("Bad request", { status: 400 });
   }
 
   try {
-    // Strip Sanity transcoding params — `auto=format` triggers slow server-side re-encoding
     const cleanUrl = new URL(url);
     cleanUrl.searchParams.delete("auto");
-    cleanUrl.searchParams.delete("q"); // quality param doesn't apply to GIFs
+    cleanUrl.searchParams.delete("q");
 
     const upstream = await fetch(cleanUrl.toString());
     if (!upstream.ok) {
       return new NextResponse("Upstream error", { status: upstream.status });
     }
 
-    const body = await upstream.arrayBuffer();
+    const rawBuffer = Buffer.from(await upstream.arrayBuffer());
 
-    return new NextResponse(body, {
+    if (rawBuffer.length > GIF_SIZE_LIMIT) {
+      try {
+        const compressed = await compressGif(rawBuffer);
+        return new NextResponse(new Uint8Array(compressed), {
+          headers: {
+            "Content-Type": "image/gif",
+            "Cache-Control": "public, max-age=604800, s-maxage=31536000, stale-while-revalidate=86400",
+          },
+        });
+      } catch {
+        // Fallback: serve original if compression fails
+      }
+    }
+
+    return new NextResponse(new Uint8Array(rawBuffer), {
       headers: {
         "Content-Type": upstream.headers.get("Content-Type") ?? "image/gif",
-        // Vercel edge CDN caches for 1 year after first hit; stale-while-revalidate
-        // keeps serving stale while refreshing in the background
-        "Cache-Control": "public, s-maxage=31536000, stale-while-revalidate=86400",
+        "Cache-Control": "public, max-age=604800, s-maxage=31536000, stale-while-revalidate=86400",
       },
     });
   } catch {

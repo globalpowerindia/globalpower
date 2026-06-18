@@ -922,11 +922,8 @@ function buildSanityImageUrl(ref: string, config: NonNullable<ReturnType<typeof 
   const base = `https://cdn.sanity.io/images/${config.projectId}/${config.dataset}/${assetId}-${dimensions}.${format}`;
   // SVG and GIF: serve raw — no transcoding
   if (format === "svg" || format === "gif") return base;
-  // Raster images: force WebP output at max 2048px from Sanity.
-  // `fm=webp&w=2048` converts e.g. a 4500px PNG (~10MB) to a ~200KB WebP —
-  // critical when Sanity CDN is bandwidth-throttled and large PNGs hit Next.js's 7s fetch timeout.
-  // Next.js Image then handles the final AVIF/WebP step on the edge.
-  return `${base}?fm=webp&w=2048&q=80`;
+  // Raster: force WebP, no width here — loader injects the display width from Next.js srcset
+  return `${base}?fm=webp&q=80`;
 }
 
 function buildSanityFileUrl(ref: string, config: NonNullable<ReturnType<typeof getSanityConfig>>) {
