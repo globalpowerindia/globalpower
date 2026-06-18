@@ -3,6 +3,8 @@ import { useRef, useEffect } from "react";
 import Image from "next/image";
 import type { HighlightItem, MediaItem } from "@/lib/site-content";
 
+const isGif = (url: string) => /\.gif(\?|$)/i.test(url);
+
 function Media({ item, alt = "", className }: { item: MediaItem; alt?: string; className: string }) {
   if (item.type === "video") {
     return (
@@ -18,7 +20,7 @@ function Media({ item, alt = "", className }: { item: MediaItem; alt?: string; c
       />
     );
   }
-  return <Image src={item.url} alt={alt} fill className={className} sizes="256px" />;
+  return <Image src={item.url} alt={alt} fill className={className} sizes="256px" unoptimized={isGif(item.url)} />;
 }
 
 function ExternalLinkIcon() {

@@ -1,6 +1,8 @@
 import Image from "next/image";
 import type { MediaItem, ShowcasePanel } from "@/lib/site-content";
 
+const isGif = (url: string) => /\.gif(\?|$)/i.test(url);
+
 function Media({ item, alt = "", className, sizes }: { item: MediaItem; alt?: string; className: string; sizes?: string }) {
   if (item.type === "video") {
     return (
@@ -16,7 +18,7 @@ function Media({ item, alt = "", className, sizes }: { item: MediaItem; alt?: st
       />
     );
   }
-  return <Image src={item.url} alt={alt} fill className={className} sizes={sizes ?? "(max-width: 1024px) 100vw, 57vw"} />;
+  return <Image src={item.url} alt={alt} fill className={className} sizes={sizes ?? "(max-width: 1024px) 100vw, 57vw"} unoptimized={isGif(item.url)} />;
 }
 
 const FILL = "absolute inset-0 h-full w-full object-cover";
@@ -49,6 +51,7 @@ function PanelA({ p }: { p: ShowcasePanel }) {
               width={176}
               height={176}
               className="h-auto w-20 shrink-0 object-contain sm:w-28 lg:w-44"
+              unoptimized={isGif(p.badge)}
             />
           )}
         </div>
