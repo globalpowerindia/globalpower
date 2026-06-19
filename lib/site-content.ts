@@ -924,8 +924,8 @@ function buildSanityImageUrl(ref: string, config: NonNullable<ReturnType<typeof 
   if (!match) return ref;
   const [, assetId, dimensions, format] = match;
   const base = `https://cdn.sanity.io/images/${config.projectId}/${config.dataset}/${assetId}-${dimensions}.${format}`;
-  // SVG and GIF: serve raw — no transcoding
-  if (format === "svg" || format === "gif") return base;
+  if (format === "svg") return base;
+  if (format === "gif") return `${base}?fm=webp`; // animated WebP — 50-70% smaller than GIF
   return `${base}?fm=webp&w=2048&q=80`;
 }
 

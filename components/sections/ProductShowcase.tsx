@@ -1,13 +1,13 @@
+"use client";
 import Image from "next/image";
 import type { MediaItem, ShowcasePanel } from "@/lib/site-content";
+import LazyVideo from "@/components/ui/LazyVideo";
 
 function Media({ item, alt = "", className, sizes }: { item: MediaItem; alt?: string; className: string; sizes?: string }) {
   if (item.type === "video") {
     return (
-      <video
+      <LazyVideo
         src={item.url}
-        poster={item.poster}
-        autoPlay
         muted
         loop
         playsInline
