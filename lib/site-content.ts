@@ -922,15 +922,15 @@ function buildSanityImageUrl(ref: string, config: NonNullable<ReturnType<typeof 
   const base = `https://cdn.sanity.io/images/${config.projectId}/${config.dataset}/${assetId}-${dimensions}.${format}`;
   // SVG and GIF: serve raw — no transcoding
   if (format === "svg" || format === "gif") return base;
-  // Raster: force WebP, no width here — loader injects the display width from Next.js srcset
-  return `${base}?fm=webp&q=80`;
+  return `${base}?fm=webp&w=2048&q=80`;
 }
 
 function buildSanityFileUrl(ref: string, config: NonNullable<ReturnType<typeof getSanityConfig>>) {
   const match = ref.match(/^file-([a-zA-Z0-9]+)-([a-z0-9]+)$/);
   if (!match) return ref;
   const [, assetId, extension] = match;
-  return `https://cdn.sanity.io/files/${config.projectId}/${config.dataset}/${assetId}.${extension}`;
+  const directUrl = `https://cdn.sanity.io/files/${config.projectId}/${config.dataset}/${assetId}.${extension}`;
+  return `/api/video?url=${encodeURIComponent(directUrl)}`;
 }
 
 function normalizeSanityValue(value: unknown, config: NonNullable<ReturnType<typeof getSanityConfig>>): unknown {
