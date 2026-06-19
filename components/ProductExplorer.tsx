@@ -14,16 +14,55 @@ function slug(name: string) {
   return "cat-" + name.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "");
 }
 
+function findCategory(categories: ProductCategory[], query: string | undefined) {
+  if (!query) return undefined;
+  const q = query.trim().toLowerCase();
+
+  // 1. Exact
+  const exact = categories.find((c) => c.name === query);
+  if (exact) return exact;
+
+  // 2. Case-insensitive
+  const ci = categories.find((c) => c.name.trim().toLowerCase() === q);
+  if (ci) return ci;
+
+  // 3. Alphanumeric slug (removes spaces / punctuation)
+  const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const slugMatch = categories.find((c) => norm(c.name) === norm(q));
+  if (slugMatch) return slugMatch;
+
+  // 4. Character-frequency similarity — handles 1-2 char typos and singular/plural
+  const freq = (s: string) => {
+    const f: Record<string, number> = {};
+    for (const c of norm(s)) f[c] = (f[c] || 0) + 1;
+    return f;
+  };
+  const similarity = (a: string, b: string) => {
+    const fa = freq(a), fb = freq(b);
+    let common = 0;
+    for (const [c, count] of Object.entries(fa)) common += Math.min(count, fb[c] ?? 0);
+    return common / Math.max(norm(a).length, norm(b).length);
+  };
+
+  let best: ProductCategory | undefined;
+  let bestScore = 0;
+  for (const cat of categories) {
+    const score = similarity(cat.name, q);
+    if (score > bestScore) { bestScore = score; best = cat; }
+  }
+  return bestScore >= 0.85 ? best : undefined;
+}
+
 export default function ProductExplorer({ intro, categories, initialCategory }: Props) {
   const [active, setActive] = useState(
-    categories.find((c) => c.name === initialCategory)?.name ?? categories[0]?.name ?? ""
+    findCategory(categories, initialCategory)?.name ?? categories[0]?.name ?? ""
   );
 
   const pillRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
   const stripRef = useRef<HTMLDivElement>(null);
   const sectionRefs = useRef<Map<string, HTMLElement>>(new Map());
   const cardGridRefs = useRef<Map<string, HTMLDivElement>>(new Map());
-  const isManuallScrolling = useRef(false);
+  const isManuallScrolling = useRef(!!initialCategory); // block scroll-spy until we've scrolled to initial category
 
   // Keep active pill centred in the mobile strip
   useEffect(() => {
@@ -86,6 +125,36 @@ export default function ProductExplorer({ intro, categories, initialCategory }: 
     // Re-enable scroll-spy after animation settles
     setTimeout(() => { isManuallScrolling.current = false; }, 900);
   }, []);
+
+  // On mount: scroll to the category from the URL query param
+  const didScrollRef = useRef(false);
+  useEffect(() => {
+    if (!initialCategory || didScrollRef.current) return;
+    const matched = findCategory(categories, initialCategory);
+    if (!matched) {
+      isManuallScrolling.current = false;
+      return;
+    }
+    didScrollRef.current = true;
+    setActive(matched.name);
+    const scrollTo = () => {
+      const el = sectionRefs.current.get(matched.name);
+      if (!el) { isManuallScrolling.current = false; return; }
+      isManuallScrolling.current = true;
+      let docTop = 0;
+      let node: HTMLElement | null = el;
+      while (node) { docTop += node.offsetTop; node = node.offsetParent as HTMLElement | null; }
+      window.scrollTo({ top: Math.max(0, docTop - 120), behavior: "instant" });
+    };
+    // First attempt: right after paint to beat any framework scroll restoration
+    const t1 = requestAnimationFrame(() => requestAnimationFrame(scrollTo));
+    // Second attempt: 400ms later in case something reset scroll after us
+    const t2 = setTimeout(() => {
+      scrollTo();
+      setTimeout(() => { isManuallScrolling.current = false; }, 100);
+    }, 400);
+    return () => { cancelAnimationFrame(t1); clearTimeout(t2); };
+  }, [initialCategory, categories]);
 
   if (!categories.length) return null;
 

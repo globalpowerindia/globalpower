@@ -23,9 +23,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
       <Navbar />
       <main className="flex-1 bg-white pt-21 lg:pt-22">
         <ProductHero image={content.products.heroImage} />
-        <ScrollReveal>
-          <ProductExplorer intro={content.products.explorer.intro} categories={content.products.explorer.categories} initialCategory={category} />
-        </ScrollReveal>
+        <ProductExplorer intro={content.products.explorer.intro} categories={content.products.explorer.categories} initialCategory={category} />
         <ScrollReveal>
           <TestimonialsSection content={content.home.testimonials} />
         </ScrollReveal>

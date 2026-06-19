@@ -103,6 +103,7 @@ export default function TopCategories({ categories }: { categories: CategoryCard
                 <Link
                   key={cat.name}
                   href={`/products?category=${encodeURIComponent(cat.name)}`}
+                  scroll={false}
                   className="relative bg-white rounded-2xl flex flex-col gap-3 items-start pt-5 pb-4 px-4 w-52 sm:w-56 lg:w-62 shrink-0 group"
                 >
                   {/* Best Seller ribbon */}
