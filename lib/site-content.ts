@@ -54,17 +54,20 @@ export type CategoryCard = {
   desc: string;
   image: string;
   images?: string[];
+  video?: string;
 };
 
 export type ProductCard = {
   title: string;
   desc: string;
   img: string;
+  video?: string;
 };
 
 export type ProductCategory = {
   name: string;
   heroImage: string;
+  heroVideo?: string;
   heading: string[];
   desc1: string;
   desc2: string;

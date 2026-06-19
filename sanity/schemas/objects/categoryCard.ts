@@ -10,15 +10,22 @@ export const categoryCardSchema = defineType({
     defineField({
       name: "image",
       title: "Image",
-      description: "600×600 px | 1:1 square.",
+      description: "600×600 px | 1:1 square. Used as fallback when no video is set.",
       type: "image",
     }),
     defineField({
       name: "images",
       title: "Slideshow Images",
-      description: "Auto-slide inside the card. Replaces the single Image above when set. Each image: 600×600 px | 1:1 square.",
+      description: "Auto-slide inside the card. Used when no video is set. Each image: 600×600 px | 1:1 square.",
       type: "array",
       of: [{ type: "image" }],
+    }),
+    defineField({
+      name: "video",
+      title: "Video (replaces image)",
+      description: "MP4 (H.264), 600×600 px | 1:1 square. Upload instead of an image for animated product demos. Loops silently in the card.",
+      type: "file",
+      options: { accept: "video/*" },
     }),
   ],
 });

@@ -85,7 +85,18 @@ export default function TopCategories({ categories }: { categories: CategoryCard
                     <div style={{ width: 0, height: 0, borderRight: "14px solid #8B1A0E", borderBottom: "8px solid transparent" }} />
                   </div>
 
-                  {slideImages ? (
+                  {cat.video ? (
+                    <div className="relative h-32 lg:h-36 w-full shrink-0 overflow-hidden transition-transform duration-500 group-hover:scale-105">
+                      <video
+                        src={cat.video}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        className="h-full w-full object-contain pointer-events-none"
+                      />
+                    </div>
+                  ) : slideImages ? (
                     <CategoryImageSlider images={slideImages} name={cat.name} />
                   ) : (
                     <div className="relative h-32 lg:h-36 w-full shrink-0">

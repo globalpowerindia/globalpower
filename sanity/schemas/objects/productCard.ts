@@ -10,8 +10,15 @@ export const productCardSchema = defineType({
     defineField({
       name: "img",
       title: "Image",
-      description: "600×600 px | 1:1 square.",
+      description: "600×600 px | 1:1 square. Used when no video is set.",
       type: "image",
+    }),
+    defineField({
+      name: "video",
+      title: "Video (replaces image)",
+      description: "MP4 (H.264), 600×600 px | 1:1 square. Upload instead of an image for animated product demos. Loops silently.",
+      type: "file",
+      options: { accept: "video/*" },
     }),
   ],
 });

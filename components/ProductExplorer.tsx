@@ -4,9 +4,6 @@ import { useState, useRef, useEffect, useCallback } from "react";
 import Image from "next/image";
 import type { ProductCategory } from "@/lib/site-content";
 
-const isGif = (url: string) => /\.gif(\?|$)/i.test(url);
-const gifSrc = (url: string) => isGif(url) ? `/api/gif?url=${encodeURIComponent(url)}` : url;
-
 type Props = {
   intro: string;
   categories: ProductCategory[];
@@ -182,7 +179,18 @@ export default function ProductExplorer({ intro, categories, initialCategory }: 
                     <p className="mt-3 text-[13px] leading-normal text-dark-500 lg:text-[14px]">{cat.desc2}</p>
                   </div>
                   <div className="relative w-full shrink-0 h-48 md:w-[38%] lg:h-64">
-                    <Image src={gifSrc(cat.heroImage)} alt={cat.name} fill className="object-contain" sizes="(max-width: 768px) 100vw, 38vw" unoptimized={isGif(cat.heroImage)} />
+                    {cat.heroVideo ? (
+                      <video
+                        src={cat.heroVideo}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        className="h-full w-full object-contain"
+                      />
+                    ) : (
+                      <Image src={cat.heroImage} alt={cat.name} fill className="object-contain" sizes="(max-width: 768px) 100vw, 38vw" />
+                    )}
                   </div>
                 </div>
 
@@ -197,7 +205,18 @@ export default function ProductExplorer({ intro, categories, initialCategory }: 
                       className="product-card flex flex-col overflow-hidden rounded-xl border border-[#e5e7eb] bg-white transition-shadow hover:shadow-md active:scale-[0.97]"
                     >
                       <div className="relative flex h-40 items-center justify-center bg-white p-4 lg:h-44">
-                        <Image src={gifSrc(sub.img)} alt={sub.title} fill className="object-contain p-4" sizes="(max-width: 640px) 50vw, 25vw" unoptimized={isGif(sub.img)} />
+                        {sub.video ? (
+                          <video
+                            src={sub.video}
+                            autoPlay
+                            loop
+                            muted
+                            playsInline
+                            className="h-full w-full object-contain p-4"
+                          />
+                        ) : (
+                          <Image src={sub.img} alt={sub.title} fill className="object-contain p-4" sizes="(max-width: 640px) 50vw, 25vw" />
+                        )}
                       </div>
                       <div className="bg-red-500 px-3 py-2 text-center">
                         <span className="text-[10px] font-bold uppercase text-white lg:text-[11px]">{sub.title}</span>
