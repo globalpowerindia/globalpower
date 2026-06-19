@@ -46,6 +46,7 @@ function MediaSlideshow({ items, name }: { items: SlideItem[]; name: string }) {
               src={item.url}
               muted
               playsInline
+              preload="none"
               loop={items.length === 1}
               className="h-full w-full object-contain pointer-events-none"
             />
