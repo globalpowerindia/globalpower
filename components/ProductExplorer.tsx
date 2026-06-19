@@ -126,18 +126,16 @@ export default function ProductExplorer({ intro, categories, initialCategory }: 
     setTimeout(() => { isManuallScrolling.current = false; }, 900);
   }, []);
 
-  // On mount: scroll to the category from the URL query param
-  const didScrollRef = useRef(false);
+  // On mount: scroll to the category from the URL query param.
+  // [] dep array is intentional — run once on mount only, captures initialCategory via closure.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
-    if (!initialCategory || didScrollRef.current) return;
+    if (!initialCategory) return;
     const matched = findCategory(categories, initialCategory);
-    if (!matched) {
-      isManuallScrolling.current = false;
-      return;
-    }
-    didScrollRef.current = true;
+    if (!matched) { isManuallScrolling.current = false; return; }
     setActive(matched.name);
-    const scrollTo = () => {
+
+    const doScroll = () => {
       const el = sectionRefs.current.get(matched.name);
       if (!el) { isManuallScrolling.current = false; return; }
       isManuallScrolling.current = true;
@@ -146,15 +144,18 @@ export default function ProductExplorer({ intro, categories, initialCategory }: 
       while (node) { docTop += node.offsetTop; node = node.offsetParent as HTMLElement | null; }
       window.scrollTo({ top: Math.max(0, docTop - 120), behavior: "instant" });
     };
-    // First attempt: right after paint to beat any framework scroll restoration
-    const t1 = requestAnimationFrame(() => requestAnimationFrame(scrollTo));
-    // Second attempt: 400ms later in case something reset scroll after us
+
+    const t1 = requestAnimationFrame(() => requestAnimationFrame(doScroll));
     const t2 = setTimeout(() => {
-      scrollTo();
+      doScroll();
       setTimeout(() => { isManuallScrolling.current = false; }, 100);
     }, 400);
-    return () => { cancelAnimationFrame(t1); clearTimeout(t2); };
-  }, [initialCategory, categories]);
+    const t3 = setTimeout(() => {
+      doScroll();
+      setTimeout(() => { isManuallScrolling.current = false; }, 100);
+    }, 1000);
+    return () => { cancelAnimationFrame(t1); clearTimeout(t2); clearTimeout(t3); };
+  }, []);
 
   if (!categories.length) return null;
 
