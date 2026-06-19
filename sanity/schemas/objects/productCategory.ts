@@ -15,7 +15,7 @@ export const productCategorySchema = defineType({
     defineField({
       name: "heroVideo",
       title: "Hero Video (replaces image)",
-      description: "MP4 (H.264). Upload instead of an image for animated category demos. Loops silently.",
+      description: "MP4 (H.264). Max 2 MB. Compress at cloudconvert.com before uploading. Loops silently.",
       type: "file",
       options: { accept: "video/*" },
     }),

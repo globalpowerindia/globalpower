@@ -23,7 +23,7 @@ export const categoryCardSchema = defineType({
     defineField({
       name: "video",
       title: "Video (replaces image)",
-      description: "MP4 (H.264), 600×600 px | 1:1 square. Upload instead of an image for animated product demos. Loops silently in the card.",
+      description: "MP4 (H.264), 600×600 px | 1:1 square. Max 1 MB. Compress at cloudconvert.com before uploading. Loops silently in the card.",
       type: "file",
       options: { accept: "video/*" },
     }),
