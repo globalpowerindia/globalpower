@@ -949,12 +949,12 @@ function normalizeSanityValue(value: unknown, config: NonNullable<ReturnType<typ
   const obj = value as Record<string, unknown>;
   const asset = obj.asset as { _ref?: string } | undefined;
 
-  if (obj._type === "image" && asset?._ref) {
-    return buildSanityImageUrl(asset._ref, config);
+  if (obj._type === "image") {
+    return asset?._ref ? buildSanityImageUrl(asset._ref, config) : "";
   }
 
-  if (obj._type === "file" && asset?._ref) {
-    return buildSanityFileUrl(asset._ref, config);
+  if (obj._type === "file") {
+    return asset?._ref ? buildSanityFileUrl(asset._ref, config) : "";
   }
 
   const normalized = Object.fromEntries(

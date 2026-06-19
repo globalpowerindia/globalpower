@@ -40,7 +40,7 @@ function MediaSlideshow({ items, name }: { items: SlideItem[]; name: string }) {
           key={i}
           className={`absolute inset-0 transition-opacity duration-700 ${i === current ? "opacity-100" : "opacity-0"}`}
         >
-          {item.type === "video" ? (
+          {item.type === "video" && item.url ? (
             <video
               ref={(el) => { if (el) videoRefs.current.set(i, el); else videoRefs.current.delete(i); }}
               src={item.url}
@@ -50,7 +50,7 @@ function MediaSlideshow({ items, name }: { items: SlideItem[]; name: string }) {
               loop={items.length === 1}
               className="h-full w-full object-contain pointer-events-none"
             />
-          ) : (
+          ) : item.type === "image" && item.url ? (
             <Image
               src={item.url}
               alt={i === 0 ? name : ""}
@@ -58,7 +58,7 @@ function MediaSlideshow({ items, name }: { items: SlideItem[]; name: string }) {
               className="object-contain pointer-events-none"
               sizes="(max-width: 640px) 208px, 248px"
             />
-          )}
+          ) : null}
         </div>
       ))}
       {items.length > 1 && (
@@ -119,13 +119,15 @@ export default function TopCategories({ categories }: { categories: CategoryCard
                     <MediaSlideshow items={slideItems} name={cat.name} />
                   ) : (
                     <div className="relative h-32 lg:h-36 w-full shrink-0">
-                      <Image
-                        src={cat.image}
-                        alt={cat.name}
-                        fill
-                        className="object-contain pointer-events-none group-hover:scale-105 transition-transform duration-500"
-                        sizes="(max-width: 640px) 208px, 248px"
-                      />
+                      {cat.image && (
+                        <Image
+                          src={cat.image}
+                          alt={cat.name}
+                          fill
+                          className="object-contain pointer-events-none group-hover:scale-105 transition-transform duration-500"
+                          sizes="(max-width: 640px) 208px, 248px"
+                        />
+                      )}
                     </div>
                   )}
 

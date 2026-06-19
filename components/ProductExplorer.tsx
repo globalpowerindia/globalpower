@@ -189,7 +189,11 @@ export default function ProductExplorer({ intro, categories, initialCategory }: 
                         className="h-full w-full object-contain"
                       />
                     ) : (
-                      <Image src={cat.heroImage} alt={cat.name} fill className="object-contain" sizes="(max-width: 768px) 100vw, 38vw" />
+                      <>
+                        {cat.heroImage && (
+                          <Image src={cat.heroImage} alt={cat.name} fill className="object-contain" sizes="(max-width: 768px) 100vw, 38vw" />
+                        )}
+                      </>
                     )}
                   </div>
                 </div>
@@ -215,7 +219,11 @@ export default function ProductExplorer({ intro, categories, initialCategory }: 
                             className="h-full w-full object-contain p-4"
                           />
                         ) : (
-                          <Image src={sub.img} alt={sub.title} fill className="object-contain p-4" sizes="(max-width: 640px) 50vw, 25vw" />
+                          <>
+                            {sub.img && (
+                              <Image src={sub.img} alt={sub.title} fill className="object-contain p-4" sizes="(max-width: 640px) 50vw, 25vw" />
+                            )}
+                          </>
                         )}
                       </div>
                       <div className="bg-red-500 px-3 py-2 text-center">
