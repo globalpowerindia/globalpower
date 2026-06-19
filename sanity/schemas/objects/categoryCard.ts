@@ -9,23 +9,45 @@ export const categoryCardSchema = defineType({
     defineField({ name: "desc", title: "Description", type: "text", rows: 2 }),
     defineField({
       name: "image",
-      title: "Image",
-      description: "600×600 px | 1:1 square. Used as fallback when no video is set.",
+      title: "Image (single)",
+      description: "600×600 px | 1:1 square. Used when no Slideshow is set.",
       type: "image",
     }),
     defineField({
-      name: "images",
-      title: "Slideshow Images",
-      description: "Auto-slide inside the card. Used when no video is set. Each image: 600×600 px | 1:1 square.",
+      name: "slideItems",
+      title: "Slideshow (Images & Videos)",
+      description: "Auto-cycles through images and videos. Replaces the single Image above when set. Images: 600×600 px. Videos: MP4 (H.264), max 1 MB — compress at cloudconvert.com before uploading.",
       type: "array",
-      of: [{ type: "image" }],
-    }),
-    defineField({
-      name: "video",
-      title: "Video (replaces image)",
-      description: "MP4 (H.264), 600×600 px | 1:1 square. Max 1 MB. Compress at cloudconvert.com before uploading. Loops silently in the card.",
-      type: "file",
-      options: { accept: "video/*" },
+      of: [
+        {
+          type: "object",
+          name: "slideImageItem",
+          title: "Image",
+          fields: [
+            defineField({ name: "image", title: "Image", type: "image" }),
+          ],
+          preview: {
+            prepare: () => ({ title: "Image slide" }),
+          },
+        },
+        {
+          type: "object",
+          name: "slideVideoItem",
+          title: "Video",
+          fields: [
+            defineField({
+              name: "video",
+              title: "Video",
+              description: "MP4 (H.264), max 1 MB. Compress at cloudconvert.com before uploading.",
+              type: "file",
+              options: { accept: "video/*" },
+            }),
+          ],
+          preview: {
+            prepare: () => ({ title: "Video slide" }),
+          },
+        },
+      ],
     }),
   ],
 });

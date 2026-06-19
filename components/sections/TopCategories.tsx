@@ -1,39 +1,68 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import type { CategoryCard } from "@/lib/site-content";
+import type { CategoryCard, SlideItem } from "@/lib/site-content";
 import { useScrollCarousel } from "@/hooks/useScrollCarousel";
 import { CarouselArrow } from "@/components/ui/CarouselArrow";
 
-function CategoryImageSlider({ images, name }: { images: string[]; name: string }) {
+function MediaSlideshow({ items, name }: { items: SlideItem[]; name: string }) {
   const [current, setCurrent] = useState(0);
+  const videoRefs = useRef<Map<number, HTMLVideoElement>>(new Map());
 
   useEffect(() => {
-    if (images.length <= 1) return;
-    const timer = setInterval(() => {
-      setCurrent((c) => (c + 1) % images.length);
-    }, 3000);
-    return () => clearInterval(timer);
-  }, [images.length]);
+    if (items.length <= 1) return;
+    const currentItem = items[current];
+    // For video slides: advance after the video duration (max 8s), else 3s for images
+    const delay = currentItem.type === "video" ? 8000 : 3000;
+    const timer = setTimeout(() => {
+      setCurrent((c) => (c + 1) % items.length);
+    }, delay);
+    return () => clearTimeout(timer);
+  }, [current, items]);
+
+  // Play/pause videos as they become active
+  useEffect(() => {
+    videoRefs.current.forEach((el, idx) => {
+      if (idx === current) {
+        el.currentTime = 0;
+        el.play().catch(() => undefined);
+      } else {
+        el.pause();
+      }
+    });
+  }, [current]);
 
   return (
     <div className="relative h-32 lg:h-36 w-full shrink-0 transition-transform duration-500 group-hover:scale-105">
-      {images.map((src, i) => (
-        <Image
+      {items.map((item, i) => (
+        <div
           key={i}
-          src={src}
-          alt={i === 0 ? name : ""}
-          fill
-          className={`object-contain pointer-events-none transition-opacity duration-700 ${
-            i === current ? "opacity-100" : "opacity-0"
-          }`}
-          sizes="(max-width: 640px) 208px, 248px"
-        />
+          className={`absolute inset-0 transition-opacity duration-700 ${i === current ? "opacity-100" : "opacity-0"}`}
+        >
+          {item.type === "video" ? (
+            <video
+              ref={(el) => { if (el) videoRefs.current.set(i, el); else videoRefs.current.delete(i); }}
+              src={item.url}
+              muted
+              playsInline
+              loop={items.length === 1}
+              className="h-full w-full object-contain pointer-events-none"
+            />
+          ) : (
+            <Image
+              src={item.url}
+              alt={i === 0 ? name : ""}
+              fill
+              className="object-contain pointer-events-none"
+              sizes="(max-width: 640px) 208px, 248px"
+            />
+          )}
+        </div>
       ))}
-      {images.length > 1 && (
+      {items.length > 1 && (
         <div className="absolute bottom-1 left-1/2 z-10 flex -translate-x-1/2 gap-1">
-          {images.map((_, i) => (
+          {items.map((_, i) => (
             <span
               key={i}
               className={`block rounded-full transition-all duration-300 ${
@@ -67,7 +96,7 @@ export default function TopCategories({ categories }: { categories: CategoryCard
         >
           <div className="flex gap-4 w-max">
             {categories.map((cat) => {
-              const slideImages = cat.images && cat.images.length > 0 ? cat.images : null;
+              const slideItems = cat.slideItems && cat.slideItems.length > 0 ? cat.slideItems : null;
 
               return (
                 <Link
@@ -85,19 +114,8 @@ export default function TopCategories({ categories }: { categories: CategoryCard
                     <div style={{ width: 0, height: 0, borderRight: "14px solid #8B1A0E", borderBottom: "8px solid transparent" }} />
                   </div>
 
-                  {cat.video ? (
-                    <div className="relative h-32 lg:h-36 w-full shrink-0 overflow-hidden transition-transform duration-500 group-hover:scale-105">
-                      <video
-                        src={cat.video}
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        className="h-full w-full object-contain pointer-events-none"
-                      />
-                    </div>
-                  ) : slideImages ? (
-                    <CategoryImageSlider images={slideImages} name={cat.name} />
+                  {slideItems ? (
+                    <MediaSlideshow items={slideItems} name={cat.name} />
                   ) : (
                     <div className="relative h-32 lg:h-36 w-full shrink-0">
                       <Image

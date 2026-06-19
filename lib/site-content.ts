@@ -49,12 +49,13 @@ export type HeroContent = {
   description: string;
 };
 
+export type SlideItem = { type: "image"; url: string } | { type: "video"; url: string };
+
 export type CategoryCard = {
   name: string;
   desc: string;
   image: string;
-  images?: string[];
-  video?: string;
+  slideItems?: SlideItem[];
 };
 
 export type ProductCard = {
@@ -968,6 +969,14 @@ function normalizeSanityValue(value: unknown, config: NonNullable<ReturnType<typ
   if ("videoFile" in normalized && typeof normalized.videoFile === "string") {
     const { videoFile, ...rest } = normalized;
     return { ...rest, url: videoFile };
+  }
+
+  // Remap categoryCard slideshow items to SlideItem shape
+  if (obj._type === "slideImageItem" && "image" in normalized && typeof normalized.image === "string") {
+    return { type: "image", url: normalized.image };
+  }
+  if (obj._type === "slideVideoItem" && "video" in normalized && typeof normalized.video === "string") {
+    return { type: "video", url: normalized.video };
   }
 
   return normalized;
