@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
-const FROM = "Global Power Tools <noreply@globalpowerindia.in>";
+const FROM = "Global Power India <noreply@globalpowerindia.in>";
 const TO_BUSINESS = ["admin@niesglobal.in", "new_india_eng@yahoo.com"];
 
 export async function POST(req: Request) {
@@ -31,7 +31,7 @@ export async function POST(req: Request) {
         </table>
       </div>
       <div style="padding:16px 32px;background:#004f79;text-align:center">
-        <p style="color:#d8ebf4;font-size:12px;margin:0">Global Power Tools · Ernakulam, Kerala</p>
+        <p style="color:#d8ebf4;font-size:12px;margin:0">Global Power India · Ernakulam, Kerala</p>
       </div>
     </div>
   `;
@@ -40,13 +40,13 @@ export async function POST(req: Request) {
   const ackHtml = `
     <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;color:#1d1d1d">
       <div style="background:#004f79;padding:24px 32px">
-        <img src="https://globalpowertools.in/globallogo.png" alt="Global Power Tools" style="height:56px;object-fit:contain;margin-bottom:12px" />
+        <img src="https://globalpowertools.in/globallogo.png" alt="Global Power India" style="height:56px;object-fit:contain;margin-bottom:12px" />
         <h1 style="color:#fff;font-size:22px;margin:0">Thank You, ${fullName}!</h1>
         <p style="color:#d8ebf4;font-size:13px;margin:6px 0 0">We have received your support request.</p>
       </div>
       <div style="padding:32px;background:#ffffff">
         <p style="font-size:15px;line-height:1.6;color:#2f2f2f">
-          Thank you for reaching out to <strong>Global Power Tools</strong>.
+          Thank you for reaching out to <strong>Global Power India</strong>.
           We have received your support request${concernType ? ` regarding <strong>${concernType}</strong>` : ""} and our team will review it promptly.
         </p>
         <p style="font-size:15px;line-height:1.6;color:#2f2f2f;margin-top:16px">
@@ -58,10 +58,10 @@ export async function POST(req: Request) {
           <p style="margin:12px 0 6px;font-size:14px;color:#747474">Email</p>
           <p style="margin:0;font-size:16px;font-weight:600;color:#004f79">salesdept@niesglobal.in</p>
         </div>
-        <p style="font-size:14px;color:#747474;margin-top:24px">Warm regards,<br/><strong style="color:#004f79">Support Team · Global Power Tools</strong></p>
+        <p style="font-size:14px;color:#747474;margin-top:24px">Warm regards,<br/><strong style="color:#004f79">Support Team · Global Power India</strong></p>
       </div>
       <div style="padding:16px 32px;background:#004f79;text-align:center">
-        <p style="color:#d8ebf4;font-size:12px;margin:0">© 2026 Global Power Tools · Ernakulam, Kerala</p>
+        <p style="color:#d8ebf4;font-size:12px;margin:0">© 2026 Global Power India · Ernakulam, Kerala</p>
       </div>
     </div>
   `;
@@ -81,7 +81,7 @@ export async function POST(req: Request) {
       resend.emails.send({
         from: FROM,
         to: [email],
-        subject: "We received your support request — Global Power Tools",
+        subject: "We received your support request — Global Power India",
         html: ackHtml,
       })
     );
