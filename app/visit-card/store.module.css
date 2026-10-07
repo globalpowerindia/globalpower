@@ -10,9 +10,6 @@
 .profile { background: white; border: 1px solid #e1e6e7; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 35px #173c4e08; }
 .banner { position: relative; aspect-ratio: 1.5; background: #e7ebed; }
 .slide { object-fit: contain; }
-.slideControls { position: absolute; bottom: 12px; right: 12px; display: flex; gap: 12px; align-items: center; color: white; background: #002b42db; border-radius: 30px; padding: 5px; font-size: 11px; }
-.slideControls button { display: grid; place-items: center; height: 30px; width: 30px; border-radius: 50%; }
-.slideControls button:hover { background: #ffffff30; }
 .profileBody { padding: 0 28px 24px; position: relative; }
 .logo { margin-top: -26px; margin-bottom: 22px; border: 5px solid white; border-radius: 13px; box-shadow: 0 3px 12px #002b4210; position: relative; }
 .profileBody h2 { font-size: 29px; font-weight: 800; line-height: 1.2; letter-spacing: -.035em; }
