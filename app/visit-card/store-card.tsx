@@ -3,8 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
-import { ArrowDownToLine, ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, Copy, CreditCard, Images, Mail, MapPin, MessageCircle, Phone, QrCode, Send, Share2, ShieldCheck, Wrench, X } from "lucide-react";
+import { ArrowDownToLine, ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, Copy, CreditCard, Images, Mail, MapPin, Phone, QrCode, Send, Share2, ShieldCheck, Wrench, X } from "lucide-react";
 import { createStoreVCard, type VisitStoreContent } from "@/lib/visit-store-content";
+import { WhatsAppIcon } from "@/components/ui/SocialIcons";
 import styles from "./store.module.css";
 
 type Modal = "qr" | "inquiry" | "share" | "gallery" | null;
@@ -32,7 +33,7 @@ export default function StoreCard({ content }: { content: VisitStoreContent }) {
   function openModal(next: Modal) {
     setNotice("");
     setModal(next);
-    setUrl(window.location.origin + "/visit-store");
+    setUrl(window.location.origin + "/visit-card");
     dialog.current?.showModal();
   }
 
@@ -41,7 +42,7 @@ export default function StoreCard({ content }: { content: VisitStoreContent }) {
     setQr("");
     try {
       const QRCode = await import("qrcode");
-      setQr(await QRCode.toDataURL(window.location.origin + "/visit-store", { width: 320, margin: 2, errorCorrectionLevel: "M" }));
+      setQr(await QRCode.toDataURL(window.location.origin + "/visit-card", { width: 320, margin: 2, errorCorrectionLevel: "M" }));
     } catch { setNotice("Unable to generate the QR code. Please share the page link instead."); }
   }
 
@@ -51,7 +52,7 @@ export default function StoreCard({ content }: { content: VisitStoreContent }) {
   }
 
   async function share() {
-    const link = window.location.origin + "/visit-store";
+    const link = window.location.origin + "/visit-card";
     if (navigator.share) {
       try { await navigator.share({ title: name, text: `Connect with ${name}`, url: link }); return; }
       catch (err) { if (err instanceof Error && err.name === "AbortError") return; }
@@ -90,7 +91,7 @@ export default function StoreCard({ content }: { content: VisitStoreContent }) {
             <p className={styles.eyebrow}>{content.brand}</p>
             <h2>{name}</h2>
             <p className={styles.cert}><ShieldCheck size={16} /> {content.certification}</p>
-            <div className={styles.quick}><a href={phoneHref}><Phone /><span>Call us</span></a><a href={whatsapp} target="_blank" rel="noreferrer"><MessageCircle /><span>WhatsApp</span></a><a href={emailHref}><Mail /><span>Email</span></a><a href={maps} target="_blank" rel="noreferrer"><MapPin /><span>Directions</span></a></div>
+            <div className={styles.quick}><a href={phoneHref}><Phone /><span>Call us</span></a><a href={whatsapp} target="_blank" rel="noreferrer"><WhatsAppIcon /><span>WhatsApp</span></a><a href={emailHref}><Mail /><span>Email</span></a><a href={maps} target="_blank" rel="noreferrer"><MapPin /><span>Directions</span></a></div>
             <a className={styles.primary} href={vcard} download="business-contact.vcf"><ArrowDownToLine size={18} /> Save contact</a>
             <div className={styles.twoButtons}><button onClick={showQR}><QrCode size={18} /> QR code</button><button onClick={share}><Share2 size={18} /> Share card</button></div>
             <div className={styles.socials}>{content.socialLinks.filter(link => link.href && link.label).map((link, i) => <a key={i} href={link.href} target="_blank" rel="noreferrer">{link.label} ↗</a>)}</div>

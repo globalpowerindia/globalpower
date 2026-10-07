@@ -883,7 +883,7 @@ export const fallbackSiteContent: SiteContent = {
       { label: "FAQ", href: "#" },
     ],
     usefulLinks: [
-      { label: "Visit Card", href: "/visit-store" },
+      { label: "Visit Card", href: "/visit-card" },
       { label: "Track Your Order", href: "#" },
       { label: "Warranty Registration", href: "#" },
       { label: "Offers and Discounts", href: "#" },

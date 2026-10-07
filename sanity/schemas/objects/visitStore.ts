@@ -10,7 +10,7 @@ const image = (name: string, title: string) => defineField({ name, title, type: 
 
 export const visitStoreSchema = defineType({
   name: "visitStore", title: "Visit Store / Digital Business Card", type: "object",
-  description: "Content for /visit-store. Publish changes to update the website. Missing fields use the original store details; empty image lists hide those sections.",
+  description: "Content for /visit-card. Publish changes to update the website. Missing fields use the original store details; empty image lists hide those sections.",
   fields: [
     text("seoTitle", "Search title"), text("seoDescription", "Search description", true),
     text("eyebrow", "Page overline"), text("heading", "Page heading"), text("introduction", "Page introduction", true),

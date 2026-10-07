@@ -391,7 +391,7 @@ const doc = {
       { _key: k(), _type: "footerLink", label: "FAQ",       href: "#"         },
     ],
     usefulLinks: [
-      { _key: k(), _type: "footerLink", label: "Visit Card", href: "/visit-store" },
+      { _key: k(), _type: "footerLink", label: "Visit Card", href: "/visit-card" },
       { _key: k(), _type: "footerLink", label: "Track Your Order",        href: "#" },
       { _key: k(), _type: "footerLink", label: "Warranty Registration",   href: "#" },
       { _key: k(), _type: "footerLink", label: "Offers and Discounts",    href: "#" },

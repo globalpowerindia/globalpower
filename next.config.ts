@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [{ source: "/visit-store", destination: "/visit-card", permanent: true }];
+  },
   images: {
     // Custom loader routes all cdn.sanity.io images through /api/image proxy,
     // bypassing /_next/image's 7-second upstream timeout entirely.

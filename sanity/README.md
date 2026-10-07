@@ -42,6 +42,8 @@ For Studio schema design, model arrays and objects to match the nested structure
 
 ## Visit Store / digital business card
 
+The business card is available at `/visit-card`; `/visit-store` redirects there.
+
 Open `/studio` → **Site Content** → **Visit Store**. Edit the page copy, SEO,
 company details, phone/WhatsApp/email/maps links, social links, department contacts,
 logo, banner slides, gallery, PDF catalogue, registration and payment details.
