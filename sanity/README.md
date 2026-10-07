@@ -39,3 +39,22 @@ Recommended top-level groups:
 - `footer`
 
 For Studio schema design, model arrays and objects to match the nested structure in `fallbackSiteContent`. That lets editors override only the sections they need without breaking the UI.
+
+## Visit Store / digital business card
+
+Open `/studio` → **Site Content** → **Visit Store**. Edit the page copy, SEO,
+company details, phone/WhatsApp/email/maps links, social links, department contacts,
+logo, banner slides, gallery, PDF catalogue, registration and payment details.
+The **Show payment section** switch controls payment visibility. Reorder images by
+ dragging them in the Studio. The saved contact and UPI link use these same values.
+When changing UPI details, upload the matching payment QR image as well.
+
+Publish changes and allow about a minute for the website cache to refresh. Missing
+fields retain the original content. Set image lists to `[]` to hide them; removing
+an entire field restores its fallback. Enquiry delivery continues to use the site's
+server-configured business recipients; the public contact email is separate.
+
+To populate only missing Visit Store fields (including uploading existing local
+images and catalogue), run `node scripts/seed-visit-store.mjs` with Node 22.18+ and
+`SANITY_API_WRITE_TOKEN`. This preserves other page content and existing Visit Store
+values, and also fills an existing draft so publishing it will retain the new section.

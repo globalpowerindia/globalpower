@@ -18,10 +18,12 @@ export const siteContentSchema = defineType({
     { name: "makeInIndia", title: "Make in India" },
     { name: "contact",     title: "Contact" },
     { name: "dealers",     title: "Dealers" },
+    { name: "visitStore", title: "Visit Store" },
     { name: "footer",      title: "Footer" },
   ],
 
   fields: [
+    defineField({ name: "visitStore", title: "Visit Store", type: "visitStore", group: "visitStore" }),
     // ── Global ────────────────────────────────────────────────────────────────
     defineField({
       name: "launchVideo",

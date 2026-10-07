@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { fallbackVisitStore, type VisitStoreContent } from "./visit-store-content";
 
 export type NavLink = {
   label: string;
@@ -161,6 +162,7 @@ export type HighlightItem = {
 };
 
 export type SiteContent = {
+  visitStore: VisitStoreContent;
   launchVideo: string;
   home: {
     hero: HeroContent;
@@ -262,6 +264,7 @@ export type SiteContent = {
 };
 
 export const fallbackSiteContent: SiteContent = {
+  visitStore: fallbackVisitStore,
   launchVideo: "",
   home: {
     hero: {
@@ -880,6 +883,7 @@ export const fallbackSiteContent: SiteContent = {
       { label: "FAQ", href: "#" },
     ],
     usefulLinks: [
+      { label: "Visit Card", href: "/visit-store" },
       { label: "Track Your Order", href: "#" },
       { label: "Warranty Registration", href: "#" },
       { label: "Offers and Discounts", href: "#" },
@@ -934,7 +938,7 @@ function buildSanityFileUrl(ref: string, config: NonNullable<ReturnType<typeof g
   if (!match) return ref;
   const [, assetId, extension] = match;
   const directUrl = `https://cdn.sanity.io/files/${config.projectId}/${config.dataset}/${assetId}.${extension}`;
-  return `/api/video?url=${encodeURIComponent(directUrl)}`;
+  return extension.toLowerCase() === "pdf" ? `${directUrl}?dl=catalogue.pdf` : `/api/video?url=${encodeURIComponent(directUrl)}`;
 }
 
 function normalizeSanityValue(value: unknown, config: NonNullable<ReturnType<typeof getSanityConfig>>): unknown {

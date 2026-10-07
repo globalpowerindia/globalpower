@@ -1,3 +1,4 @@
+import { visitStoreSchema } from "./objects/visitStore";
 import { siteContentSchema } from "./siteContent";
 import { mediaItemSchema } from "./objects/mediaItem";
 import { showcasePanelSchema } from "./objects/showcasePanel";
@@ -19,6 +20,7 @@ import { footerLinkSchema } from "./objects/footerLink";
 export const schemaTypes = [
   // Document
   siteContentSchema,
+  visitStoreSchema,
   // Objects
   mediaItemSchema,
   showcasePanelSchema,
