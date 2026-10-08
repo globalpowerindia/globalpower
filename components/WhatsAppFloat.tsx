@@ -10,7 +10,7 @@ export default function WhatsAppFloat() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"
-      className="group fixed bottom-6 right-5 z-50 flex items-center gap-2.5 lg:bottom-8 lg:right-7"
+      className={`group fixed bottom-6 right-5 z-50 items-center gap-2.5 lg:bottom-8 lg:right-7 ${pathname === "/visit-card" ? "hidden min-[801px]:flex" : "flex"}`}
     >
       {/* Tooltip */}
       <span className="pointer-events-none max-w-0 overflow-hidden whitespace-nowrap rounded-full bg-[#1a1a1a]/90 px-3 py-1.5 text-[12px] font-semibold text-white opacity-0 shadow-lg transition-all duration-300 group-hover:max-w-xs group-hover:opacity-100">

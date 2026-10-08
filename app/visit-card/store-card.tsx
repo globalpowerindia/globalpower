@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowDownToLine, ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, Copy, CreditCard, Images, Mail, MapPin, Phone, QrCode, Send, Share2, ShieldCheck, Wrench, X } from "lucide-react";
 import { createStoreVCard, type VisitStoreContent } from "@/lib/visit-store-content";
 import { WhatsAppIcon } from "@/components/ui/SocialIcons";
@@ -22,7 +22,6 @@ export default function StoreCard({ content }: { content: VisitStoreContent }) {
   const vcard = `data:text/vcard;charset=utf-8,${encodeURIComponent(createStoreVCard(content))}`;
   const [slide, setSlide] = useState(0);
   const [bannerHovered, setBannerHovered] = useState(false);
-  const [contactOpen, setContactOpen] = useState(false);
   const [gallery, setGallery] = useState(0);
   const [modal, setModal] = useState<Modal>(null);
   const [qr, setQr] = useState("");
@@ -107,12 +106,13 @@ export default function StoreCard({ content }: { content: VisitStoreContent }) {
           </div>
         </section>
         <div className={styles.details}>
+          <div className={styles.mobileOverview}><DetailPanel title="About us" label={<>About us <ChevronRight size={18} /></>}><div className={styles.sectionBody}><p className={styles.label}>{content.eyebrow}</p><h3>{content.heading}</h3><p>{content.introduction}</p><p className={styles.label}>{content.connectHeading}</p><p>{content.connectDescription}</p></div></DetailPanel></div>
           <section className={styles.connect}><div><p className={styles.eyebrow}>{content.connectEyebrow}</p><h2>{content.connectHeading}</h2><p>{content.connectDescription}</p></div><button onClick={() => openModal("inquiry")} className={styles.primary}>Send inquiry <ArrowRight size={18} /></button>{content.catalogue && <a href={content.catalogue} download className={styles.catalogue}><ArrowDownToLine size={18} /> Download catalogue <span>PDF</span></a>}</section>
-          <details className={styles.accordion} open={contactOpen} onToggle={event => setContactOpen(event.currentTarget.open)}><summary><MapPin size={21} /> Contact details <ChevronRight size={18} /></summary><div className={styles.sectionBody}><p className={styles.label}>COME VISIT US</p><p>{address}</p><a className={styles.textLink} href={maps} target="_blank" rel="noreferrer">Get directions <ArrowRight size={16} /></a><div className={styles.contactRows}><a href={phoneHref}><Phone size={17} /> {content.phone}</a><a href={emailHref}><Mail size={17} /> {content.email}</a></div></div></details>
-          <details className={styles.accordion}><summary><Wrench size={21} /> Services / Products <ChevronRight size={18} /></summary><div className={styles.sectionBody}><p>{content.servicesDescription}</p><div className={styles.departments}>{departments.filter(item => item.phone).map(({label, phone}) => <a key={label} href={`tel:${phone.replace(/[^+\d]/g, "")}`}><span>{label}</span><strong>{phone}</strong><Phone size={17} /></a>)}</div><Link className={styles.textLink} href="/products">Explore our products <ArrowRight size={16} /></Link></div></details>
-          {galleryImages.length > 0 && <details className={styles.accordion}><summary><Images size={21} /> Gallery <ChevronRight size={18} /></summary><div className={styles.gallery}>{galleryImages.map((src, i) => <button key={i} aria-label={`View gallery image ${i + 1}`} onClick={() => { setGallery(i); openModal("gallery"); }}><Image src={src} alt={`Product catalogue preview ${i + 1}`} width={260} height={260} sizes="(max-width: 800px) 40vw, 180px" /></button>)}</div></details>}
-          <details className={styles.accordion}><summary><ShieldCheck size={21} /> Legal information <ChevronRight size={18} /></summary><div className={styles.sectionBody}><dl className={styles.facts}><div><dt>GSTIN (Kerala)</dt><dd>{content.gstin}</dd></div><div><dt>MSME registration</dt><dd>{content.msme}</dd></div><div><dt>Certification</dt><dd>{content.certification}</dd></div></dl></div></details>
-          {content.showPayments && <details className={styles.accordion}><summary><CreditCard size={21} /> Payments <ChevronRight size={18} /></summary><div className={styles.sectionBody}><dl className={styles.facts}>{bank.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}{["Account number", "IFSC", "UPI ID"].includes(label) && <button className={styles.copy} aria-label={`Copy ${label}`} onClick={() => copy(value)}><Copy size={15} /></button>}</dd></div>)}</dl>{content.paymentQR && <Image src={content.paymentQR} alt={`${name} payment QR code`} width={280} height={360} className={styles.paymentQR} />}<p className={styles.label}>Scan using your UPI app</p><a className={styles.textLink} href={`upi://pay?pa=${encodeURIComponent(content.upiId)}&pn=${encodeURIComponent(content.accountName)}`}>Open UPI app <ArrowRight size={16} /></a></div></details>}
+          <DetailPanel title="Contact details" label={<> <MapPin size={21} /> Contact details <ChevronRight size={18} /> </>}> <div className={styles.sectionBody}><p className={styles.label}>COME VISIT US</p><p>{address}</p><a className={styles.textLink} href={maps} target="_blank" rel="noreferrer">Get directions <ArrowRight size={16} /></a><div className={styles.contactRows}><a href={phoneHref}><Phone size={17} /> {content.phone}</a><a href={emailHref}><Mail size={17} /> {content.email}</a></div></div></DetailPanel>
+          <DetailPanel title="Services / Products" label={<> <Wrench size={21} /> Services / Products <ChevronRight size={18} /> </>}> <div className={styles.sectionBody}><p>{content.servicesDescription}</p><div className={styles.departments}>{departments.filter(item => item.phone).map(({label, phone}) => <a key={label} href={`tel:${phone.replace(/[^+\d]/g, "")}`}><span>{label}</span><strong>{phone}</strong><Phone size={17} /></a>)}</div><Link className={styles.textLink} href="/products">Explore our products <ArrowRight size={16} /></Link></div></DetailPanel>
+          {galleryImages.length > 0 && <DetailPanel title="Gallery" label={<> <Images size={21} /> Gallery <ChevronRight size={18} /> </>}> <div className={styles.gallery}>{galleryImages.map((src, i) => <button key={i} aria-label={`View gallery image ${i + 1}`} onClick={() => { setGallery(i); openModal("gallery"); }}><Image src={src} alt={`Product catalogue preview ${i + 1}`} width={260} height={260} sizes="(max-width: 800px) 40vw, 180px" /></button>)}</div></DetailPanel>}
+          <DetailPanel title="Legal information" label={<> <ShieldCheck size={21} /> Legal information <ChevronRight size={18} /> </>}> <div className={styles.sectionBody}><dl className={styles.facts}><div><dt>GSTIN (Kerala)</dt><dd>{content.gstin}</dd></div><div><dt>MSME registration</dt><dd>{content.msme}</dd></div><div><dt>Certification</dt><dd>{content.certification}</dd></div></dl></div></DetailPanel>
+          {content.showPayments && <DetailPanel title="Payments" label={<> <CreditCard size={21} /> Payments <ChevronRight size={18} /> </>}> <div className={styles.sectionBody}><dl className={styles.facts}>{bank.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}{["Account number", "IFSC", "UPI ID"].includes(label) && <button className={styles.copy} aria-label={`Copy ${label}`} onClick={() => copy(value)}><Copy size={15} /></button>}</dd></div>)}</dl>{content.paymentQR && <Image src={content.paymentQR} alt={`${name} payment QR code`} width={280} height={360} className={styles.paymentQR} />}<p className={styles.label}>Scan using your UPI app</p><a className={styles.textLink} href={`upi://pay?pa=${encodeURIComponent(content.upiId)}&pn=${encodeURIComponent(content.accountName)}`}>Open UPI app <ArrowRight size={16} /></a></div></DetailPanel>}
           <p className={styles.status} role="status">{notice}</p>
         </div>
       </div>
@@ -128,4 +128,17 @@ export default function StoreCard({ content }: { content: VisitStoreContent }) {
       </div>
     </dialog>
   </div>;
+}
+
+// Native dialogs keep long details accessible without expanding the mobile card.
+function DetailPanel({ title, label, children }: { title: string; label: ReactNode; children: ReactNode }) {
+  const panel = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
+  return <>
+    <details className={`${styles.accordion} ${styles.desktopDetail}`}><summary>{label}</summary>{children}</details>
+    <button className={styles.mobileDetail} onClick={() => panel.current?.showModal()} aria-haspopup="dialog">{label}</button>
+    <dialog ref={panel} className={styles.dialog} aria-labelledby={titleId} onClick={event => { if (event.target === event.currentTarget) panel.current?.close(); }}>
+      <div className={styles.modalBody}><button className={styles.close} aria-label="Close details" onClick={() => panel.current?.close()}><X size={22} /></button><h2 id={titleId}>{title}</h2>{children}</div>
+    </dialog>
+  </>;
 }
