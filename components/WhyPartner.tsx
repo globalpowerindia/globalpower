@@ -29,7 +29,7 @@ export default function WhyPartner({ cards }: { cards: PartnerCard[] }) {
     <section className="bg-white py-7 lg:py-11.5">
       <div className="mx-auto max-w-360 px-4 sm:px-6 lg:px-17">
         <h2 className="font-heading text-[18px] uppercase leading-none text-blue-500 lg:text-[32px]">
-          Partner with Global India Power
+          Partner with Global Power India
         </h2>
         <p className="mt-4 max-w-3xl text-[13px] leading-[1.45] text-dark-500 lg:text-[15px]">
           Join one of South India&apos;s leading power tool distributors and grow your business with
